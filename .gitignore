@@ -45,3 +45,4 @@ hyperframes/*/assets/video/
 hyperframes/*/assets/audio/
 hyperframes/*/renders/
 hyperframes/*/node_modules/
+hyperframes/*/.hyperframes/

@@ -40,3 +40,8 @@ Video Edits/Export/website-images/work/
 Video Edits/Export/*/thumbs/work/
 assets/models/
 Video Edits/Raw/*/*-grounded-hd.png
+hyperframes/*/assets/fonts/
+hyperframes/*/assets/video/
+hyperframes/*/assets/audio/
+hyperframes/*/renders/
+hyperframes/*/node_modules/

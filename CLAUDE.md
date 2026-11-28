@@ -68,7 +68,7 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **GRADE CLIPS IN EXPLAINERS (owner 2026-11-28):** every clip/photo used inside the HTML explainers gets colour correction + sharpening first (ffmpeg `eq=contrast=1.1:saturation=1.28:brightness=0.03:gamma=0.97,unsharp=5:5:0.9`), never raw footage.
 
-**OWN EXPLAINER STYLE > HYPERFRAMES (owner 2026-11-29: "پہلے والا زیادہ اچھا تھا"):** keep making explainers/promos with our own pipeline (tools/posts/*_explainer.py + anim_frames.js, like Hepta Sef / Gripe / Milkolin). Use HyperFrames (hyperframes/) only if the owner asks for it.
+**VARY THE STYLE + HYPERFRAMES EFFECTS (owner 2026-11-29):** never make every video in one style. The owner liked our own explainer pipeline (tools/posts/*_explainer.py, Hepta/Gripe/Milkolin look) more than the plain HyperFrames paper-collage, but wants a FEW of HyperFrames' special effects (registry: transitions, kinetic type, glitch/film, camera moves; `/hyperframes-registry`) mixed tastefully into upcoming videos, chosen by me. Keep it varied video to video.
 
 **FARM PRAISE LINE (owner 2026-11-29):** under every Jeelani Cattle (Waseem sahab) clip AND every Naveed Goat Farm clip, add below the credit: "ماشاءاللہ دبا کر دودھ پلاتے ہیں!" (red, Mehr). Every Buttery Milk video (or mention) must use the clean Jeelani clips (`Video Edits/Raw/library-buttery-milk/jeelani-clean-*.mov`).
 

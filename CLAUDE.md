@@ -68,6 +68,8 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **GRADE CLIPS IN EXPLAINERS (owner 2026-11-28):** every clip/photo used inside the HTML explainers gets colour correction + sharpening first (ffmpeg `eq=contrast=1.1:saturation=1.28:brightness=0.03:gamma=0.97,unsharp=5:5:0.9`), never raw footage.
 
+**FARM PRAISE LINE (owner 2026-11-29):** under every Jeelani Cattle (Waseem sahab) clip AND every Naveed Goat Farm clip, add below the credit: "ماشاءاللہ دبا کر دودھ پلاتے ہیں!" (red, Mehr). Every Buttery Milk video (or mention) must use the clean Jeelani clips (`Video Edits/Raw/library-buttery-milk/jeelani-clean-*.mov`).
+
 **VIDEOS = NO SHOP BRANDING (owner 2026-11-26):** never put the Khyber Traders name, logo or number inside a video (resellers repost them). Thumbnails/posts: make a with-KT and a `-nokt` version.
 
 **SHARP POSTS (owner 2026-11-27: "zoom karo to pixel phatte hain"):** AI-upscale small product photos/cutouts first with `python3 tools/upscale.py <img>` (Real-ESRGAN x4 -> `-hd.png`), then render posts at scale 3 (`POST_SCALE=3`).

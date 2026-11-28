@@ -73,7 +73,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="25.4" data-width="1080" data-height="1920" data-fps="30">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27" data-width="1080" data-height="1920" data-fps="30">
       <svg width="0" height="0" style="position:absolute">
         <filter id="paperNoise"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="11" /><feColorMatrix type="saturate" values="0" /></filter>
         <filter id="wblur" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur id="wblur-node" in="SourceGraphic" stdDeviation="0 0" /></filter>
@@ -189,11 +189,12 @@
       <audio id="fx-n2" data-start="20.55" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.14"></audio>
       <audio id="fx-n3" data-start="20.9" data-duration="0.42" src="assets/audio/ching.wav" data-volume="0.16"></audio>
       <audio id="fx-w3" data-start="21.6" data-duration="1.05" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
-      <audio id="fx-end" data-start="22.9" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.2"></audio>
+      <audio id="outro" data-start="22.0" data-duration="3.68" src="assets/audio/outro.wav" data-volume="1"></audio>
+      <audio id="fx-end" data-start="24.6" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.2"></audio>
     </div>
 
     <script>
-      const END = 25.4;
+      const END = 27.0;
       const tl = gsap.timeline({ paused: true });
       const pop = (s, t, x = {}) => tl.fromTo(s, { scale: 0.3, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.36, ease: "back.out(2.2)", ...x }, t);
       const slap = (s, t, r = 0) => tl.fromTo(s, { scale: 1.7, opacity: 0, rotation: r * 3 }, { scale: 1, opacity: 1, rotation: r, duration: 0.28, ease: "power4.out" }, t);
@@ -315,9 +316,10 @@
       rise("#s7-hi", 21.9);
       slap("#s7-name", 22.1, 0);
       pop("#s7-follow", 22.5);
-      rise("#s7-q", 22.5);
-      mark("mk-topic", 22.9, 0.5);
-      rise("#s7-c", 22.8);
+      rise("#s7-c", 22.15);
+      rise("#s7-q", 23.5);
+      mark("mk-topic", 24.6, 0.5);
+      tl.fromTo("#s7-c", { scale: 1 }, { scale: 1.06, duration: 0.3, ease: "sine.inOut", repeat: 3, yoyo: true }, 25.4);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;

@@ -27,3 +27,13 @@
 
 ## Dilphes (owner 2026-11-28)
 - CZ Vaccines, Spain. HS (gal ghotu) vaccine, 100 ml. Label: 2 ml cattle under 6 months and sheep/goats over 2 months, 5 ml cattle over 6 months, subcutaneous; zero days withdrawal; store refrigerated, do not freeze; under veterinary supervision. (Owner poster says 2 ml cows/buffalo, 1 ml sheep/goats: follow the box label if unsure.) Cutout: Video Edits/Raw/dilphes/box-cutout.png.
+
+## FMD vaccine — Foot and Mouth Disease Vaccine (FGBI ARRIAH, Russia) (owner 2026-11-29, arriving at KT)
+Source: owner's posters/leaflets in `Video Edits/Raw/fmd-arriah/`. Pakistan distributor on leaflet: Mustafa Brothers (do not show).
+- منہ کھر کی بیماری (FMD) ویکسین. Trivalent: serotypes A, O, Asia-1 (all three found in Pakistan). Inactivated, aluminium hydroxide gel + saponin.
+- Maker: Federal Centre for Animal Health (FGBI ARRIAH), Russia, since 1958; OIE/FAO reference lab for FMD.
+- Dose (subcutaneous, middle third of neck): cow/buffalo 2 ml, calves 2 ml, sheep/goat 1 ml.
+- First time: booster after 3-4 weeks (English leaflet; Urdu text says about a month), then every 6 months. Calves from 3 months.
+- Store 2-8 °C, never freeze, protect from light, shake well. 50 ml vial. Shelf life 18 months at 2-8 °C.
+- Symptoms the leaflet lists: high fever (104-106 °F), stops eating, blisters/sores in mouth, tongue, between hooves, teats/udder; heavy saliva; lameness; milk drops sharply; young calves can die suddenly (heart).
+- Wording: "بچاؤ میں مددگار / حفاظتی ٹیکہ"; buy only from an authentic shop with a proper cold chain (fake vaccines in the market, leaflet says so).

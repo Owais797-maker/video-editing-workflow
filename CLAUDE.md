@@ -72,7 +72,7 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **FARM PRAISE LINE (owner 2026-11-29):** under every Jeelani Cattle (Waseem sahab) clip AND every Naveed Goat Farm clip, add below the credit: "ماشاءاللہ دبا کر دودھ پلاتے ہیں!" (red, Mehr). Every Buttery Milk video (or mention) must use the clean Jeelani clips (`Video Edits/Raw/library-buttery-milk/jeelani-clean-*.mov`).
 
-**NO RELIGIOUS WORDS IN SALES (owner 2026-11-29: "دین کو ثواب کی حد تک رکھنا چاہتا ہوں"):** never use religious words or phrases (ماشاءاللہ, ان شاءاللہ, سبحان اللہ, Qurbani framing, etc.) in sales/promo hooks, scripts, captions or on-screen text. Deen stays for naat/religious content only.
+**NO RELIGIOUS WORDS IN SALES (owner 2026-11-29: "دین کو ثواب کی حد تک رکھنا چاہتا ہوں"):** never use religious words or phrases (ماشاءاللہ, ان شاءاللہ, سبحان اللہ, Qurbani framing, etc.) in sales/promo hooks, scripts, captions or on-screen text. Deen stays for naat/religious content only. Exception the owner confirmed: the farm praise line "ماشاءاللہ دبا کر دودھ پلاتے ہیں!" under Jeelani/Naveed credits STAYS (it praises the farm, it is not a sales line).
 
 **VIDEOS = NO SHOP BRANDING (owner 2026-11-26):** never put the Khyber Traders name, logo or number inside a video (resellers repost them). Thumbnails/posts: make a with-KT and a `-nokt` version.
 

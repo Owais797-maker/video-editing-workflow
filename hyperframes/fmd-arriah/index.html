@@ -74,15 +74,15 @@
       </div>
 
       <!-- S2 3.93-6.29: this is FMD, whole farm at risk -->
-      <div id="s2" class="scene dark">
-        <div id="s2-a" class="row ur" style="top:330px;font-size:76px;color:#ffd2d5">یہ ہے بھائی…</div>
-        <div id="s2-b" class="row ur" style="top:460px;font-family:Mehr;font-size:170px;line-height:1.4;color:#fff">منہ <span style="color:#ff4d57">کھر</span></div>
-        <div id="s2-fmd" class="row" style="top:720px;text-align:center"><span class="e" style="display:inline-block;font-size:44px;letter-spacing:6px;background:#ff4d57;color:#fff;border-radius:999px;padding:8px 30px">FOOT &amp; MOUTH DISEASE</span></div>
+      <div id="s2" class="scene">
+        <div id="s2-a" class="row ur" style="top:330px;font-size:76px;color:#2a2a2e">یہ ہے بھائی…</div>
+        <div id="s2-b" class="row ur" style="top:460px;font-family:Mehr;font-size:170px;line-height:1.4;color:var(--navy)">منہ <span style="color:var(--red)">کھر</span></div>
+        <div id="s2-fmd" class="row" style="top:720px;text-align:center"><span class="e" style="display:inline-block;font-size:44px;letter-spacing:6px;background:var(--red);color:#fff;border-radius:999px;padding:8px 30px">FOOT &amp; MOUTH DISEASE</span></div>
         <div id="herd" class="abs" style="left:110px;top:860px;width:790px;text-align:center;font-size:110px;line-height:1.2;letter-spacing:6px">
           <span id="h1">🐄</span><span id="h2">🐃</span><span id="h3">🐄</span><span id="h4">🐐</span><span id="h5">🐄</span><br>
           <span id="h6">🐃</span><span id="h7">🐄</span><span id="h8">🐑</span><span id="h9">🐄</span><span id="h10">🐃</span>
         </div>
-        <div id="s2-c" class="row ur" style="top:1170px;font-size:84px;color:#fff">پورا <b style="color:#ff4d57">باڑا</b> لے بیٹھے گا!</div>
+        <div id="s2-c" class="row ur" style="top:1170px;font-size:84px;color:#2a2a2e">پورا <b style="color:var(--red)">باڑا</b> لے بیٹھے گا!</div>
       </div>
 
       <!-- S3 6.29-10.36: prevention is better than cure; vaccinate healthy animals -->
@@ -117,7 +117,7 @@
       </div>
 
       <!-- S6 18.22-20.68: cold chain warning, owner's ice box -->
-      <div id="s6" class="scene" style="background:radial-gradient(ellipse 85% 60% at 50% 40%, #e8f7ff 0%, #cfeaf8 60%, #a9d6ef 100%)">
+      <div id="s6" class="scene">
         <div id="s6-a" class="row ur" style="top:320px;font-size:80px">اور <b style="color:var(--red)">سنو!</b></div>
         <div id="s6-box" class="pol" style="left:140px;top:470px;width:720px;height:760px;transform:rotate(-2deg);padding-bottom:70px">
           <video id="v-ice" class="clip" data-start="18.22" data-duration="2.46" data-media-start="0" src="assets/video/icebox.mp4" muted style="display:block;width:100%;height:100%;object-fit:cover"></video>
@@ -220,7 +220,7 @@
       slap("#s2-b", 4.1, 0);
       pop("#s2-fmd", 4.4);
       for (let i = 1; i <= 10; i++) tl.fromTo("#h" + i, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.15, ease: "back.out(3)" }, 4.5 + i * 0.04);
-      for (let i = 1; i <= 10; i++) tl.to("#h" + i, { filter: "grayscale(1) brightness(.55)", duration: 0.12 }, 5.1 + i * 0.08);
+      for (let i = 1; i <= 10; i++) tl.to("#h" + i, { filter: "grayscale(1) sepia(1) hue-rotate(-40deg) saturate(4) brightness(.8)", duration: 0.12 }, 5.1 + i * 0.08);
       rise("#s2-c", 5.1);
       tl.fromTo("#s2", { x: -10 }, { x: 0, duration: 0.3, ease: "steps(4)" }, 5.1);
 

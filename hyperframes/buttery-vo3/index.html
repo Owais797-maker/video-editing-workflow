@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont900.ttf"); font-weight: 900; }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); font-weight: 800; }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop600.ttf"); font-weight: 600; }
+      :root { --ink: #1c1a17; --red: #d7232e; --green: #1e8a3a; --butter: #f2b705; --paper: #f3ecdf; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink); font-family: "Noori"; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden;
+        background: radial-gradient(ellipse 90% 60% at 50% 42%, #fffaf0 0%, var(--paper) 60%, #e4d6bd 100%); }
+      #s1 { opacity: 1; }
+      #s2 > *, #s3 > *, #s4 > *, #s5 > * { margin-top: 110px; }
+      .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 62%, rgba(0,0,0,.5) 100%); }
+      .grain { position: absolute; left: 0; top: 0; opacity: .28; mix-blend-mode: multiply; pointer-events: none; }
+      .ur { direction: rtl; text-align: center; font-family: "Noori"; line-height: 1.55; }
+      .ur b { font-family: "Aslam"; font-weight: 400; }
+      .e { font-family: "Pop"; font-weight: 800; direction: ltr; unicode-bidi: isolate; }
+      .row { position: absolute; left: 90px; right: 150px; }
+      .abs { position: absolute; }
+      .emo { position: absolute; line-height: 1; }
+      .plate { display: inline-block; padding: 0 .42em .1em; border-radius: .2em; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+      .chip { display: inline-block; direction: rtl; font-family: "Noori"; font-size: 66px; line-height: 1.5; background: #fff; color: var(--ink); border-radius: 22px; padding: 0 26px 6px; box-shadow: 0 12px 26px rgba(0,0,0,.35); border: 5px solid var(--ink); }
+      .chip.r { background: var(--red); color: #fff; border-color: #fff; }
+      .strip { display: inline-block; padding: 4px 40px 14px; background: #fff; box-shadow: 0 10px 22px rgba(0,0,0,.18);
+        clip-path: polygon(0 6%, 4% 0, 9% 5%, 15% 1%, 22% 6%, 30% 0, 38% 5%, 46% 1%, 54% 6%, 62% 0, 70% 5%, 78% 1%, 86% 6%, 93% 0, 100% 5%,
+                           98% 50%, 100% 95%, 94% 100%, 87% 94%, 79% 100%, 71% 95%, 63% 100%, 55% 94%, 47% 100%, 39% 95%, 31% 100%, 23% 94%, 15% 100%, 8% 95%, 2% 100%, 0 94%, 2% 50%); }
+      .tape { position: absolute; width: 150px; height: 46px; background: rgba(242,183,5,.75); box-shadow: 0 2px 6px rgba(0,0,0,.12); z-index: 6; }
+      .polaroid { position: absolute; background: #fff; padding: 18px 18px 108px; box-shadow: 0 22px 44px rgba(0,0,0,.28); }
+      .polaroid video { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .credit { position: absolute; left: 0; right: 0; bottom: 10px; direction: rtl; text-align: center; font: 400 32px/1.35 "Mehr"; white-space: nowrap; }
+      .praise { font: 400 29px/1.35 "Mehr"; color: var(--red); }
+      .stamp { position: absolute; border: 10px solid; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 5; }
+      .mk { position: relative; display: inline-block; white-space: nowrap; }
+      .mk > span, .mk > b { position: relative; z-index: 1; }
+      .mk svg { position: absolute; overflow: visible; }
+      .mk.ci svg { left: -6%; top: -10%; width: 112%; height: 125%; z-index: 2; }
+      .mk.sc svg { left: -3%; top: 14%; width: 106%; height: 72%; z-index: 2; }
+      .mk path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .bubble { position: absolute; background: #fff; border: 7px solid var(--ink); border-radius: 60px; padding: 6px 48px 24px; box-shadow: 12px 14px 0 var(--ink); z-index: 6; }
+      .bubble:after { content: ""; position: absolute; right: 140px; bottom: -48px; border-left: 28px solid transparent; border-right: 28px solid transparent; border-top: 48px solid var(--ink); }
+      #rim { position: absolute; inset: 0; background: #fbf7ee; z-index: 15; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16.8" data-width="1080" data-height="1920" data-fps="30">
+      <svg width="0" height="0" style="position:absolute">
+        <filter id="paperNoise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7" /><feColorMatrix type="saturate" values="0" /></filter>
+        <filter id="wblur" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur id="wblur-node" in="SourceGraphic" stdDeviation="0 0" /></filter>
+      </svg>
+
+      <!-- S1 0-4.96 HOOK: real goats at the mandi, buyers walk past -->
+      <div id="s1" class="scene">
+        <video id="v-mandi" class="clip full" data-start="0" data-duration="4.96" data-media-start="0" src="assets/video/mandi.mp4" muted></video>
+        <div class="shade"></div>
+        <div id="s1-h" class="row ur" style="top:300px"><span class="plate" style="background:var(--red);color:#fff;font-size:100px;line-height:1.45">یار! بکرا <b style="color:#ffd84a">بکتا</b> کیوں نہیں؟</span></div>
+        <div id="ch1" class="abs" style="left:470px;top:820px;z-index:5"><span class="chip">🦴 پسلیاں نظر آ رہی ہیں</span></div>
+        <div id="ch2" class="abs" style="left:110px;top:980px;z-index:5"><span class="chip">😐 کھال میں چمک نہیں</span></div>
+        <div id="ch3" class="abs" style="left:300px;top:1150px;z-index:5"><span class="chip r">🚶 گاہک آگے نکل گیا!</span></div>
+      </div>
+
+      <!-- S2 4.96-6.96: the problem is the feed -->
+      <div id="s2" class="scene">
+        <div id="s2-a" class="row ur" style="top:420px;font-size:86px">مسئلہ <span class="mk sc"><span>بکرے</span><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path id="mk-bakra" d="M 6 13 C 34 9.5, 66 11, 94 9 C 60 15, 26 16, 7 20 C 36 18, 68 21, 93 18 C 62 25, 28 27, 8 29" stroke="var(--red)" stroke-width="3.5" opacity=".8" /></svg></span> میں نہیں بھائی…</div>
+        <div id="s2-goat" class="emo" style="left:400px;top:600px;font-size:260px">🐐</div>
+        <div id="s2-b" class="row ur" style="top:960px;font-size:150px;font-family:Mehr;line-height:1.45"><span class="mk ci"><span style="color:var(--green)">خوراک</span><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path id="mk-food" d="M 22 7 C 58 1, 95 8, 97 20 C 99 31, 74 38, 44 37 C 16 36, 2 29, 3 19 C 4 10, 22 4, 52 4.5" stroke="var(--red)" stroke-width="2.8" /></svg></span> میں ہے!</div>
+      </div>
+
+      <!-- S3 6.96-8.52: Buttery Milk slap -->
+      <div id="s3" class="scene">
+        <div id="s3-title" class="row" style="top:300px;text-align:center"><span class="strip m" style="font-family:Mont;font-weight:900;font-size:92px;letter-spacing:-2px">BUTTERY <span style="color:var(--red)">MILK</span></span></div>
+        <img id="s3-bag" src="assets/img/bag.png" style="position:absolute;left:300px;top:470px;height:640px;filter:drop-shadow(0 30px 34px rgba(0,0,0,.3))" />
+        <div class="tape" style="left:280px;top:480px;transform:rotate(-24deg)"></div>
+        <div class="tape" style="left:640px;top:480px;transform:rotate(22deg)"></div>
+        <div id="s3-b" class="row" style="top:1150px;text-align:center"><span class="strip ur" style="font-size:96px;line-height:1.5"><b style="color:var(--red)">بٹری ملک</b> پلاؤ، بس!</span></div>
+        <div id="sp1" class="emo" style="left:200px;top:560px;font-size:90px">💥</div>
+        <div id="sp2" class="emo" style="left:780px;top:780px;font-size:80px">✨</div>
+      </div>
+
+      <!-- S4 8.52-11.10: 28% milk fat, roundness + shine -->
+      <div id="s4" class="scene">
+        <div id="s4-pol" class="polaroid" style="left:120px;top:300px;width:520px;height:780px">
+          <video id="v-mix" class="clip" data-start="8.52" data-duration="2.58" data-media-start="0" src="assets/video/mix.mp4" muted></video>
+          <div class="credit">وسیم صاحب، جیلانی کیٹل والے<br><span class="praise">ماشاءاللہ دبا کر دودھ پلاتے ہیں!</span></div>
+        </div>
+        <div class="tape" style="left:80px;top:292px;transform:rotate(-30deg)"></div>
+        <div id="s4-stamp" class="stamp" style="left:560px;top:420px;width:340px;height:340px;border-color:var(--butter);background:#fff8dc">
+          <div class="e" style="font-family:Mont;font-weight:900;font-size:108px;line-height:1">28%</div>
+          <div class="e" style="font-family:Mont;font-weight:900;font-size:32px;color:#b88400;letter-spacing:3px">MILK FAT</div>
+        </div>
+        <div id="s4-c1" class="abs" style="left:600px;top:820px;z-index:6"><span class="chip">🟡 گولائی</span></div>
+        <div id="s4-c2" class="abs" style="left:640px;top:960px;z-index:6"><span class="chip">✨ چمک</span></div>
+      </div>
+
+      <!-- S5 11.10-13.17: 34% protein, meat weight -->
+      <div id="s5" class="scene">
+        <div id="s5-pol" class="polaroid" style="left:380px;top:300px;width:520px;height:780px">
+          <video id="v-drink" class="clip" data-start="11.10" data-duration="2.07" data-media-start="0" src="assets/video/drink.mp4" muted></video>
+          <div class="credit">وسیم صاحب، جیلانی کیٹل والے<br><span class="praise">ماشاءاللہ دبا کر دودھ پلاتے ہیں!</span></div>
+        </div>
+        <div class="tape" style="left:790px;top:292px;transform:rotate(28deg)"></div>
+        <div id="s5-stamp" class="stamp" style="left:110px;top:420px;width:340px;height:340px;border-color:var(--green);background:#ecf8ee">
+          <div class="e" style="font-family:Mont;font-weight:900;font-size:108px;line-height:1;color:var(--green)">34%</div>
+          <div class="e" style="font-family:Mont;font-weight:900;font-size:32px;color:var(--green);letter-spacing:3px">PROTEIN</div>
+        </div>
+        <div id="s5-c1" class="abs" style="left:110px;top:840px;z-index:6"><span class="chip r">💪 گوشت والا وزن</span></div>
+      </div>
+
+      <!-- S6 13.17-16.8: strong animal full-bleed, customer asks -->
+      <div id="s6" class="scene">
+        <video id="v-bull" class="clip full" data-start="13.17" data-duration="3.63" data-media-start="0" src="assets/video/bull.mp4" muted></video>
+        <div class="shade"></div>
+        <div id="s6-a" class="row ur" style="top:300px"><span class="plate" style="background:#fff;color:var(--ink);font-size:70px;line-height:1.5">پھر <b style="color:var(--red)">گاہک</b> خود بولے گا…</span></div>
+        <div id="s6-bub" class="bubble ur" style="left:150px;top:500px;font-size:90px;white-space:nowrap">واہ یار! <b style="color:var(--red)">کتنے کا</b> ہے؟</div>
+        <img id="s6-bag" src="assets/img/bag.png" style="position:absolute;left:90px;top:1000px;height:360px;z-index:6;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))" />
+        <div id="s6-t" class="abs" style="left:440px;top:1290px;z-index:6"><span class="strip" style="font-family:Mont;font-weight:900;font-size:56px">BUTTERY <span style="color:var(--red)">MILK</span></span></div>
+      </div>
+
+      <div id="rim"></div>
+      <svg class="grain" width="1080" height="1920" style="z-index:30"><rect width="100%" height="100%" filter="url(#paperNoise)" /></svg>
+
+      <audio id="vo" data-start="0" data-duration="15.53" src="assets/audio/voice.wav" data-volume="1"></audio>
+      <audio id="fx0" data-start="0" data-duration="0.66" src="assets/audio/impact.wav" data-volume="0.28"></audio>
+      <audio id="fx-c1" data-start="0.99" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.34"></audio>
+      <audio id="fx-c2" data-start="2.19" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.34"></audio>
+      <audio id="fx-c3" data-start="3.36" data-duration="0.29" src="assets/audio/drip_bubble.wav" data-volume="0.36"></audio>
+      <audio id="fx-t1" data-start="4.85" data-duration="0.88" src="assets/audio/swish.wav" data-volume="0.3"></audio>
+      <audio id="fx-mk" data-start="5.4" data-duration="0.09" src="assets/audio/click_soft.wav" data-volume="0.4"></audio>
+      <audio id="fx-food" data-start="6.28" data-duration="0.66" src="assets/audio/impact.wav" data-volume="0.22"></audio>
+      <audio id="fx-w1" data-start="6.86" data-duration="1.05" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="fx-bag" data-start="7.0" data-duration="1.0" src="assets/audio/boom.wav" data-volume="0.2"></audio>
+      <audio id="fx-w2" data-start="8.42" data-duration="1.05" src="assets/audio/whoosh_fast.wav" data-volume="0.2"></audio>
+      <audio id="fx-st1" data-start="8.7" data-duration="0.66" src="assets/audio/impact.wav" data-volume="0.2"></audio>
+      <audio id="fx-g" data-start="9.97" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.32"></audio>
+      <audio id="fx-ch" data-start="10.71" data-duration="0.42" src="assets/audio/ching.wav" data-volume="0.16"></audio>
+      <audio id="fx-t2" data-start="11.0" data-duration="0.88" src="assets/audio/swish.wav" data-volume="0.3"></audio>
+      <audio id="fx-st2" data-start="11.3" data-duration="0.66" src="assets/audio/impact.wav" data-volume="0.2"></audio>
+      <audio id="fx-gw" data-start="12.19" data-duration="0.29" src="assets/audio/drip_bubble.wav" data-volume="0.34"></audio>
+      <audio id="fx-w3" data-start="13.07" data-duration="1.05" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="fx-bub" data-start="14.2" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.4"></audio>
+      <audio id="fx-end" data-start="15.5" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.16"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pop = (s, t, x = {}) => tl.fromTo(s, { scale: 0.2, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.34, ease: "back.out(2.6)", ...x }, t);
+      const slap = (s, t, r = 0) => tl.fromTo(s, { scale: 1.7, opacity: 0, rotation: r * 3 }, { scale: 1, opacity: 1, rotation: r, duration: 0.26, ease: "power4.out" }, t);
+      const drop = (s, t, r) => tl.fromTo(s, { y: -240, opacity: 0, rotation: r - 10 }, { y: 0, opacity: 1, rotation: r, duration: 0.4, ease: "back.out(1.6)" }, t);
+      const wob = (s, t, n) => tl.fromTo(s, { rotation: -2 }, { rotation: 2, duration: 0.22, ease: "steps(2)", repeat: n, yoyo: true }, t);
+      function mark(id, t, d = 0.45) { const p = document.getElementById(id); const L = p.getTotalLength();
+        p.style.strokeDasharray = L; gsap.set(p, { strokeDashoffset: L, opacity: 0 }); tl.set(p, { opacity: id === "mk-bakra" ? 0.8 : 1 }, t);
+        tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t); }
+      // torn-paper-rip (registry)
+      let seed = 0x7a9e11cf; const rnd = () => { seed = (Math.imul(1664525, seed) + 1013904223) >>> 0; return seed / 4294967296; };
+      function noise(k) { const a = []; for (let i = 0; i <= k; i++) a.push(rnd() * 2 - 1);
+        return v => { const f = v * k, i = Math.min(k - 1, Math.floor(f)); let u = f - i; u = u * u * (3 - 2 * u); return a[i] + (a[i + 1] - a[i]) * u; }; }
+      const ROWS = 120, PX = 100 / 1080, wander = noise(6), core = noise(14), EDGE = [];
+      for (let r = 0; r <= ROWS; r++) { const v = r / ROWS; EDGE.push({ y: (v * 100).toFixed(2) + "%", off: (v - 0.5) * 3 + (wander(v) * 40 + (rnd() * 2 - 1) * 3.5) * PX, rim: (10 + 8 * (core(v) * 0.5 + 0.5)) * PX }); }
+      const rimEl = document.getElementById("rim");
+      function tear(inSel, outSel, t, d = 0.5) { const el = document.querySelector(inSel); const M = 8;
+        const paint = p => { const e = p < 0.3 ? 0.2 * Math.pow(p / 0.3, 2) : 0.2 + 0.8 * (1 - Math.pow(1 - (p - 0.3) / 0.7, 3));
+          const bx = -M + (100 + 2 * M) * e; let a = "0% 0%", fwd = [], bk = [];
+          for (let i = 0; i <= ROWS; i++) { const r = EDGE[i], x = bx + r.off; a += `, ${x.toFixed(2)}% ${r.y}`; fwd.push(`${x.toFixed(2)}% ${r.y}`); bk.unshift(`${(x + r.rim).toFixed(2)}% ${r.y}`); }
+          a += ", 0% 100%"; el.style.clipPath = p >= 1 ? "none" : `polygon(${a})`; rimEl.style.clipPath = `polygon(${fwd.concat(bk).join(", ")})`; };
+        const pr = { p: 0 }; tl.set(inSel, { opacity: 1 }, t); tl.set(rimEl, { opacity: 1 }, t);
+        tl.fromTo(pr, { p: 0 }, { p: 1, duration: d, ease: "none", immediateRender: false, onUpdate: () => paint(pr.p), onStart: () => paint(pr.p) }, t);
+        tl.set(rimEl, { opacity: 0 }, t + d); tl.set(outSel, { opacity: 0 }, t + d); el.style.clipPath = "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)"; }
+      // whip-pan-cut (registry)
+      const blurNode = document.getElementById("wblur-node");
+      function whip(outSel, inSel, t, d = 0.34) { const bp = { v: 0 }; const setB = () => blurNode.setAttribute("stdDeviation", bp.v.toFixed(2) + " 0");
+        tl.set([outSel, inSel], { filter: "url(#wblur)" }, t); tl.set(inSel, { opacity: 1 }, t);
+        tl.fromTo(outSel, { x: 0 }, { x: -1100, duration: d, ease: "power3.in" }, t);
+        tl.fromTo(inSel, { x: 1100 }, { x: 0, duration: d, ease: "power3.out", immediateRender: false }, t + d * 0.5);
+        tl.fromTo(bp, { v: 0 }, { v: 16, duration: d * 0.75, ease: "power2.in", immediateRender: false, onUpdate: setB }, t);
+        tl.fromTo(bp, { v: 16 }, { v: 0, duration: d * 0.75, ease: "power2.out", immediateRender: false, onUpdate: setB }, t + d * 0.75);
+        tl.set(outSel, { opacity: 0 }, t + d); tl.set([outSel, inSel], { filter: "none" }, t + d * 1.5); }
+
+      // S1 hook: plate visible at frame 0, punch-in on real footage
+      tl.fromTo("#v-mandi", { scale: 1.22 }, { scale: 1.04, duration: 0.4, ease: "power3.out" }, 0);
+      tl.to("#v-mandi", { scale: 1.12, duration: 4.5, ease: "none" }, 0.4);
+      tl.fromTo("#s1-h", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "power2.out" }, 0);
+      pop("#ch1", 0.99); pop("#ch2", 2.19); pop("#ch3", 3.36);
+      wob("#ch3", 3.7, 3);
+
+      // S2 tear
+      tear("#s2", "#s1", 4.85);
+      tl.fromTo("#s2-a", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 5.0);
+      mark("mk-bakra", 5.4, 0.4);
+      pop("#s2-goat", 5.3);
+      wob("#s2-goat", 5.6, 3);
+      slap("#s2-b", 6.2, 0);
+      mark("mk-food", 6.4, 0.4);
+
+      // S3 whip + bag slap
+      whip("#s2", "#s3", 6.86);
+      slap("#s3-bag", 7.0, 0);
+      drop("#s3-title", 7.1, -3);
+      drop("#s3-b", 7.25, -2);
+      pop("#sp1", 7.05); pop("#sp2", 7.3);
+      tl.fromTo("#s3-bag", { y: 0 }, { y: -16, duration: 0.3, ease: "sine.inOut", repeat: 3, yoyo: true }, 7.4);
+
+      // S4 whip
+      whip("#s3", "#s4", 8.42);
+      drop("#s4-pol", 8.55, -3);
+      slap("#s4-stamp", 8.75, 8);
+      pop("#s4-c1", 9.97); pop("#s4-c2", 10.71);
+      wob("#s4-pol", 9.1, 5);
+
+      // S5 tear
+      tear("#s5", "#s4", 11.0);
+      drop("#s5-pol", 11.12, 3);
+      slap("#s5-stamp", 11.3, -8);
+      pop("#s5-c1", 12.19);
+      wob("#s5-pol", 11.7, 4);
+
+      // S6 whip to full-bleed animal + bubble + bag
+      whip("#s5", "#s6", 13.07);
+      tl.fromTo("#v-bull", { scale: 1.15 }, { scale: 1.0, duration: 0.5, ease: "power3.out" }, 13.2);
+      pop("#s6-a", 13.2);
+      tl.fromTo("#s6-bub", { scale: 0, opacity: 0, transformOrigin: "75% 100%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.6)" }, 14.2);
+      tl.fromTo("#s6-bag", { x: -400, rotation: -20, opacity: 0 }, { x: 0, rotation: 6, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 15.4);
+      drop("#s6-t", 15.55, -3);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

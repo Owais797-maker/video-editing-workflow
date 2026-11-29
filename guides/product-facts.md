@@ -37,3 +37,4 @@ Source: owner's posters/leaflets in `Video Edits/Raw/fmd-arriah/`. Pakistan dist
 - Store 2-8 °C, never freeze, protect from light, shake well. 50 ml vial. Shelf life 18 months at 2-8 °C.
 - Symptoms the leaflet lists: high fever (104-106 °F), stops eating, blisters/sores in mouth, tongue, between hooves, teats/udder; heavy saliva; lameness; milk drops sharply; young calves can die suddenly (heart).
 - Wording: "بچاؤ میں مددگار / حفاظتی ٹیکہ"; buy only from an authentic shop with a proper cold chain (fake vaccines in the market, leaflet says so).
+- Bottle mockup with KT watermark: Video Edits/Raw/fmd-arriah/bottle-kt.png (label shows MRP Rs. 18,000 + Mustafa Brothers: MASK both in videos). Pak Reg. No. 052400, 50 ml, 18 months.

@@ -14,6 +14,7 @@ R=Path('/home/user/video-editing-workflow')
 F=lambda g: str(next(R.joinpath('fonts').rglob(g)))
 fonts=[{"family":"Noori","path":F("JameelNooriNastaleeq-400.ttf"),"weight":400,"style":"normal"},
  {"family":"Aslam","path":F("Aslam-400.ttf"),"weight":400,"style":"normal"},
+ {"family":"Mehr","path":F("MehrNastaliq-400.ttf"),"weight":400,"style":"normal"},
  {"family":"Montserrat","path":F("Montserrat-900.ttf"),"weight":900,"style":"normal"},
  {"family":"Montserrat","path":F("Montserrat-500.ttf"),"weight":500,"style":"normal"},
  {"family":"Poppins","path":F("Poppins-600.ttf"),"weight":600,"style":"normal"},
@@ -37,7 +38,7 @@ css=f"""
 .top b{{font-weight:900;color:{INK};letter-spacing:6px}} .top i{{font-style:normal;color:{P}}}
 .l1{{position:absolute;top:{c.get("l1_top",196)}px;left:0;right:0;text-align:center;direction:rtl;font:{c.get("l1_size",66)}px/1.55 Noori;color:#2a2a2e}}
 .l1 span{{font-family:Aslam;color:{P};font-size:1.12em}}
-.hero{{position:absolute;top:{c.get("hero_top",322)}px;left:0;right:0;text-align:center;direction:rtl;font:{c.get('hero_size',150)}px/1.3 Aslam;
+.hero{{position:absolute;top:{c.get("hero_top",322)}px;left:0;right:0;text-align:center;direction:rtl;font:{c.get('hero_size',150)}px/1.3 {c.get('hero_font','Aslam')};
  background:linear-gradient(180deg,{P2} 0%,{P} 60%,{PD} 100%);-webkit-background-clip:text;color:transparent;
  filter:drop-shadow(0 14px 18px rgba(0,0,0,.14))}}
 .tonic{{position:absolute;top:{c.get("en_top",548)}px;left:0;right:0;text-align:center}}

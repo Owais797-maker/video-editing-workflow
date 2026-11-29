@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont900.ttf"); font-weight: 900; }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); font-weight: 800; }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop600.ttf"); font-weight: 600; }
+      :root { --ink: #3a1d28; --rose: #e2365b; --rose2: #ff6f61; --gold: #f4a300; --cream: #fff7ee; --mut: #8a6a70; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #ffe9dc; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: var(--ink); font-family: "Noori"; }
+      .warm, .scene { background:
+        radial-gradient(circle at 18% 22%, rgba(255,255,255,.55) 0 60px, transparent 61px),
+        radial-gradient(circle at 84% 64%, rgba(255,255,255,.35) 0 90px, transparent 91px),
+        radial-gradient(circle at 72% 14%, rgba(255,200,150,.35) 0 40px, transparent 41px),
+        radial-gradient(ellipse 90% 60% at 50% 42%, #fff7ef 0%, #ffe3d3 55%, #ffc9b8 100%); }
+      .warm { position: absolute; inset: 0; }
+      .scene { position: absolute; inset: 0; opacity: 0; }
+      #s1 { opacity: 1; }
+      .grain { position: absolute; left: 0; top: 0; opacity: .2; mix-blend-mode: multiply; pointer-events: none; }
+      .ur { direction: rtl; text-align: center; font-family: "Noori"; line-height: 1.55; }
+      .ur b { font-family: "Aslam"; font-weight: 400; }
+      .e { font-family: "Pop"; font-weight: 800; direction: ltr; unicode-bidi: isolate; }
+      .row { position: absolute; left: 90px; right: 150px; }
+      .abs { position: absolute; }
+      .emo { position: absolute; line-height: 1; }
+      .card { position: absolute; width: 360px; height: 400px; background: var(--cream); border-radius: 22px; box-shadow: 0 24px 46px rgba(120,40,40,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .tape { position: absolute; width: 130px; height: 40px; background: rgba(244,163,0,.7); box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+      .strip { display: inline-block; padding: 4px 40px 14px; background: #fff; box-shadow: 0 10px 22px rgba(120,40,40,.18);
+        clip-path: polygon(0 6%, 4% 0, 9% 5%, 15% 1%, 22% 6%, 30% 0, 38% 5%, 46% 1%, 54% 6%, 62% 0, 70% 5%, 78% 1%, 86% 6%, 93% 0, 100% 5%,
+                           98% 50%, 100% 95%, 94% 100%, 87% 94%, 79% 100%, 71% 95%, 63% 100%, 55% 94%, 47% 100%, 39% 95%, 31% 100%, 23% 94%, 15% 100%, 8% 95%, 2% 100%, 0 94%, 2% 50%); }
+      .stamp { position: absolute; border: 9px solid var(--rose); color: var(--rose); border-radius: 16px; padding: 2px 24px; font: 900 56px "Mont"; letter-spacing: 3px; background: rgba(255,255,255,.7); }
+      .mk { position: relative; display: inline-block; white-space: nowrap; }
+      .mk > span, .mk > b { position: relative; z-index: 1; }
+      .mk svg { position: absolute; overflow: visible; }
+      .mk.hl svg { left: -4%; top: 16%; width: 108%; height: 76%; z-index: 0; }
+      .mk.ci svg { left: -5%; top: -10%; width: 110%; height: 125%; z-index: 2; }
+      .mk path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      /* persistent heading */
+      #head { position: absolute; top: 232px; left: 60px; right: 120px; text-align: center; z-index: 20; }
+      #head .k { display: inline-block; font: 800 32px "Pop"; letter-spacing: 10px; color: #fff; background: var(--ink); border-radius: 999px; padding: 6px 26px; margin-bottom: 10px; }
+      #head .p { display: inline-block; direction: rtl; font-family: "Mehr"; font-size: 116px; line-height: 1.45; color: #fff; padding: 0 .45em .08em; border-radius: .25em;
+        background: linear-gradient(135deg, var(--rose2), var(--rose) 60%, #b81f45); box-shadow: 0 14px 30px rgba(180,30,60,.35); }
+      #head .p span { color: #ffe27a; }
+      #tagb { position: absolute; top: 1395px; left: 0; right: 60px; text-align: center; z-index: 20; }
+      #tagb span { display: inline-block; font: 800 30px "Pop"; letter-spacing: 3px; color: var(--ink); background: rgba(255,255,255,.9); border-radius: 999px; padding: 8px 24px; box-shadow: 0 6px 16px rgba(120,40,40,.15); }
+      #tagb span i { font-style: normal; color: var(--rose); }
+      #rim { position: absolute; inset: 0; background: #fffaf2; z-index: 15; opacity: 0; }
+      .cbox { position: absolute; left: 110px; width: 800px; height: 130px; background: #fff; border-radius: 65px; box-shadow: 0 18px 40px rgba(120,40,40,.18); display: flex; align-items: center; padding: 0 34px; direction: ltr; gap: 18px; }
+      .cbox .av { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--rose)); display: flex; align-items: center; justify-content: center; font-size: 46px; flex: none; }
+      .cbox .tx { font: 800 44px "Pop"; color: #1d4ed8; flex: 1; white-space: nowrap; }
+      .cbox .tx em { font-style: normal; color: var(--ink); }
+      .cbox .send { font: 800 32px "Pop"; color: #fff; background: #1d9bf0; border-radius: 999px; padding: 12px 26px; flex: none; }
+      #cur { display: inline-block; width: 4px; height: 46px; background: var(--ink); vertical-align: middle; margin-left: 2px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.6" data-width="1080" data-height="1920" data-fps="30">
+      <svg width="0" height="0" style="position:absolute">
+        <filter id="paperNoise"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="5" /><feColorMatrix type="saturate" values="0" /></filter>
+        <filter id="wblur" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur id="wblur-node" in="SourceGraphic" stdDeviation="0 0" /></filter>
+      </svg>
+      <div class="warm"></div>
+
+      <!-- S1 0-4.14: friend spends on you -->
+      <div id="s1" class="scene">
+        <div id="f1" class="emo" style="left:140px;top:600px;font-size:240px">🧑🏻</div>
+        <div id="f2" class="emo" style="left:620px;top:600px;font-size:240px">🧑🏽</div>
+        <div id="money" class="emo" style="left:640px;top:640px;font-size:110px">💸</div>
+        <div id="s1-heart" class="emo" style="left:450px;top:650px;font-size:120px">🤝</div>
+        <div id="s1-a" class="row ur" style="top:930px;font-size:80px">جو دوست تم پر <b style="color:var(--rose)">پیسے</b> خرچ کر رہا ہے نا…</div>
+        <div id="s1-b" class="row ur" style="top:1110px;font-size:92px">اسے کبھی <span class="mk ci"><b style="color:var(--rose)">ہلکے میں</b><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path id="mk-halka" d="M 22 7 C 58 1, 95 8, 97 20 C 99 31, 74 38, 44 37 C 16 36, 2 29, 3 19 C 4 10, 22 4, 52 4.5" stroke="var(--rose)" stroke-width="2.8" /></svg></span> مت لینا!</div>
+      </div>
+
+      <!-- S2 4.14-8.34: sleep + hard work sacrificed -->
+      <div id="s2" class="scene">
+        <div id="c1" class="card" style="left:110px;top:540px"><div style="font-size:170px;line-height:1.1">🌙</div><div class="ur" style="font-size:72px">اپنی <b style="color:var(--rose)">نیندیں</b></div></div>
+        <div id="c2" class="card" style="left:560px;top:570px"><div style="font-size:170px;line-height:1.1">💪</div><div class="ur" style="font-size:72px">اپنی <b style="color:var(--rose)">محنت</b></div></div>
+        <div class="tape" style="left:120px;top:528px;transform:rotate(-26deg)"></div>
+        <div class="tape" style="left:800px;top:558px;transform:rotate(24deg)"></div>
+        <div id="s2-st" class="stamp" style="left:300px;top:1000px">SACRIFICE</div>
+        <div id="s2-a" class="row" style="top:1110px;text-align:center"><span class="strip ur" style="font-size:78px;line-height:1.5">قربان کر کے…</span></div>
+        <div id="s2-b" class="row ur" style="top:1260px;font-size:64px;color:var(--mut)">جو کچھ حاصل کر رہا ہے</div>
+      </div>
+
+      <!-- S3 8.34-9.72: he spends it on you -->
+      <div id="s3" class="scene">
+        <div id="bigheart" class="emo" style="left:320px;top:560px;font-size:420px">❤️</div>
+        <div id="co1" class="emo" style="left:300px;top:470px;font-size:80px">🪙</div>
+        <div id="co2" class="emo" style="left:520px;top:450px;font-size:80px">🪙</div>
+        <div id="co3" class="emo" style="left:700px;top:480px;font-size:80px">🪙</div>
+        <div id="s3-a" class="row ur" style="top:1120px;font-size:110px;font-family:Mehr;line-height:1.5">وہ <span class="mk hl"><span style="color:var(--rose)">تم پر</span><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path id="mk-tum" d="M 3 24 C 22 20.5, 47 25.5, 68 22.5 C 79 21, 90 23, 97 21.5" stroke="#ffd166" stroke-width="26" /></svg></span> لگا رہا ہے!</div>
+      </div>
+
+      <!-- S4 9.72-15.6: mention that friend -->
+      <div id="s4" class="scene">
+        <div id="s4-a" class="row ur" style="top:580px;font-size:84px">اپنے ایسے دوست کو</div>
+        <div id="s4-b" class="row" style="top:730px;text-align:center"><span class="strip e" style="font-size:110px;color:var(--rose);letter-spacing:2px">MENTION</span></div>
+        <div id="s4-c" class="row ur" style="top:920px;font-size:70px">کرو جو تم پر پیسے خرچ کرتا ہے 👇</div>
+        <div id="cb" class="cbox" style="top:1050px"><div class="av">🧑🏽</div><div class="tx"><span id="typed"></span><span id="cur"></span></div><div id="send" class="send">Post</div></div>
+        <div id="tap" class="emo" style="left:800px;top:1140px;font-size:110px;z-index:6">👆</div>
+        <div id="h1" class="emo" style="left:820px;top:1210px;font-size:70px">❤️</div>
+        <div id="h2" class="emo" style="left:700px;top:1230px;font-size:56px">💛</div>
+        <div id="h3" class="emo" style="left:600px;top:1220px;font-size:50px">💕</div>
+      </div>
+
+      <div id="rim"></div>
+      <svg class="grain" width="1080" height="1920" style="z-index:30"><rect width="100%" height="100%" filter="url(#paperNoise)" /></svg>
+      <div id="head"><div class="k">FRIENDSHIP 🤝</div><br><div class="p">ایسے دوست کی <span>قدر</span> کرو!</div></div>
+      <div id="tagb"><span>OWAIS <i>TURABI</i></span></div>
+
+      <audio id="vo" data-start="0" data-duration="13.67" src="assets/audio/voice.wav" data-volume="1"></audio>
+      <audio id="fx0" data-start="0" data-duration="0.66" src="assets/audio/impact.wav" data-volume="0.24"></audio>
+      <audio id="fx-f1" data-start="0.05" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.3"></audio>
+      <audio id="fx-f2" data-start="0.2" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.3"></audio>
+      <audio id="fx-money" data-start="1.0" data-duration="0.88" src="assets/audio/swish.wav" data-volume="0.2"></audio>
+      <audio id="fx-ch" data-start="1.55" data-duration="0.42" src="assets/audio/ching.wav" data-volume="0.16"></audio>
+      <audio id="fx-mk1" data-start="3.0" data-duration="0.09" src="assets/audio/click_soft.wav" data-volume="0.4"></audio>
+      <audio id="fx-t1" data-start="4.0" data-duration="0.88" src="assets/audio/swish.wav" data-volume="0.3"></audio>
+      <audio id="fx-c1" data-start="4.86" data-duration="0.29" src="assets/audio/drip_bubble.wav" data-volume="0.34"></audio>
+      <audio id="fx-c2" data-start="5.8" data-duration="0.29" src="assets/audio/drip_bubble.wav" data-volume="0.34"></audio>
+      <audio id="fx-st" data-start="6.24" data-duration="0.66" src="assets/audio/impact.wav" data-volume="0.24"></audio>
+      <audio id="fx-w1" data-start="8.2" data-duration="1.05" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="fx-heart" data-start="8.5" data-duration="0.26" src="assets/audio/drip_plink.wav" data-volume="0.34"></audio>
+      <audio id="fx-coin" data-start="8.9" data-duration="0.42" src="assets/audio/ching.wav" data-volume="0.14"></audio>
+      <audio id="fx-z" data-start="9.62" data-duration="1.0" src="assets/audio/boom.wav" data-volume="0.16"></audio>
+      <audio id="fx-mn" data-start="10.86" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.32"></audio>
+      <audio id="fx-k1" data-start="11.6" data-duration="0.09" src="assets/audio/click_soft.wav" data-volume="0.22"></audio>
+      <audio id="fx-k2" data-start="11.85" data-duration="0.09" src="assets/audio/click_soft.wav" data-volume="0.22"></audio>
+      <audio id="fx-k3" data-start="12.1" data-duration="0.09" src="assets/audio/click_soft.wav" data-volume="0.22"></audio>
+      <audio id="fx-k4" data-start="12.35" data-duration="0.09" src="assets/audio/click_soft.wav" data-volume="0.22"></audio>
+      <audio id="fx-tap" data-start="13.75" data-duration="0.09" src="assets/audio/click_soft.wav" data-volume="0.55"></audio>
+      <audio id="fx-love" data-start="13.85" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.16"></audio>
+    </div>
+
+    <script>
+      const END = 15.6;
+      const tl = gsap.timeline({ paused: true });
+      const pop = (s, t, x = {}) => tl.fromTo(s, { scale: 0.3, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.36, ease: "back.out(2.4)", ...x }, t);
+      const rise = (s, t) => tl.fromTo(s, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, t);
+      const slap = (s, t, r = 0) => tl.fromTo(s, { scale: 1.7, opacity: 0, rotation: r * 3 }, { scale: 1, opacity: 1, rotation: r, duration: 0.28, ease: "power4.out" }, t);
+      function mark(id, t, d = 0.5, op = 1) { const p = document.getElementById(id); const L = p.getTotalLength();
+        p.style.strokeDasharray = L; gsap.set(p, { strokeDashoffset: L, opacity: 0 }); tl.set(p, { opacity: op }, t);
+        tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, t); }
+      // torn-paper-rip (registry)
+      let seed = 0x7a9e11cf; const rnd = () => { seed = (Math.imul(1664525, seed) + 1013904223) >>> 0; return seed / 4294967296; };
+      function noise(k) { const a = []; for (let i = 0; i <= k; i++) a.push(rnd() * 2 - 1);
+        return v => { const f = v * k, i = Math.min(k - 1, Math.floor(f)); let u = f - i; u = u * u * (3 - 2 * u); return a[i] + (a[i + 1] - a[i]) * u; }; }
+      const ROWS = 120, PX = 100 / 1080, wander = noise(6), core = noise(14), EDGE = [];
+      for (let r = 0; r <= ROWS; r++) { const v = r / ROWS; EDGE.push({ y: (v * 100).toFixed(2) + "%", off: (v - 0.5) * 3 + (wander(v) * 40 + (rnd() * 2 - 1) * 3.5) * PX, rim: (10 + 8 * (core(v) * 0.5 + 0.5)) * PX }); }
+      const rimEl = document.getElementById("rim");
+      function tear(inSel, outSel, t, d = 0.55) { const el = document.querySelector(inSel); const M = 8;
+        const paint = p => { const e = p < 0.3 ? 0.2 * Math.pow(p / 0.3, 2) : 0.2 + 0.8 * (1 - Math.pow(1 - (p - 0.3) / 0.7, 3));
+          const bx = -M + (100 + 2 * M) * e; let a = "0% 0%", fwd = [], bk = [];
+          for (let i = 0; i <= ROWS; i++) { const r = EDGE[i], x = bx + r.off; a += `, ${x.toFixed(2)}% ${r.y}`; fwd.push(`${x.toFixed(2)}% ${r.y}`); bk.unshift(`${(x + r.rim).toFixed(2)}% ${r.y}`); }
+          a += ", 0% 100%"; el.style.clipPath = p >= 1 ? "none" : `polygon(${a})`; rimEl.style.clipPath = `polygon(${fwd.concat(bk).join(", ")})`; };
+        const pr = { p: 0 }; tl.set(inSel, { opacity: 1 }, t); tl.set(rimEl, { opacity: 1 }, t);
+        tl.fromTo(pr, { p: 0 }, { p: 1, duration: d, ease: "none", immediateRender: false, onUpdate: () => paint(pr.p), onStart: () => paint(pr.p) }, t);
+        tl.set(rimEl, { opacity: 0 }, t + d); tl.set(outSel, { opacity: 0 }, t + d); el.style.clipPath = "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)"; }
+      // whip-pan-cut (registry)
+      const blurNode = document.getElementById("wblur-node");
+      function whip(outSel, inSel, t, d = 0.36) { const bp = { v: 0 }; const setB = () => blurNode.setAttribute("stdDeviation", bp.v.toFixed(2) + " 0");
+        tl.set([outSel, inSel], { filter: "url(#wblur)" }, t); tl.set(inSel, { opacity: 1 }, t);
+        tl.fromTo(outSel, { x: 0 }, { x: -1100, duration: d, ease: "power3.in" }, t);
+        tl.fromTo(inSel, { x: 1100 }, { x: 0, duration: d, ease: "power3.out", immediateRender: false }, t + d * 0.5);
+        tl.fromTo(bp, { v: 0 }, { v: 16, duration: d * 0.75, ease: "power2.in", immediateRender: false, onUpdate: setB }, t);
+        tl.fromTo(bp, { v: 16 }, { v: 0, duration: d * 0.75, ease: "power2.out", immediateRender: false, onUpdate: setB }, t + d * 0.75);
+        tl.set(outSel, { opacity: 0 }, t + d); tl.set([outSel, inSel], { filter: "none" }, t + d * 1.5); }
+
+      // heading visible on frame 0, punch
+      tl.fromTo("#head .p", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#head .p", { rotation: -1 }, { rotation: 1, duration: 0.5, ease: "steps(2)", repeat: 29, yoyo: true }, 0.4);
+
+      // S1
+      pop("#f1", 0.03); pop("#f2", 0.18);
+      tl.set("#s1-a", { opacity: 1 }, 0);
+      tl.fromTo("#money", { x: 0, y: 0, opacity: 0, rotation: 0 }, { keyframes: [ { opacity: 1, x: -120, y: -170, rotation: -20, duration: 0.35 }, { x: -420, y: 20, rotation: -40, duration: 0.4 } ], ease: "sine.inOut" }, 1.0);
+      tl.to("#money", { opacity: 0, scale: 0.5, duration: 0.2 }, 1.75);
+      pop("#s1-heart", 1.7);
+      tl.fromTo("#f1", { y: 0 }, { y: -18, duration: 0.18, ease: "power2.out", repeat: 3, yoyo: true }, 1.75);
+      rise("#s1-b", 2.6);
+      mark("mk-halka", 3.0, 0.5);
+
+      // S2
+      tear("#s2", "#s1", 4.0);
+      tl.fromTo("#c1", { y: 120, opacity: 0, rotation: -12 }, { y: 0, opacity: 1, rotation: -4, duration: 0.45, ease: "back.out(1.7)" }, 4.8);
+      tl.fromTo("#c2", { y: 120, opacity: 0, rotation: 12 }, { y: 0, opacity: 1, rotation: 4, duration: 0.45, ease: "back.out(1.7)" }, 5.75);
+      slap("#s2-st", 6.24, -8);
+      rise("#s2-a", 6.3);
+      rise("#s2-b", 7.2);
+
+      // S3
+      whip("#s2", "#s3", 8.2);
+      tl.fromTo("#bigheart", { scale: 0.2, opacity: 0 }, { keyframes: [ { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, { scale: 1.1, duration: 0.16 }, { scale: 1, duration: 0.16 }, { scale: 1.1, duration: 0.16 }, { scale: 1, duration: 0.16 } ] }, 8.45);
+      [["#co1", 8.7], ["#co2", 8.85], ["#co3", 9.0]].forEach(([s, t]) => tl.fromTo(s, { y: -200, opacity: 0 }, { y: 200, opacity: 1, duration: 0.45, ease: "power2.in" }, t));
+      rise("#s3-a", 8.45);
+      mark("mk-tum", 8.75, 0.4, 0.8);
+
+      // S4 zoom punch in
+      tl.set("#s4", { opacity: 1 }, 9.66);
+      tl.fromTo("#s4", { scale: 1.5 }, { scale: 1, duration: 0.4, ease: "power3.out" }, 9.66);
+      tl.set("#s3", { opacity: 0 }, 9.7);
+      rise("#s4-a", 9.8);
+      slap("#s4-b", 10.86, -2);
+      rise("#s4-c", 11.4);
+      rise("#cb", 11.3);
+      const handle = "@meray_jigri_yaar 💛"; const typed = document.getElementById("typed");
+      const chars = Array.from(handle); chars.forEach((c, i) => { const sp = document.createElement("span"); sp.textContent = c; sp.style.opacity = 0; typed.appendChild(sp);
+        tl.set(sp, { opacity: 1 }, 11.6 + i * 0.07); });
+      tl.fromTo("#cur", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "steps(1)", repeat: 15, yoyo: true }, 11.3);
+      tl.fromTo("#tap", { x: 120, y: 140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 13.2);
+      tl.fromTo("#tap", { scale: 1 }, { scale: 0.85, duration: 0.08, repeat: 1, yoyo: true }, 13.72);
+      tl.fromTo("#send", { scale: 1 }, { scale: 0.88, duration: 0.08, repeat: 1, yoyo: true }, 13.72);
+      [["#h1", 13.85], ["#h2", 13.95], ["#h3", 14.05]].forEach(([s, t]) => tl.fromTo(s, { y: 120, opacity: 0, scale: 0.4 }, { y: 0, opacity: 1, scale: 1.1, duration: 0.8, ease: "power2.out" }, t));
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -74,6 +74,8 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **NO RELIGIOUS WORDS IN SALES (owner 2026-11-29: "دین کو ثواب کی حد تک رکھنا چاہتا ہوں"):** never use religious words or phrases (ماشاءاللہ, ان شاءاللہ, سبحان اللہ, Qurbani framing, etc.) in sales/promo hooks, scripts, captions or on-screen text. Deen stays for naat/religious content only. Exception the owner confirmed: the farm praise line "ماشاءاللہ دبا کر دودھ پلاتے ہیں!" under Jeelani/Naveed credits STAYS (it praises the farm, it is not a sales line).
 
+**SEO BEFORE UPLOAD (owner 2026-11-29):** before writing captions for any video, ask the owner one line "SEO ریسرچ کروں؟"; if yes follow `guides/seo-research.md` (Google autocomplete questions -> title + first line, ~150-word natural caption for IG/YouTube, max 5 hashtags).
+
 **VIDEOS = NO SHOP BRANDING (owner 2026-11-26):** never put the Khyber Traders name, logo or number inside a video (resellers repost them). Thumbnails/posts: make a with-KT and a `-nokt` version.
 
 **SHARP POSTS (owner 2026-11-27: "zoom karo to pixel phatte hain"):** AI-upscale small product photos/cutouts first with `python3 tools/upscale.py <img>` (Real-ESRGAN x4 -> `-hd.png`), then render posts at scale 3 (`POST_SCALE=3`).

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont900.ttf"); font-weight: 900; }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); font-weight: 800; }
+      :root { --red: #d7232e; --green: #1e8a3a; --yel: #ffd84a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noori"; }
+      #v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 50%, rgba(0,0,0,.62) 78%, rgba(0,0,0,.7) 100%); }
+      .ur { direction: rtl; text-align: center; line-height: 1.5; }
+      .ur b { font-family: "Aslam"; font-weight: 400; }
+      .row { position: absolute; left: 80px; right: 140px; }
+      .plate { display: inline-block; padding: 0 .4em .1em; border-radius: .2em; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+      .cap { position: absolute; left: 80px; right: 140px; top: 1150px; text-align: center; opacity: 0; }
+      .cap span { display: inline-block; direction: rtl; font: 400 84px/1.5 "Noori"; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.7); }
+      .cap b { font-family: "Aslam"; font-weight: 400; color: var(--yel); }
+      .w { display: inline-block; opacity: 0; }
+      #lt { position: absolute; left: 80px; top: 960px; display: flex; align-items: center; gap: 18px; direction: rtl; opacity: 0; }
+      #lt .bar { width: 10px; height: 118px; background: var(--red); border-radius: 6px; }
+      #lt .nm { font: 400 62px/1.25 "Mehr"; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+      #lt .fm { display: inline-block; font: 800 26px "Pop"; letter-spacing: 3px; color: #fff; background: var(--red); border-radius: 8px; padding: 3px 12px; direction: ltr; }
+      #lt .pr { font: 400 30px/1.3 "Mehr"; color: #ffe27a; }
+      #bag { position: absolute; right: 150px; top: 760px; height: 300px; opacity: 0; filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); }
+      #wave { position: absolute; left: 230px; width: 620px; top: 1355px; height: 70px; display: flex; align-items: center; justify-content: space-between; opacity: 0; }
+      #wave i { display: block; width: 8px; border-radius: 4px; background: linear-gradient(180deg, #fff, var(--yel)); height: 6px; }
+      #mic { position: absolute; left: 160px; top: 1360px; font-size: 52px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12.9" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v" class="clip" data-start="0" data-duration="12.9" data-media-start="0" data-has-audio="true" src="assets/video/clip.mp4"></video>
+      <div class="shade"></div>
+      <div id="hook" class="row ur" style="top:290px"><span class="plate" style="background:var(--red);color:#fff;font-size:84px;line-height:1.45">یہ میں نہیں بول رہا…<br><b style="color:#ffd84a">گاہک خود</b> بتا رہا ہے! 👇</span></div>
+      <div id="c0" class="cap"><span><b>بٹری ملک</b> کا اصل رزلٹ</span></div>
+      <div id="c1" class="cap"><span>میں کہتا ہوں نا، وہی آپ والی بات</span></div>
+      <div id="c2" class="cap"><span>جس کو <b>بکرے</b> چلانا نہیں آتے نا</span></div>
+      <div id="c3" class="cap"><span>وہ صرف <b>بٹر ملک</b> چلائیں</span></div>
+      <div id="c4" class="cap"><span>بکرے <b>آٹومیٹک</b> بن جائیں گے! 💪</span></div>
+      <div id="lt"><div class="bar"></div><div><div class="nm">نوید بھائی</div><div class="fm">NAVEED GOAT FARM</div><div class="pr">ماشاءاللہ دبا کر دودھ پلاتے ہیں!</div></div></div>
+      <img id="bag" src="assets/img/bag.png" />
+      <div id="mic">🎙️</div>
+      <div id="wave"></div>
+      <audio id="fx0" data-start="0" data-duration="0.66" src="assets/audio/impact.wav" data-volume="0.22"></audio>
+      <audio id="fx-bag1" data-start="3.16" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.3"></audio>
+      <audio id="fx-lt" data-start="5.3" data-duration="0.88" src="assets/audio/swish.wav" data-volume="0.2"></audio>
+      <audio id="fx-bag2" data-start="9.38" data-duration="0.22" src="assets/audio/fit_pop_lip_pop.wav" data-volume="0.28"></audio>
+      <audio id="fx-end" data-start="10.5" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.14"></audio>
+    </div>
+    <script>
+      const ENV = [0.036, 0.058, 0.109, 0.402, 0.425, 0.464, 0.373, 0.227, 0.341, 0.329, 0.304, 0.344, 0.324, 0.268, 0.276, 0.364, 0.295, 0.298, 0.325, 0.349, 0.365, 0.225, 0.464, 0.402, 0.343, 0.326, 0.188, 0.35, 0.47, 0.505, 0.526, 0.211, 0.401, 0.504, 0.547, 0.365, 0.122, 0.286, 0.318, 0.369, 0.433, 0.515, 0.451, 0.503, 0.311, 0.179, 0.203, 0.23, 0.101, 0.009, 0.005, 0.002, 0.001, 0.001, 0.07, 0.095, 0.058, 0.049, 0.178, 0.415, 0.354, 0.392, 0.314, 0.199, 0.31, 0.333, 0.178, 0.047, 0.047, 0.022, 0.054, 0.096, 0.197, 0.35, 0.427, 0.464, 0.231, 0.155, 0.114, 0.472, 0.413, 0.02, 0.016, 0.407, 0.442, 0.366, 0.333, 0.365, 0.419, 0.371, 0.317, 0.245, 0.146, 0.056, 0.01, 0.003, 0.008, 0.008, 0.003, 0.001, 0.006, 0.063, 0.062, 0.049, 0.058, 0.059, 0.01, 0.458, 0.456, 0.417, 0.246, 0.024, 0.12, 0.197, 0.266, 0.253, 0.271, 0.202, 0.21, 0.227, 0.481, 0.496, 0.372, 0.351, 0.08, 0.01, 0.001, 0.03, 0.181, 0.372, 0.124, 0.077, 0.029, 0.006, 0.0, 0.0, 0.0, 0.066, 0.407, 0.523, 0.42, 0.167, 0.146, 0.113, 0.124, 0.566, 0.459, 0.428, 0.43, 0.146, 0.33, 0.439, 0.326, 0.2, 0.173, 0.164, 0.517, 0.424, 0.371, 0.393, 0.337, 0.239, 0.072, 0.019, 0.063, 0.019, 0.001, 0.0, 0.0, 0.033, 0.09, 0.055, 0.088, 0.763, 1.0, 0.963, 0.665, 0.645, 0.226, 0.194, 0.954, 0.842, 0.251, 0.049, 0.406, 0.72, 0.706, 0.796, 1.0, 0.961, 0.786, 0.761, 0.819, 1.0, 1.0, 1.0, 0.936, 0.749, 0.667, 0.709, 0.307, 0.594, 0.964, 0.763, 0.719, 0.776, 0.862, 0.917, 0.735, 0.241, 0.789, 0.759, 0.622, 0.595, 0.506, 0.301, 0.289, 0.696, 0.854, 0.645, 0.334, 0.168, 0.02, 0.568, 0.999, 0.565, 0.642, 0.783, 0.651, 0.298, 0.055, 0.815, 0.557, 0.782, 0.601, 0.082, 0.163, 0.776, 0.761, 0.787, 0.619, 0.6, 0.572, 0.809, 0.678, 0.783, 1.0, 1.0, 0.992, 0.756, 0.682, 0.742, 0.471, 0.262, 0.747, 0.888, 0.934, 0.966, 0.569, 0.503, 0.528, 0.504, 0.265, 0.039, 0.014, 0.015, 0.014, 0.012, 0.013, 0.013, 0.013, 0.682, 0.756, 0.758, 0.42, 0.231, 0.567, 0.773, 0.827, 0.66, 0.356, 0.41, 0.626, 0.713, 0.494, 0.167, 0.604, 0.639, 0.588, 0.714, 1.0, 1.0, 0.854, 0.729, 0.603, 0.189, 0.228, 0.56, 0.788, 0.535, 0.682, 0.661, 0.531, 0.59, 0.637, 0.532, 0.644, 0.768, 0.539, 0.099, 0.463, 0.735, 0.736, 0.839, 0.749, 0.726, 0.724, 0.193, 0.098, 0.766, 0.472, 0.675, 0.905, 0.367, 0.323, 0.167, 0.081, 0.065, 0.287, 0.512, 0.763, 0.535, 0.593, 0.856, 0.661, 0.778, 0.615, 0.641, 0.533, 0.371, 0.518, 0.458, 0.431, 0.415, 0.094, 0.098, 0.1, 0.042, 0.032, 0.029, 0.031, 0.025, 0.022, 0.026, 0.025, 0.021, 0.021, 0.019, 0.018, 0.018, 0.019, 0.02, 0.018, 0.015, 0.015, 0.016, 0.028, 0.057, 0.038, 0.026, 0.028, 0.025, 0.031, 0.027, 0.021, 0.023, 0.026, 0.031, 0.022, 0.022, 0.035, 0.022, 0.025, 0.028, 0.032, 0.039, 0.025, 0.014];
+      const tl = gsap.timeline({ paused: true });
+      // waveform bars
+      const wave = document.getElementById("wave"); const N = 36; const bars = [];
+      for (let i = 0; i < N; i++) { const b = document.createElement("i"); wave.appendChild(b); bars.push(b); }
+      const shape = bars.map((_, i) => 0.35 + 0.65 * Math.sin(Math.PI * (i + 0.5) / N));
+      const jit = bars.map((_, i) => 0.6 + 0.4 * Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1));
+      const pw = { t: 0 };
+      const draw = () => { const f = Math.min(ENV.length - 1, Math.max(0, Math.floor(pw.t * 30)));
+        bars.forEach((b, i) => { const e = ENV[Math.max(0, f - (i % 3))]; b.style.height = (6 + 64 * e * shape[i] * jit[i]).toFixed(1) + "px"; }); };
+      tl.fromTo(pw, { t: 0 }, { t: 12.9, duration: 12.9, ease: "none", onUpdate: draw, onStart: draw }, 0);
+
+      // hook plate visible frame 0, punch
+      tl.fromTo("#hook", { scale: 1.1 }, { scale: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.to("#hook", { opacity: 0, y: -30, duration: 0.25 }, 3.0);
+      tl.fromTo("#v", { scale: 1.12 }, { scale: 1.0, duration: 0.45, ease: "power3.out" }, 0);
+
+      // captions (pop up word by word)
+      const caps = [["#c0", 3.16, 5.2], ["#c1", 5.3, 7.15], ["#c2", 7.2, 8.9], ["#c3", 8.96, 10.15], ["#c4", 10.2, 12.9]];
+      caps.forEach(([id, a, b]) => {
+        tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " span", { y: 40, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, a);
+        if (b < 12.9) tl.to(id, { opacity: 0, duration: 0.12 }, b - 0.12);
+      });
+      tl.fromTo("#c4 span", { scale: 1 }, { scale: 1.08, duration: 0.25, ease: "sine.inOut", repeat: 3, yoyo: true }, 10.7);
+
+      // bag: small, only when Buttery Milk is said
+      [[3.16, 5.1], [9.38, 11.2]].forEach(([a, b]) => {
+        tl.fromTo("#bag", { scale: 0.3, opacity: 0, rotation: 15 }, { scale: 1, opacity: 1, rotation: -6, duration: 0.35, ease: "back.out(2)", immediateRender: false }, a);
+        tl.to("#bag", { scale: 0.5, opacity: 0, duration: 0.2, ease: "power2.in" }, b);
+      });
+
+      // lower third + waveform while Naveed speaks
+      tl.fromTo("#lt", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 5.35);
+      tl.fromTo("#lt .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power3.out", transformOrigin: "50% 0%" }, 5.35);
+      tl.to("#lt", { opacity: 0, x: -60, duration: 0.3 }, 9.2);
+      tl.fromTo(["#wave", "#mic"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 5.3);
+      tl.to(["#wave", "#mic"], { opacity: 0, duration: 0.3 }, 11.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

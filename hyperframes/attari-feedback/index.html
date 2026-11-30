@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); font-weight: 800; }
+      :root { --gold: #ffd400; --blue: #1e3fa0; --green: #1e8a3a; --red: #d7232e; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noori"; }
+      #v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 78%, rgba(0,0,0,.65) 100%); }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.35) 100%); }
+      .row { position: absolute; left: 80px; right: 140px; }
+      .ur { direction: rtl; text-align: center; line-height: 1.5; }
+      .ur b { font-family: "Aslam"; font-weight: 400; }
+      .plate { display: inline-block; padding: 0 .4em .1em; border-radius: .2em; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+      .cap { position: absolute; left: 80px; right: 140px; top: 1170px; text-align: center; opacity: 0; }
+      .cap span.t { display: inline-block; direction: rtl; font: 400 80px/1.45 "Noori"; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.75); background: rgba(0,0,0,.4); border-radius: 26px; padding: 0 26px 8px; }
+      .cap b { font-family: "Aslam"; font-weight: 400; color: var(--gold); }
+      #lt { position: absolute; left: 80px; top: 950px; display: flex; align-items: center; gap: 18px; direction: rtl; opacity: 0; background: rgba(0,0,0,.55); border-radius: 22px; padding: 10px 22px 14px; }
+      #lt .bar { width: 10px; height: 110px; background: var(--gold); border-radius: 6px; }
+      #lt .nm { font: 400 66px/1.25 "Mehr"; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+      #lt .fm { display: inline-block; font: 800 26px "Pop"; color: #1b1b1f; background: var(--gold); border-radius: 8px; padding: 4px 12px; letter-spacing: 2px; }
+      #pouch { position: absolute; right: 150px; top: 640px; height: 340px; opacity: 0; filter: drop-shadow(0 18px 22px rgba(0,0,0,.55)); }
+      .badge { position: absolute; opacity: 0; direction: rtl; font: 400 58px/1.4 "Noori"; color: #1b1b1f; background: #fff; border-radius: 22px; padding: 0 26px 6px; box-shadow: 0 12px 26px rgba(0,0,0,.4); }
+      #listen { position: absolute; left: 0; right: 60px; top: 1330px; text-align: center; opacity: 0; }
+      #listen span { display: inline-block; font: 800 40px "Pop"; color: #1b1b1f; background: var(--gold); border-radius: 999px; padding: 10px 30px; letter-spacing: 2px; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.8" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v" class="clip" data-start="0" data-duration="13.8" data-media-start="0" data-has-audio="true" src="assets/video/clip.mp4"></video>
+      <div class="vig"></div>
+      <div class="shade"></div>
+      <div id="hook" class="row ur" style="top:300px"><span class="plate" style="background:var(--green);color:#fff;font-size:96px;line-height:1.4"><b style="color:var(--gold)">کھرلی صاف!</b> 🐐<br><span style="font-size:68px">بکرے ایک دانہ نہیں چھوڑتے</span></span></div>
+      <div id="c1" class="cap"><span class="t" style="font-size:72px">بکرے <b>چاٹ چاٹ</b> کے صاف کر دیتے ہیں!</span></div>
+      <div id="c2" class="cap"><span class="t">جانور اپنی <b>کھرلیاں</b> بھی صاف کر لیتا ہے</span></div>
+      <div id="c3" class="cap"><span class="t">اور <b>ایکٹو</b> بھی رہتا ہے! ⚡</span></div>
+      <div id="c4" class="cap"><span class="t">احمد عطاری صاحب بتا رہے ہیں</span></div>
+      <div id="c5" class="cap"><span class="t"><b>ہیوی گولڈ</b> کا فیڈ بیک</span></div>
+      <div id="b1" class="badge" style="left:110px;top:680px">🍽️ کھرلی صاف</div>
+      <div id="b2" class="badge" style="left:110px;top:820px">⚡ ایکٹو بکرے</div>
+      <div id="lt"><div class="bar"></div><div><div class="nm">احمد عطاری صاحب</div><div class="fm">HEAVY GOLD · FEEDBACK</div></div></div>
+      <img id="pouch" src="assets/img/pouch.png" />
+      <div id="listen"><span>👇 آپ بھی سنیں</span></div>
+
+      <audio id="fx0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.22"></audio>
+      <audio id="fx1" data-start="2.95" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.2"></audio>
+      <audio id="fx-b1" data-start="5.48" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="fx-b2" data-start="8.14" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="fx-lt" data-start="9.38" data-duration="0.22" src="assets/audio/swish.wav" data-volume="0.22"></audio>
+      <audio id="fx-p" data-start="11.18" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.32"></audio>
+      <audio id="fx-end" data-start="12.3" data-duration="1.4" src="assets/audio/ding.wav" data-volume="0.12"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#v", { scale: 1.12 }, { scale: 1.0, duration: 0.45, ease: "power3.out" }, 0);
+      tl.fromTo("#hook", { scale: 1.1 }, { scale: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#hook", { rotation: -1 }, { rotation: 1, duration: 0.2, ease: "steps(2)", repeat: 5, yoyo: true }, 0.4);
+      tl.to("#hook", { opacity: 0, y: -30, duration: 0.25 }, 2.85);
+      const caps = [["#c1", 3.02, 5.45], ["#c2", 5.48, 8.1], ["#c3", 8.14, 9.35], ["#c4", 9.38, 11.15], ["#c5", 11.18, 13.8]];
+      caps.forEach(([id, a, b]) => { tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .t", { y: 40, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, a);
+        if (b < 13.8) tl.to(id, { opacity: 0, duration: 0.12 }, b - 0.12); });
+      tl.fromTo("#b1", { x: -240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "back.out(1.8)" }, 5.48);
+      tl.fromTo("#b2", { x: -240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "back.out(1.8)" }, 8.14);
+      tl.to(["#b1", "#b2"], { opacity: 0, duration: 0.25 }, 9.2);
+      tl.fromTo("#lt", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 9.38);
+      tl.fromTo("#lt .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power3.out", transformOrigin: "50% 0%" }, 9.38);
+      tl.fromTo("#pouch", { scale: 0.3, opacity: 0, rotation: 12 }, { scale: 1, opacity: 1, rotation: -5, duration: 0.35, ease: "back.out(2)" }, 11.18);
+      tl.fromTo("#listen", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 12.2);
+      tl.fromTo("#listen span", { y: 0 }, { y: 10, duration: 0.3, ease: "sine.inOut", repeat: 3, yoyo: true }, 12.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

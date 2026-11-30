@@ -24,14 +24,14 @@
       .cap span.t { display: inline-block; direction: rtl; font: 400 80px/1.45 "Noori"; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.75); background: rgba(0,0,0,.4); border-radius: 26px; padding: 0 26px 8px; }
       .cap b { font-family: "Aslam"; font-weight: 400; color: var(--gold); }
       /* route card */
-      #map { position: absolute; left: 220px; width: 560px; top: 330px; height: 620px; border-radius: 40px; opacity: 0;
+      #map { position: absolute; left: 275px; width: 470px; top: 340px; height: 520px; border-radius: 40px; opacity: 0;
         background: linear-gradient(160deg, rgba(30,63,160,.82), rgba(12,28,80,.88)); border: 3px solid rgba(255,212,0,.6); box-shadow: 0 30px 60px rgba(0,0,0,.45); overflow: hidden; }
       #map svg { position: absolute; inset: 0; }
-      .city { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; font: 400 46px/1.4 "Noori"; color: #fff; }
-      .city small { display: block; font: 800 22px "Pop"; letter-spacing: 5px; color: var(--gold); direction: ltr; }
-      #km { position: absolute; left: 300px; top: 260px; font: 800 56px "Pop"; color: var(--gold); text-shadow: 0 4px 14px rgba(0,0,0,.5); }
+      .city { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; font: 400 40px/1.35 "Noori"; color: #fff; }
+      .city small { display: block; font: 800 18px "Pop"; letter-spacing: 5px; color: var(--gold); direction: ltr; }
+      #km { position: absolute; left: 245px; top: 210px; font: 800 46px "Pop"; color: var(--gold); text-shadow: 0 4px 14px rgba(0,0,0,.5); }
       #km span { display: block; font: 800 22px "Pop"; letter-spacing: 4px; color: #fff; }
-      #truck { position: absolute; left: 0; top: 0; font-size: 58px; line-height: 1; }
+      #truck { position: absolute; left: 0; top: 0; font-size: 48px; line-height: 1; }
       #lt { position: absolute; left: 80px; top: 960px; display: flex; align-items: center; gap: 18px; direction: rtl; opacity: 0; }
       #lt .bar { width: 10px; height: 110px; background: var(--gold); border-radius: 6px; }
       #lt .nm { font: 400 64px/1.25 "Mehr"; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
@@ -55,8 +55,8 @@
       <div id="map">
         <svg viewBox="0 0 700 760" preserveAspectRatio="none"><path id="rt" d="M 250 560 C 120 450, 420 400, 300 300 S 360 140, 450 110" fill="none" stroke="#ffd400" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 22" />
           <circle cx="250" cy="560" r="22" fill="#d7232e" stroke="#fff" stroke-width="6" /><circle id="pinB" cx="450" cy="110" r="22" fill="#1fb34f" stroke="#fff" stroke-width="6" /></svg>
-        <div class="city" style="top:478px">کراچی<small>KARACHI</small></div>
-        <div class="city" id="cityB" style="top:118px">منڈی بہاؤالدین<small>MANDI BAHAUDDIN</small></div>
+        <div class="city" style="top:396px">کراچی<small>KARACHI</small></div>
+        <div class="city" id="cityB" style="top:92px">منڈی بہاؤالدین<small>MANDI BAHAUDDIN</small></div>
         <div id="km"><b id="kmn" style="font:inherit">0</b>+<span>KILOMETRE</span></div>
         <div id="truck">🚚</div>
       </div>
@@ -99,7 +99,7 @@
       tl.fromTo("#map", { opacity: 0, scale: 0.9, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 3.0);
       const path = document.getElementById("rt"); const L = path.getTotalLength();
       const prog = { p: 0 }; const tr = document.getElementById("truck");
-      const place = () => { const pt = path.getPointAtLength(prog.p * L); tr.style.transform = `translate(${pt.x * 0.8 - 29}px, ${pt.y * 0.8158 - 34}px)`; };
+      const place = () => { const pt = path.getPointAtLength(prog.p * L); tr.style.transform = `translate(${pt.x * 0.6714 - 24}px, ${pt.y * 0.6842 - 28}px)`; };
       tl.fromTo(prog, { p: 0 }, { p: 1, duration: 2.3, ease: "power1.inOut", onUpdate: place, onStart: place, immediateRender: false }, 3.1);
       place();
       tl.fromTo("#pinB", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", transformOrigin: "50% 50%" }, 5.2);

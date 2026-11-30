@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); font-weight: 800; }
+      :root { --gold: #ffd400; --blue: #1e3fa0; --blue2: #2f5cd6; --red: #d7232e; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noori"; }
+      #v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 78%, rgba(0,0,0,.65) 100%); }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,.35) 100%); }
+      .row { position: absolute; left: 80px; right: 140px; }
+      .ur { direction: rtl; text-align: center; line-height: 1.5; }
+      .ur b { font-family: "Aslam"; font-weight: 400; }
+      .plate { display: inline-block; padding: 0 .4em .1em; border-radius: .2em; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+      .cap { position: absolute; left: 80px; right: 140px; top: 1170px; text-align: center; opacity: 0; }
+      .cap span.t { display: inline-block; direction: rtl; font: 400 80px/1.45 "Noori"; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.75); background: rgba(0,0,0,.4); border-radius: 26px; padding: 0 26px 8px; }
+      .cap b { font-family: "Aslam"; font-weight: 400; color: var(--gold); }
+      /* route card */
+      #map { position: absolute; left: 150px; width: 700px; top: 300px; height: 760px; border-radius: 40px; opacity: 0;
+        background: linear-gradient(160deg, rgba(30,63,160,.82), rgba(12,28,80,.88)); border: 3px solid rgba(255,212,0,.6); box-shadow: 0 30px 60px rgba(0,0,0,.45); overflow: hidden; }
+      #map svg { position: absolute; inset: 0; }
+      .city { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; font: 400 54px/1.4 "Noori"; color: #fff; }
+      .city small { display: block; font: 800 22px "Pop"; letter-spacing: 5px; color: var(--gold); direction: ltr; }
+      #km { position: absolute; left: 380px; top: 330px; font: 800 64px "Pop"; color: var(--gold); text-shadow: 0 4px 14px rgba(0,0,0,.5); }
+      #km span { display: block; font: 800 22px "Pop"; letter-spacing: 4px; color: #fff; }
+      #truck { position: absolute; left: 0; top: 0; font-size: 70px; line-height: 1; }
+      #lt { position: absolute; left: 80px; top: 960px; display: flex; align-items: center; gap: 18px; direction: rtl; opacity: 0; }
+      #lt .bar { width: 10px; height: 110px; background: var(--gold); border-radius: 6px; }
+      #lt .nm { font: 400 64px/1.25 "Mehr"; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+      #lt .fm { display: inline-block; font: 400 36px/1.4 "Noori"; color: #1b1b1f; background: var(--gold); border-radius: 10px; padding: 0 14px 4px; }
+      #qty { position: absolute; right: 150px; top: 980px; opacity: 0; font: 800 46px "Pop"; color: #fff; background: var(--blue2); border: 4px solid #fff; border-radius: 20px; padding: 6px 20px; direction: rtl; }
+      #bag { position: absolute; right: 150px; top: 520px; height: 420px; opacity: 0; filter: drop-shadow(0 18px 22px rgba(0,0,0,.55)); }
+      .chip { position: absolute; left: 110px; opacity: 0; direction: rtl; font: 400 62px/1.4 "Noori"; color: var(--blue); background: #fff; border-radius: 22px; padding: 0 28px 6px; box-shadow: 0 12px 26px rgba(0,0,0,.4); border-left: 12px solid var(--gold); }
+      #stamp { position: absolute; left: 0; right: 60px; top: 1000px; text-align: center; opacity: 0; }
+      #stamp span { display: inline-block; font: 800 54px "Pop"; color: #1b1b1f; background: var(--gold); border: 6px solid #fff; border-radius: 18px; padding: 6px 26px; letter-spacing: 2px; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+      #route { position: absolute; left: 0; right: 60px; top: 1030px; text-align: center; opacity: 0; }
+      #route span { display: inline-block; font: 800 34px "Pop"; color: #fff; background: var(--blue); border: 3px solid var(--gold); border-radius: 999px; padding: 10px 26px; letter-spacing: 2px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.15" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v" class="clip" data-start="0" data-duration="20.17" data-media-start="0" src="assets/video/clip.mp4" muted></video>
+      <div class="vig"></div>
+      <div class="shade"></div>
+      <div id="hook" class="row ur" style="top:300px"><span class="plate" style="background:var(--blue);color:#fff;font-size:84px;line-height:1.4"><span style="font:800 110px Pop;color:var(--gold);direction:ltr;display:inline-block">1000+ KM</span><br>دور سے آرڈر! 🚚</span></div>
+
+      <div id="map">
+        <svg viewBox="0 0 700 760"><path id="rt" d="M 250 560 C 120 450, 420 400, 300 300 S 360 140, 450 110" fill="none" stroke="#ffd400" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 22" />
+          <circle cx="250" cy="560" r="22" fill="#d7232e" stroke="#fff" stroke-width="6" /><circle id="pinB" cx="450" cy="110" r="22" fill="#1fb34f" stroke="#fff" stroke-width="6" /></svg>
+        <div class="city" style="top:590px">کراچی<small>KARACHI</small></div>
+        <div class="city" id="cityB" style="top:150px">منڈی بہاؤالدین<small>MANDI BAHAUDDIN</small></div>
+        <div id="km">1000+<span>KILOMETRE</span></div>
+        <div id="truck">🚚</div>
+      </div>
+
+      <div id="lt"><div class="bar"></div><div><div class="nm">واصف علی صاحب</div><div class="fm">منڈی بہاؤالدین، پنجاب</div></div></div>
+      <div id="qty">3 بورے ہیوی گولڈ</div>
+      <img id="bag" src="assets/img/bag.png" />
+
+      <div id="c1" class="cap"><span class="t">پنجاب والے <b>کراچی</b> سے کیوں منگواتے ہیں؟</span></div>
+      <div id="c2" class="cap"><span class="t">کیونکہ مال <b>اصلی</b>، اور رزلٹ <b>پکا!</b></span></div>
+      <div id="c3" class="cap"><span class="t">بائی پاس فیٹ والا <b>ہیوی گولڈ</b></span></div>
+      <div id="c4" class="cap"><span class="t"><b>بھروسہ</b> ہو تو فاصلہ کوئی معنی نہیں رکھتا!</span></div>
+      <div id="ch1" class="chip" style="top:620px">💪 وزن بھی</div>
+      <div id="ch2" class="chip" style="top:760px">🟡 گولائی بھی</div>
+      <div id="ch3" class="chip" style="top:900px">✨ چمک بھی</div>
+      <div id="stamp"><span>✅ ORIGINAL</span></div>
+      <div id="route"><span>KARACHI → MANDI BAHAUDDIN ✅</span></div>
+
+      <audio id="vo" data-start="0" data-duration="20.13" src="assets/audio/voice.wav" data-volume="1"></audio>
+      <audio id="fx0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.24"></audio>
+      <audio id="fx-map" data-start="2.95" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="fx-pin" data-start="5.2" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.32"></audio>
+      <audio id="fx-lt" data-start="6.28" data-duration="0.22" src="assets/audio/swish.wav" data-volume="0.22"></audio>
+      <audio id="fx-q" data-start="8.16" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="fx-c1" data-start="9.15" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.2"></audio>
+      <audio id="fx-st" data-start="12.84" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.22"></audio>
+      <audio id="fx-bag" data-start="14.84" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.32"></audio>
+      <audio id="fx-k1" data-start="15.38" data-duration="0.09" src="assets/audio/click.wav" data-volume="0.5"></audio>
+      <audio id="fx-k2" data-start="16.12" data-duration="0.09" src="assets/audio/click.wav" data-volume="0.5"></audio>
+      <audio id="fx-k3" data-start="16.94" data-duration="0.09" src="assets/audio/click.wav" data-volume="0.5"></audio>
+      <audio id="fx-end" data-start="18.5" data-duration="1.4" src="assets/audio/ding.wav" data-volume="0.14"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#v", { scale: 1.12 }, { scale: 1.0, duration: 0.45, ease: "power3.out" }, 0);
+      tl.fromTo("#hook", { scale: 1.1 }, { scale: 1, duration: 0.3, ease: "power2.out" }, 0);
+      tl.fromTo("#hook", { rotation: -1 }, { rotation: 1, duration: 0.2, ease: "steps(2)", repeat: 5, yoyo: true }, 0.4);
+      tl.to("#hook", { opacity: 0, y: -30, duration: 0.25 }, 2.85);
+      // route map: Karachi -> Mandi Bahauddin
+      tl.fromTo("#map", { opacity: 0, scale: 0.9, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" }, 3.0);
+      const path = document.getElementById("rt"); const L = path.getTotalLength();
+      const prog = { p: 0 }; const tr = document.getElementById("truck");
+      const place = () => { const pt = path.getPointAtLength(prog.p * L); tr.style.transform = `translate(${pt.x - 35}px, ${pt.y - 40}px)`; };
+      tl.fromTo(prog, { p: 0 }, { p: 1, duration: 2.3, ease: "power1.inOut", onUpdate: place, onStart: place, immediateRender: false }, 3.1);
+      place();
+      tl.fromTo("#pinB", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", transformOrigin: "50% 50%" }, 5.2);
+      tl.fromTo("#cityB", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 4.68);
+      tl.fromTo("#km", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 3.6);
+      tl.to("#map", { opacity: 0, scale: 0.95, duration: 0.3 }, 6.1);
+      // customer
+      tl.fromTo("#lt", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 6.28);
+      tl.fromTo("#lt .bar", { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "power3.out", transformOrigin: "50% 0%" }, 6.28);
+      tl.fromTo("#qty", { scale: 0.3, opacity: 0, rotation: 8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.35, ease: "back.out(2.2)" }, 8.16);
+      tl.to(["#lt", "#qty"], { opacity: 0, duration: 0.3 }, 9.05);
+      // captions
+      const caps = [["#c1", 9.2, 11.15], ["#c2", 11.2, 13.7], ["#c3", 13.76, 15.3], ["#c4", 17.6, 20.15]];
+      caps.forEach(([id, a, b]) => { tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .t", { y: 40, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.2)" }, a);
+        if (b < 20.15) tl.to(id, { opacity: 0, duration: 0.12 }, b - 0.12); });
+      tl.fromTo("#stamp", { scale: 1.8, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.28, ease: "power4.out" }, 12.84);
+      tl.to("#stamp", { opacity: 0, duration: 0.2 }, 13.65);
+      // benefits
+      tl.fromTo("#bag", { scale: 0.3, opacity: 0, rotation: 12 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.35, ease: "back.out(2)" }, 14.84);
+      [["#ch1", 15.38], ["#ch2", 16.12], ["#ch3", 16.94]].forEach(([s, t]) => tl.fromTo(s, { x: -240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "back.out(1.8)" }, t));
+      tl.to(["#bag", "#ch1", "#ch2", "#ch3"], { opacity: 0, duration: 0.25 }, 17.5);
+      tl.fromTo("#route", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 18.3);
+      tl.fromTo("#c4 .t", { scale: 1 }, { scale: 1.05, duration: 0.25, ease: "sine.inOut", repeat: 3, yoyo: true }, 18.8);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

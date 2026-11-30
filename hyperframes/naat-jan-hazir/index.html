@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Cinzel"; src: url("assets/fonts/cinzel.ttf"); }
+      @font-face { font-family: "InstrI"; src: url("assets/fonts/instr-i.ttf"); }
+      @font-face { font-family: "PlayI"; src: url("assets/fonts/playfair-i.ttf"); }
+      :root { --gold: #e9c46a; --gold2: #fff1c1; --gold3: #b8862b; --em: #0b3d2e; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #03140f; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; }
+      #bg { position: absolute; inset: -60px; background:
+        radial-gradient(ellipse 70% 45% at 50% 42%, rgba(233,196,106,.16) 0%, rgba(233,196,106,0) 60%),
+        radial-gradient(ellipse 120% 80% at 50% 40%, #0f5440 0%, #072b21 45%, #020d09 100%); }
+      #beam { position: absolute; left: 50%; top: -200px; width: 900px; height: 1500px; margin-left: -450px;
+        background: radial-gradient(ellipse 30% 60% at 50% 0%, rgba(255,241,193,.20), rgba(255,241,193,0) 70%); mix-blend-mode: screen; }
+      #dome { position: absolute; left: 0; right: 0; bottom: 300px; height: 560px; opacity: .16; }
+      .dot { position: absolute; border-radius: 50%; background: var(--gold2); box-shadow: 0 0 12px 3px rgba(255,230,160,.7); }
+      .grain { position: absolute; left: 0; top: 0; opacity: .14; mix-blend-mode: overlay; pointer-events: none; }
+      .frame { position: absolute; left: 70px; right: 130px; top: 240px; bottom: 470px; border: 2px solid rgba(233,196,106,.35); border-radius: 30px; }
+      .frame:before, .frame:after { content: ""; position: absolute; left: 50%; width: 120px; height: 2px; margin-left: -60px; background: var(--gold); }
+      .frame:before { top: -2px; } .frame:after { bottom: -2px; }
+      #artist { position: absolute; top: 290px; left: 70px; right: 130px; text-align: center; }
+      #artist .n { font: 400 44px "Cinzel"; letter-spacing: 14px; color: var(--gold); }
+      #artist .s { font: 400 34px "InstrI"; color: rgba(255,255,255,.75); letter-spacing: 2px; margin-top: 6px; }
+      #title { position: absolute; top: 430px; left: 70px; right: 130px; text-align: center; font: 400 40px "PlayI"; color: #fff; opacity: .9; }
+      .line { position: absolute; left: 70px; right: 130px; top: 700px; text-align: center; }
+      .ur { direction: rtl; font-family: "Aslam"; font-size: 104px; line-height: 1.45; }
+      .ur .w { display: inline-block; margin: 0 10px; background: linear-gradient(180deg, var(--gold2) 0%, var(--gold) 50%, var(--gold3) 100%);
+        -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(233,196,106,.35)); }
+      .ur .saw { font-family: "Noori"; font-size: 70px; }
+      .ro { margin-top: 40px; font-family: "InstrI"; font-size: 64px; line-height: 1.25; color: rgba(255,255,255,.35); }
+      .ro .r { display: inline-block; margin: 0 6px; }
+      .orn { margin: 26px auto 0; width: 300px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+      #outro { position: absolute; left: 70px; right: 130px; top: 760px; text-align: center; opacity: 0; }
+      #outro .n { font: 400 80px "Cinzel"; letter-spacing: 12px; color: var(--gold); text-shadow: 0 0 30px rgba(233,196,106,.45); }
+      #outro .s { font: 400 44px "InstrI"; color: rgba(255,255,255,.85); margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18.2" data-width="1080" data-height="1920" data-fps="30">
+      <svg width="0" height="0" style="position:absolute"><filter id="nz"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" /><feColorMatrix type="saturate" values="0" /></filter></svg>
+      <div id="bg"></div>
+      <div id="beam"></div>
+      <svg id="dome" viewBox="0 0 1080 560" preserveAspectRatio="xMidYMax meet">
+        <defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c46a" /><stop offset="1" stop-color="#e9c46a" stop-opacity="0" /></linearGradient></defs>
+        <g fill="url(#gd)">
+          <rect x="250" y="120" width="34" height="440" /><path d="M267 40 L285 120 L249 120 Z" /><circle cx="267" cy="32" r="10" />
+          <rect x="796" y="120" width="34" height="440" /><path d="M813 40 L831 120 L795 120 Z" /><circle cx="813" cy="32" r="10" />
+          <path d="M380 560 L380 330 Q380 160 540 120 Q700 160 700 330 L700 560 Z" />
+          <rect x="534" y="60" width="12" height="70" /><circle cx="540" cy="52" r="12" />
+        </g>
+      </svg>
+      <div id="dots"></div>
+      <div class="frame"></div>
+      <div id="artist"><div class="n">OWAIS TURABI</div><div class="s">Naat · نعت شریف</div></div>
+      <div id="title">“Jaan Haazir Hai”</div>
+
+      <div id="l1" class="line">
+        <div class="ur"><span class="w" id="a1">جان</span><span class="w" id="a2">حاضر</span><span class="w" id="a3">ہے</span><span class="w" id="a4">مصطفیٰ <span class="saw">ﷺ</span></span><span class="w" id="a5">کے</span><span class="w" id="a6">لیے</span></div>
+        <div class="orn"></div>
+        <div class="ro"><span class="r" id="r1">Jaan</span><span class="r" id="r2">haazir</span><span class="r" id="r3">hai</span><span class="r" id="r4">Mustafa ﷺ</span><span class="r" id="r5">ke</span><span class="r" id="r6">liye</span></div>
+      </div>
+      <div id="l2" class="line" style="opacity:0">
+        <div class="ur"><span class="w" id="b1">میرے</span><span class="w" id="b2">مالک</span><span class="w" id="b3">تیری</span><span class="w" id="b4">رضا</span><span class="w" id="b5">کے</span><span class="w" id="b6">لیے</span></div>
+        <div class="orn"></div>
+        <div class="ro"><span class="r" id="s1">Mere</span><span class="r" id="s2">Maalik</span><span class="r" id="s3">teri</span><span class="r" id="s4">raza</span><span class="r" id="s5">ke</span><span class="r" id="s6">liye</span></div>
+      </div>
+      <div id="outro"><div class="n">OWAIS TURABI</div><div class="s">Jaan Haazir Hai · جان حاضر ہے</div></div>
+
+      <svg class="grain" width="1080" height="1920" style="z-index:30"><rect width="100%" height="100%" filter="url(#nz)" /></svg>
+      <audio id="naat" data-start="0.5" data-duration="16.05" src="assets/audio/naat.wav" data-volume="1"></audio>
+    </div>
+    <script>
+      const O = 0.5; // audio offset
+      const tl = gsap.timeline({ paused: true });
+      // floating light dots (seeded)
+      let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      const dots = document.getElementById("dots");
+      for (let i = 0; i < 34; i++) {
+        const d = document.createElement("div"); d.className = "dot"; const s = 3 + rnd() * 6;
+        d.style.width = d.style.height = s + "px"; d.style.left = (rnd() * 1080) + "px"; d.style.top = (300 + rnd() * 1400) + "px";
+        d.style.opacity = (0.25 + rnd() * 0.6).toFixed(2); dots.appendChild(d);
+        tl.fromTo(d, { y: 0 }, { y: -(120 + rnd() * 260), duration: 18.2, ease: "none" }, 0);
+      }
+      tl.fromTo("#bg", { scale: 1.08 }, { scale: 1.0, duration: 18.2, ease: "none" }, 0);
+      tl.fromTo("#beam", { opacity: 0.5 }, { opacity: 1, duration: 3, ease: "sine.inOut", repeat: 5, yoyo: true }, 0);
+      tl.fromTo("#dome", { y: 40, opacity: 0 }, { y: 0, opacity: 0.16, duration: 1.6, ease: "power2.out" }, 0);
+      tl.fromTo("#artist", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "power2.out" }, 0);
+      tl.fromTo("#title", { opacity: 0 }, { opacity: 0.9, duration: 1.0 }, 0.3);
+
+      const L1 = [[0, 1.12], [1.12, 3.04], [3.04, 3.72], [3.72, 6.14], [6.14, 6.78], [6.78, 8.5]];
+      const L2 = [[8.5, 9.46], [9.46, 11.26], [11.26, 12.66], [12.66, 14.48], [14.48, 14.88], [14.88, 16.02]];
+      function words(pre, rpre, times) {
+        times.forEach(([a, b], i) => {
+          const t = O + a, w = "#" + pre + (i + 1), r = "#" + rpre + (i + 1);
+          tl.fromTo(w, { opacity: 0, y: 30, filter: "blur(14px) drop-shadow(0 6px 18px rgba(233,196,106,.35))" },
+            { opacity: 1, y: 0, filter: "blur(0px) drop-shadow(0 6px 18px rgba(233,196,106,.35))", duration: 0.55, ease: "power2.out" }, t);
+          tl.fromTo(r, { color: "rgba(255,255,255,.35)" }, { color: "#ffffff", duration: 0.3 }, t);
+        });
+      }
+      gsap.set(".ur .w", { opacity: 0 });
+      words("a", "r", L1);
+      tl.to("#l1", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.45, ease: "power2.in" }, O + 8.25);
+      tl.fromTo("#l2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, O + 8.4);
+      words("b", "s", L2);
+      tl.fromTo("#l2 .ur", { scale: 1 }, { scale: 1.03, duration: 1.2, ease: "sine.inOut", repeat: 1, yoyo: true }, O + 14.5);
+      // outro
+      tl.to(["#l2", "#title"], { opacity: 0, filter: "blur(10px)", duration: 0.6 }, 16.7);
+      tl.fromTo("#outro", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 16.9);
+      tl.to("#artist", { opacity: 0, duration: 0.5 }, 16.7);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

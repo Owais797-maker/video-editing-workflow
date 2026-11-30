@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Fred"; src: url("assets/fonts/fredoka.ttf"); }
+      @font-face { font-family: "Cinzel"; src: url("assets/fonts/cinzel.ttf"); }
+      @font-face { font-family: "InstrI"; src: url("assets/fonts/instr-i.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .shot { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #sh1 { opacity: 1; }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); pointer-events: none; }
+      .dot { position: absolute; border-radius: 50%; background: #fff8e0; box-shadow: 0 0 10px 2px rgba(255,240,200,.8); }
+      .lyr { position: absolute; left: 110px; width: 760px; top: 320px; height: 360px; }
+      .brush { position: absolute; inset: 0; }
+      .brush svg { width: 100%; height: 100%; overflow: visible; }
+      .hero { position: absolute; left: 0; right: 0; top: 112px; text-align: center; direction: rtl; font-family: "Aslam"; font-size: 150px; line-height: 1; color: #3cff2e;
+        text-shadow: 0 0 22px rgba(60,255,46,.55), 0 6px 14px rgba(0,0,0,.5); white-space: nowrap; }
+      .ro { position: absolute; font: 700 38px "Fred"; color: #fff; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; text-shadow: 0 3px 8px rgba(0,0,0,.5); }
+      .ro.up { right: 60px; top: 36px; }
+      .ro.dn { left: 60px; bottom: 18px; }
+      .ro span { display: inline-block; opacity: 0; margin: 0 9px; }
+      #logo { position: absolute; top: 236px; right: 156px; font: 400 22px "Cinzel"; letter-spacing: 5px; color: #fff; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.5); border-radius: 10px; padding: 6px 12px; z-index: 20; }
+      #outro { position: absolute; left: 70px; right: 130px; top: 740px; text-align: center; opacity: 0; z-index: 20; padding: 40px 0 50px; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,0) 75%); }
+      #outro .n { font: 400 86px "Cinzel"; letter-spacing: 12px; color: #fff; text-shadow: 0 0 30px rgba(60,255,46,.45), 0 4px 16px rgba(0,0,0,.7); }
+      #outro .s { font: 400 46px "InstrI"; color: #eaffea; margin-top: 12px; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.6" data-width="1080" data-height="1920" data-fps="30">
+      <svg width="0" height="0" style="position:absolute">
+        <filter id="rough" x="-10%" y="-20%" width="120%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02 0.12" numOctaves="4" seed="11" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="streak" x="-10%" y="-20%" width="120%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.6" numOctaves="2" seed="3" result="s" />
+          <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6" result="a" />
+          <feComposite in="SourceGraphic" in2="a" operator="in" />
+        </filter>
+      </svg>
+      <div id="sh1" class="shot"><img id="i1" src="assets/img/m02.jpg" /><div class="vig"></div></div>
+      <div id="sh2" class="shot"><img id="i2" src="assets/img/m12.jpg" /><div class="vig"></div></div>
+      <div id="sh3" class="shot"><img id="i3" src="assets/img/m05.jpg" /><div class="vig"></div></div>
+      <div id="sh4" class="shot"><img id="i4" src="assets/img/m09.jpg" /><div class="vig"></div></div>
+      <div id="sh5" class="shot"><img id="i5" src="assets/img/m10.jpg" /><div class="vig"></div></div>
+      <div id="dots" style="position:absolute;inset:0"></div>
+
+      <div id="y1" class="lyr"><div class="brush"><svg viewBox="0 0 760 340" preserveAspectRatio="none"><g filter="url(#rough)"><rect x="30" y="70" width="700" height="210" rx="40" fill="#14306e" opacity=".9" /><rect x="70" y="40" width="620" height="150" rx="50" fill="#14306e" opacity=".75" transform="rotate(-2 380 115)" /></g></svg></div>
+        <div class="ro up"><span>Bakhsh</span><span>do</span></div><div class="hero">بخش دو</div><div class="ro dn"><span>jo</span><span>cheez</span><span>chaaho</span></div></div>
+      <div id="y2" class="lyr"><div class="brush"><svg viewBox="0 0 760 340" preserveAspectRatio="none"><g filter="url(#rough)"><rect x="30" y="70" width="700" height="210" rx="40" fill="#0d0d0d" opacity=".9" /><rect x="70" y="40" width="620" height="150" rx="50" fill="#0d0d0d" opacity=".75" transform="rotate(-2 380 115)" /></g></svg></div>
+        <div class="ro up"><span>Kyunke</span></div><div class="hero">محبوبِ خدا</div><div class="ro dn"><span>Mehboob-e-Khuda</span><span>ho</span></div></div>
+      <div id="y3" class="lyr"><div class="brush"><svg viewBox="0 0 760 340" preserveAspectRatio="none"><g filter="url(#rough)"><rect x="30" y="70" width="700" height="210" rx="40" fill="#3a2410" opacity=".9" /><rect x="70" y="40" width="620" height="150" rx="50" fill="#3a2410" opacity=".75" transform="rotate(-2 380 115)" /></g></svg></div>
+        <div class="ro up"><span>Kyun</span><span>Raza</span></div><div class="hero">رضا</div><div class="ro dn"><span>mushkil</span><span>se</span><span>dare</span></div></div>
+      <div id="y4" class="lyr"><div class="brush"><svg viewBox="0 0 760 340" preserveAspectRatio="none"><g filter="url(#rough)"><rect x="30" y="70" width="700" height="210" rx="40" fill="#2b3a4a" opacity=".9" /><rect x="70" y="40" width="620" height="150" rx="50" fill="#2b3a4a" opacity=".75" transform="rotate(-2 380 115)" /></g></svg></div>
+        <div class="ro up"><span>Jab</span><span>Nabi</span></div><div class="hero">مشکل کشا</div><div class="ro dn"><span>mushkil-kusha</span><span>ho</span></div></div>
+
+      <div id="logo">OWAIS TURABI</div>
+      <div id="outro"><div class="n">OWAIS TURABI</div><div class="s">Bakhsh do jo cheez chaaho</div></div>
+      <audio id="naat" data-start="0.3" data-duration="24.0" src="assets/audio/naat.wav" data-volume="1"></audio>
+    </div>
+    <script>
+      const O = 0.3, END = 25.6;
+      const tl = gsap.timeline({ paused: true });
+      let sd = 13; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      const dots = document.getElementById("dots");
+      for (let i = 0; i < 30; i++) { const d = document.createElement("div"); d.className = "dot"; const s = 3 + rnd() * 5;
+        d.style.width = d.style.height = s + "px"; d.style.left = (rnd() * 1080) + "px"; d.style.top = (rnd() * 1920) + "px"; d.style.opacity = (0.3 + rnd() * 0.5).toFixed(2); dots.appendChild(d);
+        tl.fromTo(d, { y: 0, x: 0 }, { y: -(100 + rnd() * 200), x: (rnd() - 0.5) * 80, duration: END, ease: "none" }, 0); }
+
+      // shots: [id, img, start, end]
+      const shots = [["#sh1", "#i1", 0, 5.6], ["#sh2", "#i2", 5.6, 11.4], ["#sh3", "#i3", 11.4, 17.2], ["#sh4", "#i4", 17.2, 23.0], ["#sh5", "#i5", 23.0, END]];
+      shots.forEach(([s, im, a, b], k) => {
+        if (k > 0) tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "sine.inOut" }, a - 0.3);
+        tl.fromTo(im, { scale: 1.02 }, { scale: 1.14, duration: b - a + 0.6, ease: "none" }, Math.max(0, a - 0.3));
+        if (b < END) tl.set(s, { opacity: 0 }, b + 0.35);
+      });
+
+      // lyric beats: [id, start, heroAt, roman word times(up..., dn...), end]
+      const beats = [
+        ["#y1", 0.0, 0.0, [0.0, 1.18], [2.04, 2.54, 3.8], 5.3],
+        ["#y2", 5.48, 6.78, [5.48], [6.78, 10.44], 11.1],
+        ["#y3", 11.28, 11.94, [11.28, 11.94], [13.34, 14.74, 16.2], 16.9],
+        ["#y4", 17.08, 18.88, [17.08, 17.6], [18.88, 21.86], 22.9],
+      ];
+      beats.forEach(([id, a, h, up, dn, b]) => {
+        const t0 = O + a;
+        tl.set(id, { opacity: 1 }, t0 - 0.2);
+        tl.fromTo(id + " .brush", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.out" }, t0 - 0.2);
+        tl.fromTo(id + " .hero", { clipPath: "inset(0% 0% 0% 100%)", opacity: 0, scale: 1.1 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, O + h);
+        const ups = document.querySelectorAll(id + " .ro.up span"), dns = document.querySelectorAll(id + " .ro.dn span");
+        up.forEach((t, i) => tl.fromTo(ups[i], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, O + t));
+        dn.forEach((t, i) => tl.fromTo(dns[i], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, O + t));
+        tl.to(id, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, O + b);
+      });
+      gsap.set(".lyr", { opacity: 0 });
+      tl.set("#y1", { opacity: 1 }, 0);
+      tl.fromTo("#outro", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power2.out" }, 23.6);
+      tl.to("#logo", { opacity: 0, duration: 0.4 }, 23.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

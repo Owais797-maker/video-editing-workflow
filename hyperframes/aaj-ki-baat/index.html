@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.ttf"); }
+      :root { --red: #e0242f; --yel: #ffd400; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.45) 75%, rgba(0,0,0,.55) 100%); }
+      #title { position: absolute; left: 0; right: 80px; top: 1010px; text-align: center; z-index: 5; }
+      #title span { display: inline-block; direction: rtl; font: 400 78px/1.35 "Aslam"; color: #fff; background: var(--red); border-radius: 18px; padding: 0 34px 10px; box-shadow: 0 12px 30px rgba(0,0,0,.45); transform: rotate(-2deg); }
+      .cap { position: absolute; left: 80px; right: 150px; top: 1230px; text-align: center; opacity: 0; z-index: 6; }
+      .cap .t { display: inline-block; direction: rtl; font: 400 74px/1.5 "Noori"; color: #fff; background: rgba(0,0,0,.5); border-radius: 24px; padding: 0 28px 10px; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+      .cap b { font-weight: 400; color: var(--yel); }
+      #cta { position: absolute; left: 0; right: 80px; top: 1080px; text-align: center; opacity: 0; z-index: 7; }
+      #cta span { display: inline-block; direction: rtl; font: 400 84px/1.45 "Noori"; color: #111; background: #fff; border-radius: 26px; padding: 0 36px 12px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+      #hook { position: absolute; left: 60px; right: 120px; top: 960px; text-align: center; z-index: 8; }
+      #hook .a { font: 400 110px/1 "Anton"; color: #fff; letter-spacing: 2px; text-shadow: 0 8px 24px rgba(0,0,0,.6); }
+      #hook .b { display: inline-block; margin-top: 10px; font: 400 96px/1 "Anton"; color: #111; background: var(--yel); border-radius: 16px; padding: 12px 28px 8px; transform: rotate(-2deg); box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+      .stk { position: absolute; left: 70px; top: 820px; opacity: 0; z-index: 7; font: 400 64px/1 "Anton"; letter-spacing: 2px; color: #111; background: #fff; border: 5px solid #111; border-radius: 20px; padding: 14px 24px 10px; box-shadow: 8px 8px 0 #111; }
+      .stk.r { left: auto; right: 150px; }
+      #cta .en { font: 400 70px/1 "Anton"; color: #fff; letter-spacing: 2px; margin-bottom: 14px; text-shadow: 0 6px 18px rgba(0,0,0,.6); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16.1" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v" class="clip" data-start="0" data-duration="16.1" data-media-start="0" data-has-audio="true" src="assets/video/clip.mp4"></video>
+      <div class="shade"></div>
+      <div id="title"><span>آج کی بات</span></div>
+      <div id="c1" class="cap"><span class="t">بھائی! گھر والے اور دوسرے لوگ</span></div>
+      <div id="c2" class="cap"><span class="t">بول رہے ہیں کہ آپ <b>انکل</b> لگ رہے ہو</span></div>
+      <div id="c3" class="cap"><span class="t">اوپر <b>سویٹر</b> اس طرح پہن کر</span></div>
+      <div id="c4" class="cap"><span class="t">تو بھائی <b>8 سال</b> میری شادی کو ہو گئے</span></div>
+      <div id="c5" class="cap"><span class="t">اور میرے <b>دو بچے</b></span></div>
+      <div id="c6" class="cap"><span class="t">ایک میری <b>وائف</b> ہے</span></div>
+      <div id="c7" class="cap"><span class="t"><b>ابھی تک</b> 😅</span></div>
+      <div id="c8" class="cap"><span class="t">تو ظاہر ہے <b>انکل</b> ہی لگوں گا نا</span></div>
+      <div id="c9" class="cap"><span class="t">اب میں <b>بچہ</b> تو لگوں گا نہیں!</span></div>
+      <div id="hook"><div class="a">8 YEARS MARRIED</div><div class="b">= UNCLE? 😅</div></div>
+      <div id="s1" class="stk r">UNCLE 👴</div>
+      <div id="s2" class="stk">8 YEARS 💍</div>
+      <div id="s3" class="stk r">2 KIDS 👶👶</div>
+      <div id="s4" class="stk">1 WIFE…</div>
+      <div id="s5" class="stk" style="background:var(--yel)">SO FAR 😅</div>
+      <div id="cta"><div class="en">AGREE OR NOT?</div><span>آپ کی کیا رائے ہے؟ 👇</span></div>
+
+      <audio id="fx0" data-start="0.15" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="fs1" data-start="2.14" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.25"></audio>
+      <audio id="fs2" data-start="4.78" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.25"></audio>
+      <audio id="fs3" data-start="7.24" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.25"></audio>
+      <audio id="fs4" data-start="8.84" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.25"></audio>
+      <audio id="fx7" data-start="10.02" data-duration="0.22" src="assets/audio/swish.wav" data-volume="0.25"></audio>
+      <audio id="fxc" data-start="14.5" data-duration="1.4" src="assets/audio/ding.wav" data-volume="0.14"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#v", { scale: 1.1 }, { scale: 1.0, duration: 0.4, ease: "power3.out" }, 0);
+      gsap.set("#title", { opacity: 0 });
+      tl.fromTo("#hook .a", { scale: 1.3, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0);
+      tl.fromTo("#hook .b", { scale: 0.3 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)" }, 0.15);
+      tl.to("#hook", { opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }, 2.7);
+      tl.set("#title", { opacity: 1 }, 2.95);
+      tl.fromTo("#title span", { scale: 0.4, rotation: -10 }, { scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, 2.95);
+      [["#s1", 2.14, 4.2], ["#s2", 4.78, 6.4], ["#s3", 7.24, 8.7], ["#s4", 8.84, 9.98], ["#s5", 10.02, 11.6], ["#s1b", 0, 0]].forEach(([id, a, b]) => { if (!a) return;
+        tl.fromTo(id, { opacity: 0, scale: 0.3, rotation: -14 }, { opacity: 1, scale: 1, rotation: id === "#s5" ? 4 : -5, duration: 0.35, ease: "back.out(2.8)" }, a);
+        tl.to(id, { opacity: 0, scale: 0.8, duration: 0.15 }, b); });
+      tl.to("#title", { y: -40, opacity: 0, duration: 0.25 }, 14.3);
+      // punch-in on the punchline
+      tl.to("#v", { scale: 1.12, duration: 0.25, ease: "power2.out" }, 10.02);
+      tl.to("#v", { scale: 1.0, duration: 0.3, ease: "power2.inOut" }, 10.6);
+      const caps = [["#c1", 0.0, 1.44], ["#c2", 1.46, 2.92], ["#c3", 2.94, 4.26], ["#c4", 4.28, 6.4], ["#c5", 6.54, 8.42], ["#c6", 8.46, 9.98], ["#c7", 10.02, 10.62], ["#c8", 10.69, 12.73], ["#c9", 12.75, 14.4]];
+      caps.forEach(([id, a, b]) => {
+        tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .t", { scale: 0.5, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, a);
+        tl.to(id, { opacity: 0, duration: 0.1 }, b - 0.1);
+      });
+      tl.fromTo("#cta", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.2)" }, 14.45);
+      tl.fromTo("#cta span", { y: 0 }, { y: 10, duration: 0.3, ease: "sine.inOut", repeat: 3, yoyo: true }, 14.9);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -27,20 +27,15 @@
       #counter svg { position: absolute; inset: 0; transform: rotate(-90deg); }
       #num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 400 170px/1 "Anton"; text-shadow: 0 6px 20px rgba(0,0,0,.6); }
       #lbl { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font: 400 38px "Bebas"; letter-spacing: 8px; color: var(--lime); }
-      .tip { position: absolute; left: 80px; top: 1080px; opacity: 0; font: 400 72px/1 "Bebas"; letter-spacing: 4px; background: rgba(10,10,10,.62); border: 2px solid rgba(255,255,255,.35); border-radius: 18px; padding: 18px 26px 12px; }
-      .tip i { font-style: normal; color: var(--lime); margin-right: 12px; }
-      #quote { position: absolute; left: 60px; width: 560px; top: 1060px; text-align: left; opacity: 0; background: rgba(8,8,8,.55); border-left: 8px solid var(--lime); border-radius: 18px; padding: 18px 26px 22px; }
-      #quote .q1 { font: 400 40px "InstrI"; color: rgba(255,255,255,.85); }
-      #quote .q2 { font: 400 108px/0.95 "Anton"; letter-spacing: 3px; color: #fff; text-shadow: 0 8px 30px rgba(0,0,0,.6); }
-      #quote .q3 { font: 400 52px/1.15 "Bebas"; letter-spacing: 3px; color: var(--lime); margin-top: 14px; }
+      #quote { position: absolute; left: 70px; right: 130px; top: 270px; text-align: center; opacity: 0; }
+      #quote .q1 { font: 400 48px "InstrI"; color: rgba(255,255,255,.9); text-shadow: 0 3px 12px rgba(0,0,0,.7); }
+      #quote .q2 { font: 400 150px/0.95 "Anton"; letter-spacing: 3px; color: #fff; text-shadow: 0 8px 30px rgba(0,0,0,.6); }
+      #quote .q3 { font: 400 60px/1.15 "Bebas"; letter-spacing: 4px; color: var(--lime); margin-top: 14px; text-shadow: 0 4px 16px rgba(0,0,0,.7); }
       #quote span.w { display: inline-block; }
-      #done { position: absolute; left: 0; right: 60px; top: 760px; text-align: center; opacity: 0; }
-      #done span { display: inline-block; font: 400 90px "Bebas"; letter-spacing: 6px; background: var(--lime); color: #111; border-radius: 14px; padding: 14px 32px 6px; box-shadow: 0 14px 40px rgba(182,255,59,.45); }
       #outro { position: absolute; left: 70px; right: 130px; top: 260px; text-align: center; opacity: 0; background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,0) 75%); padding: 30px 0 40px; }
       #outro .n { font: 400 120px/1 "Anton"; letter-spacing: 6px; }
       #outro .n b { color: var(--red); font-weight: 400; }
       #outro .s { display: inline-block; margin-top: 18px; font: 800 36px "Pop"; background: rgba(10,10,10,.6); border: 2px solid rgba(255,255,255,.4); border-radius: 999px; padding: 12px 30px; }
-      #tag { position: absolute; left: 0; right: 60px; bottom: 440px; text-align: center; font: 400 34px "Bebas"; letter-spacing: 10px; color: rgba(255,255,255,.85); }
     </style>
   </head>
   <body>
@@ -57,14 +52,9 @@
         <div id="num">0</div><div id="lbl">REPS</div>
       </div>
 
-      <div id="t1" class="tip"><i>✓</i>CHEST UP</div>
-      <div id="t2" class="tip"><i>✓</i>HEELS DOWN</div>
-      <div id="t3" class="tip"><i>✓</i>FULL DEPTH</div>
 
       <div id="quote"><div class="q1">remember this…</div><div class="q2"><span class="w">DISCIPLINE</span></div><div class="q3"><span class="w">BEATS</span> <span class="w">MOTIVATION</span> <span class="w">EVERY</span> <span class="w">SINGLE</span> <span class="w">DAY.</span></div></div>
-      <div id="done"><span>SET COMPLETE ✅</span></div>
       <div id="outro"><div class="n">OWAIS <b>TURABI</b></div><div class="s">Tag your gym partner 💪</div></div>
-      <div id="tag">@OWAISTURABI</div>
       <div id="flash"></div>
       <svg class="grain" width="1080" height="1920" style="z-index:30"><rect width="100%" height="100%" filter="url(#nz)" /></svg>
 
@@ -82,9 +72,6 @@
       <audio id="r10" data-start="18.4" data-duration="0.09" src="assets/audio/click.wav" data-volume="0.35"></audio>
       <audio id="r11" data-start="20.23" data-duration="0.09" src="assets/audio/click.wav" data-volume="0.35"></audio>
       <audio id="r12" data-start="22.3" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.28"></audio>
-      <audio id="w1" data-start="4.3" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.16"></audio>
-      <audio id="w2" data-start="8.3" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.16"></audio>
-      <audio id="w3" data-start="12.3" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.16"></audio>
       <audio id="w4" data-start="15.2" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.18"></audio>
     </div>
     <script>
@@ -108,11 +95,6 @@
       // count = reps done at time t (seek-safe)
       const ck = { t: 0 }; const upd = () => { num.textContent = String(REPS.filter(r => r <= ck.t + 0.001).length); };
       tl.fromTo(ck, { t: 0 }, { t: 23.6, duration: 23.6, ease: "none", onUpdate: upd, onStart: upd }, 0);
-      // form tips
-      [["#t1", 4.47], ["#t2", 8.4], ["#t3", 12.4]].forEach(([s, t]) => {
-        tl.fromTo(s, { x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, t - 0.1);
-        tl.to(s, { x: -300, opacity: 0, duration: 0.3, ease: "power2.in" }, t + 2.9);
-      });
       // light leak + quote
       tl.fromTo("#leak", { opacity: 0, x: -200 }, { opacity: 0.8, x: 200, duration: 1.2, ease: "sine.inOut" }, 15.1);
       tl.to("#leak", { opacity: 0, duration: 0.6 }, 16.3);
@@ -123,7 +105,6 @@
       tl.to("#quote", { opacity: 0, duration: 0.35 }, 21.6);
       // final rep burst
       tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.35 }, 22.3);
-      tl.fromTo("#done", { scale: 1.8, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.3, ease: "power4.out" }, 22.3);
       tl.fromTo("#outro", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 22.5);
       tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.25 }, 0);
       window.__timelines = window.__timelines || {};

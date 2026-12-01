@@ -44,7 +44,7 @@
         </filter>
       </svg>
       <video id="sg" class="clip full" data-start="0" data-duration="45.9" data-media-start="0" src="assets/video/singer.mp4" muted></video>
-      <video id="mo" class="clip full" data-start="0.85" data-duration="2.35" data-media-start="0" src="assets/video/money.mp4" muted></video>
+      <video id="mo" class="clip full" data-start="0.85" data-duration="3.9" data-media-start="0" src="assets/video/money.mp4" muted></video>
       <div id="sk" class="shot"><img id="ik" src="assets/img/kothi.jpg" /><div class="vig"></div></div>
       <div id="sd" class="shot"><img id="id" src="assets/img/dargah.jpg" /><div class="vig"></div></div>
       <div id="sm1" class="shot"><img id="im1" src="assets/img/m02.jpg" /><div class="vig"></div></div>
@@ -67,9 +67,9 @@
         tl.fromTo(d, { y: 0, x: 0 }, { y: -(150 + rnd() * 250), x: (rnd() - 0.5) * 80, duration: END, ease: "none" }, 0); }
 
       // singer: slow push; money clip punch
-      tl.fromTo("#sg", { scale: 1.3 }, { scale: 1.24, duration: 4.7, ease: "none" }, 0);
-      tl.fromTo("#sg", { scale: 1.0 }, { scale: 1.06, duration: 41.2, ease: "none", immediateRender: false }, 4.7);
-      tl.fromTo("#mo", { scale: 1.15 }, { scale: 1.02, duration: 2.35, ease: "power2.out" }, 0.85);
+      tl.fromTo("#sg", { scale: 1.4, transformOrigin: "75% 45%" }, { scale: 1.36, transformOrigin: "75% 45%", duration: 4.7, ease: "none" }, 0);
+      tl.fromTo("#sg", { scale: 1.0, transformOrigin: "50% 50%" }, { scale: 1.06, transformOrigin: "50% 50%", duration: 41.2, ease: "none", immediateRender: false }, 4.7);
+      tl.fromTo("#mo", { scale: 1.15 }, { scale: 1.0, duration: 3.9, ease: "power2.out" }, 0.85);
 
       // stills: [shot, img, in, out]
       [["#sk", "#ik", 13.4, 18.2], ["#sd", "#id", 18.2, 24.0], ["#sm1", "#im1", 38.0, 41.5], ["#sm2", "#im2", 45.0, END]].forEach(([s, im, a, b]) => {

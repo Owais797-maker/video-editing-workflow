@@ -60,7 +60,7 @@ from the owner's viral CapCut reel), with good SFX, in ultra 4K.
 `styles/product-posts/style.md` (white minimal series, Noori + Aslam + Montserrat + Poppins, product colours, no shop
 name/number for resellers). Make one with `python3 tools/posts/product_post.py tools/posts/<product>.json`.
 
-**SAVE TOKENS (owner 2026-12-01: "operations token bohat zaya hotay hain"):** work lean: one snapshot check + one final-frame check, no repeat renders unless a real flaw, no long file reads/outputs, short replies. When the owner asks for advice, answer first; change/re-render only if he asks.
+**SAVE TOKENS (owner 2026-12-01: "operations token bohat zaya hotay hain"):** work lean: one snapshot check + one final-frame check, no repeat renders unless a real flaw, no long file reads/outputs, short replies. When the owner asks for advice, answer first; change/re-render only if he asks. Personal/entertainment videos (gym, friends, fun): quick light edit, one render, minimal checks; spend the effort on BUSINESS videos (Khyber Traders products, feedback, dispatch).
 
 **NO APPROVALS (owner 2026-11-28: "mujh se ijazat nahi liya karo, apne hisaab se acche se acche bana diya karo"):** skip the caption-review page, storyboard OK and heading-options questions. Decide yourself, check the frames yourself, fix flaws yourself, and deliver the final directly (4K `-iphone.mp4` + `-1080p.mp4` + `tools/whatsapp.sh` file). Ask only when a fact is truly unknown (a name, number or claim), never about design. Keep credits for farms whose footage is used, no KT branding inside videos, no prices.
 

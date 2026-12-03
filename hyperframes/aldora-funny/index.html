@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cinzel"; src: url("assets/fonts/cinzel.ttf"); }
+      @font-face { font-family: "InstrI"; src: url("assets/fonts/instr-i.ttf"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.ttf"); }
+      :root { --gold: #e8c46a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; }
+      #v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 42%, rgba(0,0,0,0) 50%, rgba(0,0,0,.55) 100%), linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,.6) 72%, rgba(0,0,0,.7) 100%); }
+      .bar { position: absolute; left: 0; right: 0; height: 110px; background: #000; z-index: 4; }
+      #bt { top: 0; } #bb { bottom: 0; }
+      #leak { position: absolute; inset: -200px; opacity: 0; mix-blend-mode: screen; z-index: 3;
+        background: radial-gradient(ellipse 35% 25% at 70% 30%, rgba(255,190,90,.7), rgba(255,190,90,0) 70%); }
+      .ln { position: absolute; left: 70px; right: 140px; top: 1150px; text-align: center; opacity: 0; z-index: 6; }
+      .ln .s { font: 400 52px/1.2 "InstrI"; color: rgba(255,255,255,.9); }
+      .ln .b { font: 400 92px/1.1 "Cinzel"; letter-spacing: 6px; color: #fff; text-shadow: 0 6px 24px rgba(0,0,0,.6); }
+      .ln .b em { font-style: normal; color: var(--gold); }
+      .rule { width: 0; height: 2px; background: var(--gold); margin: 18px auto 0; }
+      #q { position: absolute; left: 70px; right: 140px; top: 1080px; text-align: center; z-index: 6; }
+      #q .w { display: inline-block; opacity: 0; margin: 0 10px; }
+      #q .r1 { font: 400 64px/1.25 "InstrI"; color: #fff; }
+      #q .r2 { font: 400 150px/1 "Cinzel"; letter-spacing: 6px; color: var(--gold); text-shadow: 0 0 30px rgba(232,196,106,.35), 0 8px 26px rgba(0,0,0,.6); }
+      #q .r3 { font: 400 84px/1.1 "Cinzel"; letter-spacing: 8px; color: #fff; }
+      #end { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 50% 45%, #1a1712, #000 75%); opacity: 0; z-index: 10; }
+      #end img { position: absolute; left: 50%; top: 560px; width: 860px; transform: translateX(-50%); }
+      #end .tag { position: absolute; left: 0; right: 0; top: 1180px; text-align: center; font: 400 56px "InstrI"; color: var(--gold); opacity: 0; }
+      #end .rule2 { position: absolute; left: 50%; top: 1150px; width: 0; height: 2px; background: var(--gold); transform: translateX(-50%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v" class="clip" data-start="0" data-duration="9.33" data-media-start="0" src="assets/video/clip.mp4" muted></video>
+      <div class="vig"></div>
+      <div id="leak"></div>
+      <div id="bt" class="bar"></div><div id="bb" class="bar"></div>
+
+      <div id="l1" class="ln"><div class="s">He said</div><div class="b">"JUST <em>ONE</em> SPRAY"</div><div class="rule"></div></div>
+      <div id="l2" class="ln"><div class="s">then…</div><div class="b"><em>ONE MORE</em> 💨</div></div>
+      <div id="l3" class="ln"><div class="s">and another…</div><div class="b">AND ANOTHER</div></div>
+      <div id="l4" class="ln"><div class="s">okay, he's</div><div class="b">NOT STOPPING 😭</div></div>
+
+      <div id="q">
+        <div class="r1"><span class="w">Can</span><span class="w">you</span><span class="w">do</span><span class="w">this</span><span class="w">with</span><span class="w">your</span></div>
+        <div class="r2"><span class="w">EXPENSIVE</span></div>
+        <div class="r3"><span class="w">PERFUME?</span></div>
+      </div>
+
+      <div id="end"><img src="assets/img/logo.png" /><div class="rule2"></div><div class="tag">Spray without limits.</div></div>
+
+      <audio id="voice" data-start="0" data-duration="9.33" src="assets/audio/voice.wav" data-volume="1"></audio>
+      <audio id="sh" data-start="0" data-duration="1.4" src="assets/audio/shimmer.wav" data-volume="0.3"></audio>
+      <audio id="p2" data-start="2.0" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.35"></audio>
+      <audio id="p3" data-start="3.6" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.35"></audio>
+      <audio id="p4" data-start="5.0" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.4"></audio>
+      <audio id="im" data-start="7.6" data-duration="0.85" src="assets/audio/impact.wav" data-volume="0.25"></audio>
+      <audio id="wh" data-start="9.2" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.25"></audio>
+      <audio id="sh2" data-start="9.4" data-duration="1.4" src="assets/audio/shimmer.wav" data-volume="0.3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // cinematic open: bars + push
+      tl.fromTo("#v", { scale: 1.12 }, { scale: 1.02, duration: 0.6, ease: "power3.out" }, 0);
+      tl.to("#v", { scale: 1.08, duration: 6.0, ease: "none" }, 0.6);
+      tl.fromTo("#leak", { opacity: 0.0, x: -150 }, { opacity: 0.7, x: 150, duration: 1.4, ease: "sine.inOut" }, 0);
+      tl.to("#leak", { opacity: 0, duration: 0.6 }, 1.4);
+      // escalating lines
+      const L = [["#l1", 0, 1.95], ["#l2", 2.0, 3.55], ["#l3", 3.6, 4.95], ["#l4", 5.0, 6.5]];
+      L.forEach(([id, a, b], i) => {
+        tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .s", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, a);
+        tl.fromTo(id + " .b", { opacity: 0, scale: i ? 1.35 : 1.15, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, a + (i ? 0.05 : 0.1));
+        tl.to(id, { opacity: 0, y: -16, duration: 0.15 }, b - 0.12);
+      });
+      tl.to("#l1 .rule", { width: 420, duration: 0.6, ease: "power2.out" }, 0.3);
+      // shake on "not stopping"
+      tl.fromTo("#v", { x: -8 }, { x: 8, duration: 0.05, repeat: 5, yoyo: true, ease: "none" }, 5.0);
+      tl.set("#v", { x: 0 }, 5.32);
+      // the question, word synced
+      const W = [6.64, 6.92, 7.06, 7.18, 7.32, 7.46, 7.6, 8.08];
+      document.querySelectorAll("#q .w").forEach((w, i) => {
+        const big = i >= 6;
+        tl.fromTo(w, { opacity: 0, y: big ? 0 : 18, scale: big ? 1.6 : 1, filter: big ? "blur(14px)" : "blur(0px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: big ? 0.35 : 0.22, ease: "power3.out" }, W[i]);
+      });
+      tl.fromTo("#v", { scale: 1.08 }, { scale: 1.16, duration: 0.3, ease: "power2.out" }, 7.6);
+      tl.to("#q", { opacity: 0, duration: 0.25 }, 9.05);
+      // end card
+      tl.to("#end", { opacity: 1, duration: 0.35, ease: "power2.out" }, 9.2);
+      tl.fromTo("#end img", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 9.35);
+      tl.to("#end .rule2", { width: 360, duration: 0.5, ease: "power2.out" }, 9.7);
+      tl.fromTo("#end .tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 9.9);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

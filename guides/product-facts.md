@@ -41,4 +41,4 @@ Source: owner's posters/leaflets in `Video Edits/Raw/fmd-arriah/`. Pakistan dist
 
 ## Dilphes / ڈیلفس (گل گھوٹو / HS vaccine, CZ Vaccines, Spain) (owner 2026-12-04)
 - 100 ml box (mockup: Video Edits/Raw/antox-dilpress/dilphes-box.png). Label: 2 ml cattle < 6 months, sheep/goats > 2 months; 5 ml cattle > 6 months; SC; 2-8 °C, do not freeze.
-- OWNER RULE: in videos/posts show the dose as **2 ml** for cattle (Pakistani vets' recommendation; 5 ml was giving reactions). Write it as "ڈاکٹر کے مشورے سے 2 ml".
+- OWNER RULE: in videos/posts show the dose as **2 ml** for cattle and **1 ml** for sheep/goats (Pakistani vets' recommendation; 5 ml was giving reactions). Write it as "ڈاکٹر کے مشورے سے 2 ml".

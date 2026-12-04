@@ -38,3 +38,7 @@ Source: owner's posters/leaflets in `Video Edits/Raw/fmd-arriah/`. Pakistan dist
 - Symptoms the leaflet lists: high fever (104-106 °F), stops eating, blisters/sores in mouth, tongue, between hooves, teats/udder; heavy saliva; lameness; milk drops sharply; young calves can die suddenly (heart).
 - Wording: "بچاؤ میں مددگار / حفاظتی ٹیکہ"; buy only from an authentic shop with a proper cold chain (fake vaccines in the market, leaflet says so).
 - Bottle mockup with KT watermark: Video Edits/Raw/fmd-arriah/bottle-kt.png (owner 2026-11-29: KEEP Mustafa Brothers, batch, production/expiry visible for authenticity; hide only the MRP price). Pak Reg. No. 052400, 50 ml, 18 months.
+
+## Dilphes / ڈیلفس (گل گھوٹو / HS vaccine, CZ Vaccines, Spain) (owner 2026-12-04)
+- 100 ml box (mockup: Video Edits/Raw/antox-dilpress/dilphes-box.png). Label: 2 ml cattle < 6 months, sheep/goats > 2 months; 5 ml cattle > 6 months; SC; 2-8 °C, do not freeze.
+- OWNER RULE: in videos/posts show the dose as **2 ml** for cattle (Pakistani vets' recommendation; 5 ml was giving reactions). Write it as "ڈاکٹر کے مشورے سے 2 ml".

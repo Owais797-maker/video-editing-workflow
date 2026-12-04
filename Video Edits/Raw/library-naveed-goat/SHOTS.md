@@ -5,3 +5,5 @@ naveed-1.mp4 (55.5 s, 480x860 portrait, low-res: upscale with lanczos + unsharp;
 -  8-13  white goats heads in the bowl
 - 14-19  horned goats crowding the bowl (good energy)
 - 21-24  black/white goat, milk bowl
+
+naveed-1-hd.mp4: ENHANCED version (denoise + 1080x1920 lanczos + colour correction + sharpen). Use this one.

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); }
+      :root { --red: #e0242f; --gold: #ffd400; --blue: #1F56C9; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 58%, rgba(0,0,0,.5) 100%); }
+      #hk { position: absolute; left: 60px; right: 150px; top: 300px; text-align: center; z-index: 6; }
+      #hk .p { display: inline-block; direction: rtl; font: 400 88px/1.45 "Noori"; color: #fff; background: var(--red); border-radius: 22px; padding: 0 36px 16px; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+      #hk .w { display: inline-block; direction: rtl; margin-top: 14px; font: 400 76px/1.45 "Noori"; color: var(--red); background: #fff; border-radius: 22px; padding: 0 30px 12px; box-shadow: 0 14px 34px rgba(0,0,0,.4); opacity: 0; }
+      #name { position: absolute; left: 70px; right: 150px; top: 1260px; z-index: 6; opacity: 0; text-align: center; }
+      #name .n { display: inline-block; direction: rtl; font: 400 80px/1.45 "Noori"; color: #111; background: var(--gold); border-radius: 20px; padding: 0 30px 12px; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+      #name .s { display: block; margin-top: 10px; direction: rtl; font: 400 56px/1.45 "Noori"; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.8); }
+      #fb { position: absolute; left: 0; right: 80px; top: 270px; text-align: center; z-index: 6; opacity: 0; }
+      #fb span { display: inline-block; font: 800 40px/1 "Pop"; letter-spacing: 4px; color: #fff; background: var(--red); border-radius: 30px; padding: 14px 26px 10px; }
+      #fb .z { display: block; margin-top: 12px; direction: rtl; font: 400 54px/1.4 "Noori"; color: #fff; text-shadow: 0 3px 12px rgba(0,0,0,.8); background: none; padding: 0; letter-spacing: 0; }
+      .cap { position: absolute; left: 70px; right: 150px; top: 1300px; text-align: center; opacity: 0; z-index: 6; }
+      .cap .t { display: inline-block; direction: rtl; font: 400 74px/1.5 "Noori"; color: #fff; background: rgba(0,0,0,.55); border-radius: 24px; padding: 0 28px 12px; }
+      .cap b { font-weight: 400; color: var(--gold); }
+      #end { position: absolute; inset: 0; z-index: 10; opacity: 0; background: radial-gradient(ellipse 90% 60% at 50% 40%, #ffffff, #eef3ff 65%, #d6e2fb); }
+      #gripe { position: absolute; left: 50%; top: 300px; width: 470px; margin-left: -235px; filter: drop-shadow(0 30px 40px rgba(31,86,201,.35)); }
+      #eT { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; }
+      #eT .en { font: 800 104px/1 "Pop"; letter-spacing: 3px; color: var(--blue); }
+      #eT .en em { font-style: normal; color: var(--red); }
+      #eT .ur { display: inline-block; direction: rtl; margin-top: 22px; font: 400 64px/1.5 "Noori"; color: #fff; background: var(--blue); border-radius: 22px; padding: 0 30px 12px; opacity: 0; }
+      #eT .ur2 { display: inline-block; direction: rtl; margin-top: 18px; font: 400 76px/1.5 "Noori"; color: #fff; background: var(--red); border-radius: 22px; padding: 0 34px 14px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.8" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v1" class="clip" data-start="0" data-duration="2.9" data-media-start="0" src="assets/video/bull.mp4" muted></video>
+      <video id="v2" class="clip" data-start="2.9" data-duration="3.3" data-media-start="11.8" src="assets/video/b.mp4" muted></video>
+      <video id="v3" class="clip" data-start="6.2" data-duration="10.6" data-media-start="0" src="assets/video/b.mp4" muted></video>
+      <video id="v4" class="clip" data-start="16.8" data-duration="3.4" data-media-start="0" src="assets/video/a.mp4" muted></video>
+      <div class="shade"></div>
+      <div id="hk"><span class="p">چارہ کھاتا ہے، لگتا نہیں؟</span><br /><span class="w">پیٹ پھولا رہتا ہے؟</span></div>
+      <div id="name"><span class="n">رضوان رفیق صاحب</span><span class="s">آیان کیٹل</span></div>
+      <div id="fb"><span>REAL FEEDBACK</span><span class="z">آیان کیٹل</span></div>
+      <div id="c1" class="cap"><span class="t">یہ <b>گرائپ واٹر</b>!</span></div>
+      <div id="c2" class="cap"><span class="t">ہمارا سارا مال <b>وی آئی پی</b> ہو رہا ہے! 🔥</span></div>
+      <div id="c3" class="cap"><span class="t">پوری <b>پانی کی کھور</b> میں بوتل ڈال دیتے ہیں</span></div>
+      <div id="c4" class="cap"><span class="t">ہر کھور میں <b>ایک بوتل</b> جاتی ہے ✅</span></div>
+      <div id="end">
+        <img id="gripe" src="assets/img/gripe.png" />
+        <div id="eT"><div class="en">GRIPE <em>WATER</em></div><span class="ur">بس پانی میں ڈالو</span><br /><span class="ur2">ہاضمہ زبردست!</span></div>
+      </div>
+      <audio id="vo1" data-start="0" data-duration="6.99" src="assets/audio/vo1.wav" data-volume="1"></audio>
+      <audio id="ab" data-start="6.2" data-duration="10.6" data-media-start="0" src="assets/audio/b.wav" data-volume="1"></audio>
+      <audio id="aa" data-start="16.8" data-duration="3.4" data-media-start="0" src="assets/audio/a.wav" data-volume="1"></audio>
+      <audio id="vo2" data-start="20.3" data-duration="3.28" src="assets/audio/vo2.wav" data-volume="1"></audio>
+      <audio id="im" data-start="0" data-duration="1" src="assets/audio/impact.wav" data-volume="0.22"></audio>
+      <audio id="p1" data-start="1.94" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.25"></audio>
+      <audio id="w1" data-start="2.85" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.25"></audio>
+      <audio id="w2" data-start="6.15" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="w3" data-start="16.75" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="w4" data-start="20.15" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.25"></audio>
+      <audio id="p2" data-start="3.6" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
+      <audio id="d1" data-start="18.3" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.16"></audio>
+      <audio id="d2" data-start="22.3" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.18"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#v1", { scale: 1.22 }, { scale: 1.05, duration: 0.35, ease: "power3.out" }, 0);
+      tl.to("#v1", { scale: 1.12, duration: 2.5, ease: "none" }, 0.35);
+      tl.fromTo("#v2", { scale: 1.12 }, { scale: 1.0, duration: 0.4, ease: "power3.out" }, 2.9);
+      tl.to("#v2", { scale: 1.08, duration: 2.9, ease: "none" }, 3.3);
+      tl.fromTo("#v3", { scale: 1.1 }, { scale: 1.0, duration: 0.4, ease: "power3.out" }, 6.2);
+      tl.to("#v3", { scale: 1.06, duration: 10.2, ease: "none" }, 6.6);
+      tl.fromTo("#v4", { scale: 1.1 }, { scale: 1.0, duration: 0.4, ease: "power3.out" }, 16.8);
+      tl.to("#v4", { scale: 1.06, duration: 3.0, ease: "none" }, 17.2);
+      // hook (red plate visible on frame 1)
+      tl.fromTo("#hk .p", { scale: 1.08 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 0);
+      tl.fromTo("#hk .w", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 1.94);
+      tl.to("#hk", { opacity: 0, y: -40, duration: 0.18 }, 2.85);
+      // name patti
+      tl.set("#name", { opacity: 1 }, 3.58);
+      tl.fromTo("#name .n", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 3.58);
+      tl.fromTo("#name .s", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, 3.75);
+      tl.to("#name", { opacity: 0, duration: 0.15 }, 6.05);
+      // feedback tag
+      tl.set("#fb", { opacity: 1 }, 6.2);
+      tl.fromTo("#fb span", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)", stagger: 0.12 }, 6.2);
+      tl.to("#fb", { opacity: 0, y: -30, duration: 0.2 }, 16.6);
+      [["#c1",6.2,9.2],["#c2",10.6,14.2],["#c3",14.8,16.8],["#c4",16.8,20.2]].forEach(([id, a, b]) => {
+        tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .t", { scale: 0.5, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, a);
+        tl.to(id, { opacity: 0, duration: 0.1 }, b - 0.1);
+      });
+      // end card
+      tl.to("#end", { opacity: 1, duration: 0.2 }, 20.2);
+      tl.fromTo("#gripe", { y: 600, rotation: 8 }, { y: 0, rotation: 3, duration: 0.55, ease: "back.out(1.5)" }, 20.2);
+      tl.to("#gripe", { y: -20, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 20.8);
+      tl.fromTo("#eT .en", { scale: 1.4, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 20.4);
+      tl.fromTo("#eT .ur", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, 20.4);
+      tl.fromTo("#eT .ur2", { scale: 0.4, opacity: 0, rotation: -3 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.3, ease: "back.out(2.4)" }, 22.3);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

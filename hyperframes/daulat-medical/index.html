@@ -67,8 +67,9 @@
       <div id="c2" class="cap"><span class="t">جس کو بھی <b>لوز</b> میں کوپر چاہیے ہو</span></div>
       <div id="c3" class="cap"><span class="t"><b>ہیوی گولڈ</b> چاہیے ہو، کوئی چیز چاہیے ہو</span></div>
       <div id="c4" class="cap"><span class="t">یہ دیں گے! ✅</span></div>
-      <div id="c5" class="cap"><span class="t">سیدھا <b>طاہر بھائی</b> کے نمبر پہ پوچھیں گے نا</span></div>
-      <div id="c6" class="cap"><span class="t">یہ ہے بھائی 👇</span></div>
+      <div id="c5" class="cap"><span class="t">اگر کوئی <b>کسٹمر</b> ان سے زیادہ مال لیتا ہے</span></div>
+      <div id="c6" class="cap"><span class="t">تو اس کو یہ <b>چائے</b> بھی پلاتے ہیں ☕</span></div>
+      <div id="c7" class="cap"><span class="t"><b>بریانی</b> بھی پلاتے ہیں بھائی! 😄</span></div>
       <audio id="ae" data-start="0" data-duration="9.4" src="assets/audio/e.wav" data-volume="1"></audio>
       <audio id="ad" data-start="9.4" data-duration="7.2" src="assets/audio/d.wav" data-volume="1"></audio>
       <audio id="w1" data-start="9.35" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.25"></audio>
@@ -81,7 +82,7 @@
       tl.fromTo("#v2", { scale: 1.1 }, { scale: 1.0, duration: 0.4, ease: "power3.out" }, 9.4);
       tl.fromTo("#tag .n", { scale: 0.6 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 0);
       tl.to("#tag", { opacity: 0, y: -30, duration: 0.2 }, 3.4);
-      [["#c1",0.0,2.2],["#c2",3.5,6.3],["#c3",6.35,8.38],["#c4",8.4,9.4],["#c5",9.4,11.6],["#c6",12.8,14.6]].forEach(([id, a, b]) => {
+      [["#c1",0.0,2.2],["#c2",3.5,6.3],["#c3",6.35,8.38],["#c4",8.4,9.4],["#c5",9.4,12.75],["#c6",12.8,14.98],["#c7",15.0,16.6]].forEach(([id, a, b]) => {
         tl.set(id, { opacity: 1 }, a);
         tl.fromTo(id + " .t", { scale: 0.5, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, a);
         tl.to(id, { opacity: 0, duration: 0.1 }, b - 0.1);

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); }
+      :root { --red: #e0242f; --ice: #1e7fd8; --ice2: #8fd3ff; --navy: #0d2a4a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); z-index: 2; }
+      /* hook plates */
+      .hk { position: absolute; left: 60px; right: 150px; top: 330px; text-align: center; z-index: 6; opacity: 0; }
+      .hk .p { display: inline-block; direction: rtl; font: 400 92px/1.45 "Noori"; color: #fff; background: var(--red); border-radius: 22px; padding: 0 36px 16px; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+      .hk .w { display: inline-block; direction: rtl; margin-top: 14px; font: 400 80px/1.45 "Noori"; color: var(--red); background: #fff; border-radius: 22px; padding: 0 32px 14px; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+      #hk1 { opacity: 1; }
+      /* mini fridge */
+      .fz { position: absolute; width: 300px; height: 440px; z-index: 7; opacity: 0; }
+      #fz1 { left: 80px; top: 1000px; }
+      #fz2 { right: 160px; top: 300px; }
+      .fz .body { position: absolute; inset: 0; background: linear-gradient(160deg, #f4fbff, #cfe6f5); border: 6px solid #fff; border-radius: 34px; box-shadow: 0 18px 40px rgba(0,0,0,.4); overflow: hidden; }
+      .fz .in { position: absolute; inset: 22px; background: linear-gradient(180deg, #e9f7ff, #bfe4fb); border-radius: 18px; }
+      .fz .sh { position: absolute; left: 10px; right: 10px; height: 6px; background: #fff; border-radius: 3px; }
+      .fz .bx { position: absolute; width: 54px; height: 66px; border-radius: 8px; background: var(--ice); box-shadow: inset 0 -12px 0 rgba(0,0,0,.15); }
+      .fz .bx.w { background: #fff; border: 3px solid var(--ice); }
+      .fz .door { position: absolute; inset: 0; background: linear-gradient(160deg, #ffffff, #d9ecf8); border-radius: 30px; border: 6px solid #fff; transform-origin: 0% 50%; }
+      .fz .door::after { content: ""; position: absolute; right: 22px; top: 120px; width: 14px; height: 120px; border-radius: 7px; background: #9fb8c9; }
+      .fz .temp { position: absolute; left: 50%; bottom: -40px; transform: translateX(-50%); white-space: nowrap; font: 800 46px/1 "Pop"; color: #fff; background: var(--ice); border-radius: 40px; padding: 14px 26px 10px; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+      .snow { position: absolute; font-size: 42px; opacity: 0; }
+      /* captions */
+      .cap { position: absolute; left: 70px; right: 150px; top: 1250px; text-align: center; opacity: 0; z-index: 6; }
+      .cap .t { display: inline-block; direction: rtl; font: 400 76px/1.5 "Noori"; color: #fff; background: rgba(10,30,55,.62); border-radius: 24px; padding: 0 30px 12px; text-shadow: 0 3px 10px rgba(0,0,0,.5); }
+      .cap b { font-weight: 400; color: var(--ice2); }
+      /* product pops on talk */
+      .pk { position: absolute; z-index: 8; opacity: 0; text-align: center; }
+      #pkA { right: 150px; top: 250px; width: 300px; }
+      #pkA img { width: 260px; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
+      #pkD { left: 70px; top: 250px; width: 300px; }
+      #pkD .card { background: #fff; border-radius: 28px; padding: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+      #pkD img { width: 100%; display: block; border-radius: 16px; }
+      .pk .lab { display: inline-block; margin-top: 10px; font: 800 40px/1 "Pop"; letter-spacing: 1px; color: #fff; background: var(--ice); border-radius: 30px; padding: 12px 22px 8px; }
+      #b247 { position: absolute; right: 160px; top: 330px; z-index: 8; opacity: 0; text-align: center; background: #fff; border-radius: 32px; padding: 22px 34px; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+      #b247 .n { font: 800 110px/1 "Pop"; color: var(--ice); }
+      #b247 .s { direction: rtl; font: 400 50px/1.4 "Noori"; color: var(--navy); }
+      /* end scene */
+      #end { position: absolute; inset: 0; z-index: 10; opacity: 0; background: radial-gradient(ellipse 90% 60% at 50% 40%, #ffffff, #e3f2fc 70%, #cfe7f8); overflow: hidden; }
+      #end .flake { position: absolute; color: #b9dcf3; font-size: 60px; }
+      .eA { position: absolute; inset: 0; }
+      #eAnt { position: absolute; left: 130px; top: 470px; width: 380px; filter: drop-shadow(0 26px 34px rgba(13,42,74,.3)); }
+      #eDil { position: absolute; right: 150px; top: 470px; width: 300px; filter: drop-shadow(0 26px 34px rgba(13,42,74,.3)); }
+      .eT { position: absolute; left: 0; right: 0; text-align: center; }
+      #eT1 { top: 230px; }
+      #eT1 .k { display: inline-block; font: 800 120px/1 "Pop"; color: var(--ice); }
+      #eT1 .u { direction: rtl; font: 400 62px/1.5 "Noori"; color: var(--navy); }
+      #eT2 { top: 1180px; }
+      #eT2 span { display: inline-block; direction: rtl; font: 400 70px/1.5 "Noori"; color: #fff; background: var(--ice); border-radius: 24px; padding: 0 34px 12px; box-shadow: 0 14px 30px rgba(30,127,216,.35); }
+      .eB { position: absolute; inset: 0; opacity: 0; }
+      #bDil { position: absolute; left: 50%; top: 210px; width: 300px; margin-left: -150px; filter: drop-shadow(0 26px 34px rgba(13,42,74,.3)); }
+      #bName { position: absolute; left: 0; right: 0; top: 860px; text-align: center; }
+      #bName .en { font: 800 96px/1 "Pop"; letter-spacing: 6px; color: var(--navy); }
+      #bName .ur { direction: rtl; font: 400 60px/1.5 "Noori"; color: var(--red); }
+      #bDoc { position: absolute; left: 0; right: 0; top: 1090px; text-align: center; opacity: 0; }
+      #bDoc span { display: inline-block; direction: rtl; font: 400 54px/1.5 "Noori"; color: var(--navy); background: #fff; border: 4px solid var(--navy); border-radius: 40px; padding: 0 30px 10px; }
+      .dose { position: absolute; left: 110px; right: 170px; height: 150px; background: #fff; border-radius: 30px; box-shadow: 0 16px 36px rgba(13,42,74,.18); opacity: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; direction: rtl; }
+      #d1 { top: 1230px; } #d2 { top: 1410px; }
+      .dose .a { font: 400 62px/1.5 "Noori"; color: var(--navy); }
+      .dose .m { direction: ltr; font: 800 84px/1 "Pop"; color: #fff; background: var(--ice); border-radius: 22px; padding: 14px 26px 8px; }
+      #d2 .m { background: var(--red); }
+      .eC { position: absolute; inset: 0; opacity: 0; text-align: center; }
+      #cKT { position: absolute; left: 50%; top: 700px; width: 680px; margin-left: -340px; }
+      #cCC { position: absolute; left: 0; right: 0; top: 880px; font: 800 74px/1.2 "Pop"; letter-spacing: 3px; color: var(--ice); }
+      #cUr { position: absolute; left: 0; right: 0; top: 1090px; direction: rtl; font: 400 60px/1.5 "Noori"; color: var(--navy); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920" data-fps="30">
+      <video id="vc" class="clip" data-start="0" data-duration="2.7" data-media-start="0" src="assets/video/cows.mp4" muted></video>
+      <video id="vf" class="clip" data-start="2.7" data-duration="3.5" data-media-start="0" src="assets/video/fridge.mp4" muted></video>
+      <video id="vf2" class="clip" data-start="6.2" data-duration="2.2" data-media-start="0.8" src="assets/video/fridge.mp4" muted></video>
+      <video id="vt" class="clip" data-start="8.4" data-duration="10.8" data-media-start="0" data-has-audio="true" src="assets/video/talk.mp4"></video>
+      <div class="shade"></div>
+
+      <div id="hk1" class="hk"><span class="p">بھائی جان!</span><br /><span class="w">ویکسین لینے سے پہلے…</span></div>
+      <div id="hk2" class="hk"><span class="p">دکان کا فریج</span><br /><span class="w">ضرور دیکھنا!</span></div>
+      <div id="hk3" class="hk"><span class="p">ویکسین کی اصل طاقت</span><br /><span class="w">ٹھنڈک ❄️</span></div>
+
+      <div id="fz1" class="fz"><div class="body"><div class="in">
+        <div class="sh" style="top:120px"></div><div class="sh" style="top:250px"></div>
+        <div class="bx" style="left:18px;top:50px"></div><div class="bx w" style="left:86px;top:50px"></div><div class="bx" style="left:154px;top:50px"></div>
+        <div class="bx w" style="left:30px;top:180px"></div><div class="bx" style="left:100px;top:180px"></div><div class="bx w" style="left:170px;top:180px"></div>
+        <div class="bx" style="left:50px;top:310px"></div><div class="bx" style="left:130px;top:310px"></div>
+      </div></div><div class="door"></div><div class="temp">2–8°C ❄️</div>
+        <div class="snow" style="left:-30px;top:40px">❄️</div><div class="snow" style="left:290px;top:90px">❄️</div><div class="snow" style="left:270px;top:300px">❄️</div></div>
+
+      <div id="fz2" class="fz"><div class="body"><div class="in">
+        <div class="sh" style="top:120px"></div><div class="sh" style="top:250px"></div>
+        <div class="bx w" style="left:18px;top:50px"></div><div class="bx" style="left:86px;top:50px"></div><div class="bx w" style="left:154px;top:50px"></div>
+        <div class="bx" style="left:30px;top:180px"></div><div class="bx w" style="left:100px;top:180px"></div><div class="bx" style="left:170px;top:180px"></div>
+        <div class="bx w" style="left:50px;top:310px"></div><div class="bx" style="left:130px;top:310px"></div>
+      </div></div><div class="door"></div><div class="temp">2–8°C ❄️</div>
+        <div class="snow" style="left:-30px;top:40px">❄️</div><div class="snow" style="left:290px;top:90px">❄️</div><div class="snow" style="left:-20px;top:300px">❄️</div></div>
+
+      <div id="c1" class="cap"><span class="t">بھائی جان یہ آپ کی <b>انٹوکس</b></span></div>
+      <div id="c2" class="cap"><span class="t">یہ آپ کی <b>ڈیلفس</b></span></div>
+      <div id="c3" class="cap"><span class="t">یہ نکال رہا ہوں، ٹھیک ہے؟</span></div>
+      <div id="c4" class="cap"><span class="t">دیکھو <b>فریج میں</b> کتنے طریقے سے</span></div>
+      <div id="c5" class="cap"><span class="t">رکھتے ہیں <b>ہر ہر چیز</b></span></div>
+      <div id="c6" class="cap"><span class="t">اور یہ فریج ایسا ہے کہ</span></div>
+      <div id="c7" class="cap"><span class="t"><b>24 گھنٹے</b> ❄️</span></div>
+
+      <div id="pkA" class="pk"><img src="assets/img/antox.png" /><br /><span class="lab">ANTOX</span></div>
+      <div id="pkD" class="pk"><div class="card"><img src="assets/img/dilphes.png" /></div><span class="lab">DILPHES</span></div>
+      <div id="b247" ><div class="n">24/7</div><div class="s">ٹھنڈا فریج</div></div>
+
+      <div id="end">
+        <div class="flake" style="left:60px;top:160px">❄</div><div class="flake" style="left:900px;top:120px">❄</div><div class="flake" style="left:820px;top:1500px">❄</div><div class="flake" style="left:90px;top:1620px">❄</div>
+        <div id="eA" class="eA">
+          <div id="eT1" class="eT"><div class="k">2–8°C</div><div class="u">ہر ویکسین، 24 گھنٹے ٹھنڈی</div></div>
+          <img id="eAnt" src="assets/img/antox.png" /><img id="eDil" src="assets/img/dilphes-cut.png" />
+          <div id="eT2" class="eT"><span>انٹوکس · ڈیلفس</span></div>
+        </div>
+        <div id="eB" class="eB">
+          <img id="bDil" src="assets/img/dilphes-cut.png" />
+          <div id="bName"><div class="en">DILPHES</div><div class="ur">گل گھوٹو کی ویکسین · اسپین</div></div>
+          <div id="bDoc"><span>ڈاکٹر کے مشورے سے 🩺</span></div>
+          <div id="d1" class="dose"><span class="a">گائے بھینس</span><span class="m">2 ml</span></div>
+          <div id="d2" class="dose"><span class="a">بھیڑ بکری</span><span class="m">1 ml</span></div>
+        </div>
+        <div id="eC" class="eC">
+          <img id="cKT" src="assets/img/kt.png" />
+          <div id="cCC">COLD CHAIN<br />MAINTAINED ❄️</div>
+          <div id="cUr">ویکسین ہمیشہ ٹھنڈی، ہمیشہ اصل</div>
+        </div>
+      </div>
+
+      <audio id="hook" data-start="0" data-duration="8.34" src="assets/audio/hook.wav" data-volume="1"></audio>
+      <audio id="ai" data-start="19.2" data-duration="12.36" src="assets/audio/ai.wav" data-volume="1"></audio>
+      <audio id="fx0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.3"></audio>
+      <audio id="w1" data-start="2.65" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.3"></audio>
+      <audio id="p1" data-start="2.95" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.35"></audio>
+      <audio id="w2" data-start="5.35" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.3"></audio>
+      <audio id="d0" data-start="7.15" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.18"></audio>
+      <audio id="w3" data-start="8.3" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.28"></audio>
+      <audio id="p2" data-start="9.76" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="p3" data-start="10.84" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="p4" data-start="12.9" data-duration="0.22" src="assets/audio/swish.wav" data-volume="0.25"></audio>
+      <audio id="p5" data-start="17.49" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="w4" data-start="19.05" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.3"></audio>
+      <audio id="w5" data-start="23.6" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.28"></audio>
+      <audio id="p6" data-start="26.67" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="p7" data-start="27.85" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.3"></audio>
+      <audio id="w6" data-start="29.2" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.28"></audio>
+      <audio id="d1a" data-start="30.35" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.18"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // hook: punch-in on the animals, plate visible on frame 1
+      tl.fromTo("#vc", { scale: 1.18 }, { scale: 1.03, duration: 0.35, ease: "power3.out" }, 0);
+      tl.to("#vc", { scale: 1.1, duration: 2.3, ease: "none" }, 0.35);
+      tl.fromTo("#vf", { scale: 1.15 }, { scale: 1.02, duration: 3.5, ease: "power1.out" }, 2.7);
+      tl.fromTo("#vf2", { scale: 1.0 }, { scale: 1.12, duration: 2.2, ease: "none" }, 6.2);
+      tl.fromTo("#hk1 .w", { scale: 0.6 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 0.1);
+      tl.to("#hk1", { opacity: 0, y: -30, duration: 0.15 }, 2.55);
+      const hk = [["#hk2", 2.7, 5.3], ["#hk3", 5.45, 8.3]];
+      hk.forEach(([id, a, b]) => {
+        tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .p", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, a);
+        tl.fromTo(id + " .w", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, id === "#hk3" ? 7.12 : a + 1.1);
+        tl.to(id, { opacity: 0, y: -30, duration: 0.15 }, b);
+      });
+      // mini fridge animation
+      function fridge(id, a, b) {
+        tl.fromTo(id, { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "back.out(2.2)" }, a);
+        tl.fromTo(id + " .door", { scaleX: 1 }, { scaleX: 0.12, duration: 0.5, ease: "power2.inOut" }, a + 0.35);
+        tl.fromTo(id + " .temp", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, a + 0.7);
+        document.querySelectorAll(id + " .snow").forEach((s, i) => {
+          tl.fromTo(s, { opacity: 0, y: 0, rotation: 0 }, { opacity: 1, y: 40, rotation: 90, duration: 1.4, ease: "sine.out" }, a + 0.6 + i * 0.2);
+        });
+        tl.to(id, { opacity: 0, scale: 0.7, duration: 0.2 }, b);
+      }
+      fridge("#fz1", 2.95, 5.25);
+      fridge("#fz2", 12.9, 14.5);
+      // talk captions (offset 8.4)
+      const O = 8.4;
+      const caps = [["#c1", 0, 2.3], ["#c2", 2.3, 3.4], ["#c3", 3.4, 4.3], ["#c4", 4.3, 6.1], ["#c5", 6.1, 7.1], ["#c6", 7.1, 9.0], ["#c7", 9.0, 10.75]];
+      caps.forEach(([id, a, b]) => {
+        tl.set(id, { opacity: 1 }, O + a);
+        tl.fromTo(id + " .t", { scale: 0.5, y: 30, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.28, ease: "back.out(2.4)" }, O + a);
+        tl.to(id, { opacity: 0, duration: 0.1 }, O + b - 0.1);
+      });
+      tl.fromTo("#vt", { scale: 1.08 }, { scale: 1.0, duration: 0.4, ease: "power2.out" }, O);
+      tl.to("#vt", { scale: 1.1, duration: 0.25, ease: "power2.out" }, O + 9.09);
+      tl.fromTo("#pkA", { opacity: 0, scale: 0.3, y: 60 }, { opacity: 1, scale: 1, y: 0, rotation: 5, duration: 0.4, ease: "back.out(2.2)" }, O + 1.36);
+      tl.to("#pkA", { opacity: 0, scale: 0.7, duration: 0.2 }, O + 4.3);
+      tl.fromTo("#pkD", { opacity: 0, scale: 0.3, y: 60 }, { opacity: 1, scale: 1, y: 0, rotation: -5, duration: 0.4, ease: "back.out(2.2)" }, O + 2.44);
+      tl.to("#pkD", { opacity: 0, scale: 0.7, duration: 0.2 }, O + 4.3);
+      tl.fromTo("#b247", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.4, ease: "back.out(2.4)" }, O + 9.09);
+      // end scene
+      tl.fromTo("#end", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 19.15);
+      document.querySelectorAll("#end .flake").forEach((f, i) => tl.fromTo(f, { rotation: 0, y: 0 }, { rotation: 120, y: 60, duration: 12.8, ease: "none" }, 19.2));
+      tl.fromTo("#eAnt", { opacity: 0, x: -200 }, { opacity: 1, x: 0, rotation: -4, duration: 0.5, ease: "back.out(1.6)" }, 19.2);
+      tl.fromTo("#eDil", { opacity: 0, x: 200 }, { opacity: 1, x: 0, rotation: 4, duration: 0.5, ease: "back.out(1.6)" }, 19.95);
+      tl.fromTo("#eT2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 20.2);
+      tl.fromTo("#eT1 .k", { opacity: 0, scale: 1.6, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 21.33);
+      tl.fromTo("#eT1 .u", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 22.47);
+      tl.to("#eA", { opacity: 0, x: -120, duration: 0.25, ease: "power2.in" }, 23.55);
+      tl.fromTo("#eB", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 23.65);
+      tl.fromTo("#bDil", { scale: 0.85 }, { scale: 1, duration: 5.5, ease: "none" }, 23.65);
+      tl.fromTo("#bName .ur", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 24.58);
+      tl.to("#bDoc", { opacity: 1, duration: 0.01 }, 25.58);
+      tl.fromTo("#bDoc span", { scale: 0.4 }, { scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 25.58);
+      tl.fromTo("#d1", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.8)" }, 26.67);
+      tl.fromTo("#d2", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.8)" }, 27.85);
+      tl.to("#eB", { opacity: 0, y: -60, duration: 0.25, ease: "power2.in" }, 29.15);
+      tl.fromTo("#eC", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 29.3);
+      tl.fromTo("#cKT", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 29.3);
+      tl.fromTo("#cCC", { opacity: 0, scale: 1.4, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 30.3);
+      tl.fromTo("#cUr", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35 }, 30.9);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

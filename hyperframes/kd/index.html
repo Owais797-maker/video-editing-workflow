@@ -47,7 +47,7 @@
       #ctc .s1 { position: absolute; left: 0; right: 0; top: 305px; font: 400 34px/1 "Mont"; letter-spacing: 12px; color: var(--gl); }
       #ctc .s2 { position: absolute; left: 0; right: 0; top: 360px; font: 400 46px/1 "PlayI"; color: #fff; }
       /* checklist */
-      #list { position: absolute; left: 90px; right: 170px; top: 520px; z-index: 8; background: var(--iv); border-radius: 34px; padding: 40px 44px 24px; box-shadow: 0 30px 60px rgba(0,0,0,.45); opacity: 0; }
+      #list { position: absolute; left: 90px; right: 170px; top: 290px; z-index: 8; background: var(--iv); border-radius: 34px; padding: 40px 44px 24px; box-shadow: 0 30px 60px rgba(0,0,0,.45); opacity: 0; }
       #list .hd { text-align: center; direction: rtl; font: 400 80px/1.15 "Aslam"; color: var(--em); margin-bottom: 6px; }
       .li { display: flex; align-items: center; gap: 22px; direction: rtl; padding: 16px 0 6px; border-bottom: 1px solid rgba(15,61,46,.15); opacity: 0; }
       .li:last-child { border-bottom: 0; }
@@ -59,7 +59,14 @@
       #route .in { display: inline-flex; align-items: center; gap: 22px; direction: rtl; background: var(--em); border: 2px solid var(--gold); border-radius: 50px; padding: 18px 40px 10px; }
       #route .u { font: 400 56px/1.3 "Noori"; color: #fff; }
       #route .ar { font: 400 56px/1 "Play"; color: var(--gl); }
-      #stamp { position: absolute; left: 610px; top: 430px; z-index: 10; opacity: 0; direction: rtl; font: 400 64px/1.3 "Noori"; color: var(--gold); border: 5px solid var(--gold); border-radius: 18px; padding: 12px 26px 2px; background: rgba(247,242,230,.94); }
+      #stamp { position: absolute; left: 640px; top: 230px; z-index: 10; opacity: 0; direction: rtl; font: 400 64px/1.3 "Noori"; color: var(--gold); border: 5px solid var(--gold); border-radius: 18px; padding: 12px 26px 2px; background: rgba(247,242,230,.94); }
+      #map { position: absolute; left: 230px; top: 960px; width: 520px; height: 420px; z-index: 9; opacity: 0; filter: drop-shadow(0 24px 40px rgba(0,0,0,.45)); }
+      #map svg { display: block; }
+      #map .ml { font: 400 46px "Noori"; fill: #0f3d2e; paint-order: stroke; stroke: #f7f2e6; stroke-width: 6px; }
+      #map .ms { font: 400 34px "Noori"; fill: #1b5a44; paint-order: stroke; stroke: #f7f2e6; stroke-width: 5px; }
+      #truck { position: absolute; left: 0; top: 0; font-size: 40px; line-height: 1; transform-origin: 50% 50%; opacity: 0; }
+      #km { position: absolute; right: 18px; bottom: 16px; font: 400 26px/1 "Mont"; color: #fff; background: #0f3d2e; border-radius: 20px; padding: 10px 16px 8px; letter-spacing: 2px; }
+      #km b { font: 400 40px/1 "Anton"; color: #f6d10a; letter-spacing: 1px; }
       /* end */
       #s9 { background: radial-gradient(ellipse 90% 65% at 50% 40%, #1f6a50 0%, var(--em) 55%, #082519 100%); }
       #s9 .rays { position: absolute; left: 50%; top: 1010px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; background: repeating-conic-gradient(from 0deg, rgba(236,212,154,.07) 0deg 6deg, rgba(236,212,154,0) 6deg 18deg); border-radius: 50%; }
@@ -183,7 +190,29 @@
         <div class="li"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28"/><path d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="u">سی ٹی سی اسپرے</span></div>
       </div>
       <div id="stamp">روانہ ✓</div>
-      <div id="route"><div class="in"><span class="u">ڈینسو ہال</span><span class="ar">←</span><span class="u">کنڈیارو</span></div></div>
+      <div id="map"><svg viewBox="0 0 520 420" width="520" height="420">
+  <defs><clipPath id="mclip"><rect width="520" height="420" rx="30"/></clipPath>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#0f3d2e" opacity=".18"/></pattern></defs>
+  <g clip-path="url(#mclip)">
+    <rect width="520" height="420" fill="#bfe0ea"/>
+    <path d="M1279.5 -1100.5 L1386.2 -1046.1 L1429.0 -956.5 L1666.5 -909.3 L1527.0 -811.2 L1366.0 -793.9 L1146.9 -822.4 L1076.1 -772.1 L1127.3 -669.8 L1177.4 -590.9 L1294.0 -533.3 L1170.9 -465.8 L1173.1 -382.6 L1032.9 -265.6 L942.3 -147.2 L791.2 -24.9 L623.5 -33.7 L464.3 88.6 L558.8 140.9 L575.3 230.7 L656.5 289.9 L685.1 390.1 L367.3 389.8 L271.1 467.6 L165.2 438.1 L122.1 354.2 L10.5 265.4 L-255.6 287.3 L-490.3 289.5 L-693.7 305.9 L-639.3 170.3 L-430.9 110.1 L-442.9 56.3 L-512.0 37.5 L-516.0 -65.3 L-654.1 -116.6 L-712.2 -187.0 L-783.7 -248.4 L-541.7 -188.8 L-397.2 -206.3 L-310.8 -191.4 L-281.6 -217.0 L-181.0 -206.8 L6.7 -255.3 L11.8 -354.5 L92.3 -420.6 L199.8 -420.4 L215.6 -453.0 L326.0 -468.2 L379.4 -457.4 L435.9 -490.2 L427.9 -560.2 L489.3 -630.6 L581.2 -660.2 L524.4 -737.3 L661.8 -733.7 L701.5 -775.7 L695.5 -820.5 L767.4 -869.5 L750.9 -927.6 L716.8 -977.0 L801.1 -1027.8 L956.2 -1052.3 L1122.0 -1065.9 L1195.4 -1087.4 L1279.5 -1100.5Z" fill="#f7f2e6" stroke="#c9a35a" stroke-width="2"/>
+    <path d="M1279.5 -1100.5 L1386.2 -1046.1 L1429.0 -956.5 L1666.5 -909.3 L1527.0 -811.2 L1366.0 -793.9 L1146.9 -822.4 L1076.1 -772.1 L1127.3 -669.8 L1177.4 -590.9 L1294.0 -533.3 L1170.9 -465.8 L1173.1 -382.6 L1032.9 -265.6 L942.3 -147.2 L791.2 -24.9 L623.5 -33.7 L464.3 88.6 L558.8 140.9 L575.3 230.7 L656.5 289.9 L685.1 390.1 L367.3 389.8 L271.1 467.6 L165.2 438.1 L122.1 354.2 L10.5 265.4 L-255.6 287.3 L-490.3 289.5 L-693.7 305.9 L-639.3 170.3 L-430.9 110.1 L-442.9 56.3 L-512.0 37.5 L-516.0 -65.3 L-654.1 -116.6 L-712.2 -187.0 L-783.7 -248.4 L-541.7 -188.8 L-397.2 -206.3 L-310.8 -191.4 L-281.6 -217.0 L-181.0 -206.8 L6.7 -255.3 L11.8 -354.5 L92.3 -420.6 L199.8 -420.4 L215.6 -453.0 L326.0 -468.2 L379.4 -457.4 L435.9 -490.2 L427.9 -560.2 L489.3 -630.6 L581.2 -660.2 L524.4 -737.3 L661.8 -733.7 L701.5 -775.7 L695.5 -820.5 L767.4 -869.5 L750.9 -927.6 L716.8 -977.0 L801.1 -1027.8 L956.2 -1052.3 L1122.0 -1065.9 L1195.4 -1087.4 L1279.5 -1100.5Z" fill="url(#dots)"/>
+    <path id="mroute0" d="M102.6 331.3 L299.0 268.3 L306.2 220.5 L284.6 182.0 L245.6 121.3 L275.9 74.7" fill="none" stroke="#0f3d2e" stroke-opacity=".18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="mroute" d="M102.6 331.3 L299.0 268.3 L306.2 220.5 L284.6 182.0 L245.6 121.3 L275.9 74.7" fill="none" stroke="#c9a35a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <circle cx="299" cy="268" r="6" fill="#0f3d2e" class="mdot"/>
+    <circle cx="103" cy="331" r="11" fill="#0f3d2e" stroke="#fff" stroke-width="3"/>
+    <circle id="kpulse" cx="276" cy="75" r="12" fill="none" stroke="#e0452e" stroke-width="4" opacity="0"/>
+    <circle id="kpin" cx="276" cy="75" r="12" fill="#e0452e" stroke="#fff" stroke-width="3" opacity="0"/>
+    <text x="121" y="375" class="ml">کراچی</text>
+    <text x="313" y="298" class="ms">حیدرآباد</text>
+    <text id="kname" x="250" y="91" class="ml" text-anchor="end" opacity="0">کنڈیارو</text>
+    <text x="40" y="70" class="ms" text-anchor="start" opacity=".6">سندھ</text>
+  </g>
+  <rect x="1.5" y="1.5" width="517" height="417" rx="29" fill="none" stroke="#c9a35a" stroke-width="3"/>
+</svg>
+<div id="truck">🚚</div>
+<div id="km"><b id="kmn">0</b> km</div>
+</div>
 
       <!-- end -->
       <div id="s9" class="scene" style="z-index:12;">
@@ -210,13 +239,26 @@
       <audio id="w5" data-start="13.14" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
       <audio id="d2" data-start="14.6" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.14"></audio>
       <audio id="w6" data-start="16.04" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
-      <audio id="l1" data-start="16.4" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
-      <audio id="l2" data-start="16.65" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
-      <audio id="l3" data-start="16.9" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
-      <audio id="l4" data-start="17.15" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
       <audio id="im2" data-start="17.5" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.2"></audio>
       <audio id="w7" data-start="18.94" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.24"></audio>
       <audio id="d3" data-start="20.3" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.14"></audio>
+      <audio id="tk0" data-start="16.50" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="tk1" data-start="16.75" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="tk2" data-start="17.00" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="tk3" data-start="17.25" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="tc0" data-start="17.20" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc1" data-start="17.29" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc2" data-start="17.38" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc3" data-start="17.47" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc4" data-start="17.56" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc5" data-start="17.65" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc6" data-start="17.74" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc7" data-start="17.83" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc8" data-start="17.92" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc9" data-start="18.01" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc10" data-start="18.10" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="tc11" data-start="18.19" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="dk" data-start="18.3" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.15"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -292,8 +334,18 @@
       });
       tl.fromTo("#stamp", { opacity: 0, scale: 2.2, rotation: 0 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.22, ease: "power4.in" }, 17.3);
       tl.to("#list", { x: 10, duration: 0.04, yoyo: true, repeat: 3 }, 17.52);
-      tl.fromTo("#route", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, 17.4);
-      ["#list", "#stamp", "#route"].forEach(s => tl.to(s, { opacity: 0, duration: 0.16 }, 18.82));
+      tl.fromTo("#map", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 16.95);
+      tl.to("#mroute", { strokeDashoffset: 0, duration: 1.15, ease: "power1.inOut" }, 17.15);
+      { const rp = document.getElementById("mroute"), L = rp.getTotalLength(), tk = document.getElementById("truck"), o = { t: 0 };
+        tl.set(tk, { opacity: 1 }, 17.15);
+        tl.to(o, { t: 1, duration: 1.15, ease: "power1.inOut", onUpdate: () => { const q = rp.getPointAtLength(o.t * L); gsap.set(tk, { x: q.x - 20, y: q.y - 24 }); } }, 17.15);
+        tl.to(tk, { opacity: 0, duration: 0.12 }, 18.3); }
+      const kmo = { v: 0 };
+      tl.to(kmo, { v: 400, duration: 1.15, ease: "power1.inOut", onUpdate: () => { document.getElementById("kmn").textContent = "~" + Math.round(kmo.v); } }, 17.15);
+      tl.fromTo("#kpin", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 18.3);
+      tl.fromTo("#kpulse", { opacity: 1, scale: 1, transformOrigin: "50% 50%" }, { opacity: 0, scale: 3, duration: 0.5, ease: "power2.out" }, 18.32);
+      tl.fromTo("#kname", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 18.3);
+      ["#list", "#stamp", "#map"].forEach(s => tl.to(s, { opacity: 0, duration: 0.16 }, 18.82));
       // end
       tl.set("#s9", { opacity: 1 }, 18.98);
       tl.fromTo("#s9 .rays", { rotation: 0, scale: 0.8 }, { rotation: 25, scale: 1, duration: 5.4, ease: "none" }, 18.98);

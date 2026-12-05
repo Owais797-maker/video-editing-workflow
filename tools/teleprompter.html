@@ -1,0 +1,127 @@
+<title>Owais Teleprompter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, used while recording
+   IDEA a real studio teleprompter: black glass, white lines, a reading line
+   PICTURE the scrolling script itself, filling the screen
+   COLOUR black ground, white ink, amber reading line
+   TYPE Noto Nastaliq Urdu for the script, Inter for controls
+   LAYOUT full-screen script, slim control bar at the bottom */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--dim:#8a8a8a;--acc:#ffc23d;--bar:#141414}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0;bottom:calc(132px + env(safe-area-inset-bottom,0px));overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#stage::-webkit-scrollbar{display:none}
+#script{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu",serif;line-height:2.15;padding:45vh max(6vw,18px,env(safe-area-inset-right,0px)) 70vh max(6vw,18px,env(safe-area-inset-left,0px))}
+#script p{margin:0 0 .6em}
+#script p.done{color:#555}
+#guide{position:absolute;left:0;right:0;top:32%;height:0;border-top:2px solid var(--acc);opacity:.7;pointer-events:none}
+#guide::before,#guide::after{content:"";position:absolute;top:-9px;border:8px solid transparent}
+#guide::before{left:0;border-left-color:var(--acc)}
+#guide::after{right:0;border-right-color:var(--acc)}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--bar);border-top:1px solid #262626;padding:10px max(4vw,16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px))}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row+.row{margin-top:10px}
+button{font:700 16px Inter,sans-serif;color:var(--ink);background:#262626;border:0;border-radius:12px;min-height:44px;padding:0 16px}
+button:active{background:#333}
+#play{background:var(--acc);color:#000;min-width:120px}
+label{color:var(--dim);font-size:13px;display:flex;align-items:center;gap:8px;flex:1}
+input[type=range]{flex:1;accent-color:var(--acc);min-height:32px}
+.val{color:var(--ink);font-size:14px;min-width:2.4em;text-align:center;white-space:nowrap}
+#editor{position:fixed;inset:0;background:#0b0b0b;padding:calc(16px + env(safe-area-inset-top,0px)) max(5vw,16px) calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;z-index:5}
+#editor h2{margin:0;font-size:20px}
+#editor p{margin:0;color:var(--dim);font-size:14px}
+#txt{flex:1;width:100%;background:#000;color:#fff;border:1px solid #333;border-radius:12px;padding:14px;font:20px/2 "Noto Nastaliq Urdu",serif;direction:rtl}
+#count{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 160px Inter;color:var(--acc);background:rgba(0,0,0,.6);pointer-events:none}
+</style>
+
+<div id="stage"><div id="script"></div></div>
+<div id="guide"></div>
+<div id="count" hidden></div>
+
+<div id="bar">
+  <div class="row">
+    <button id="play">▶ شروع</button>
+    <button id="restart">⟲ دوبارہ</button>
+    <button id="edit">✎ اسکرپٹ</button>
+  </div>
+  <div class="row">
+    <label>رفتار <input id="speed" type="range" min="10" max="120" value="42"><span class="val" id="sv">42</span></label>
+    <label>سائز <input id="size" type="range" min="26" max="64" value="38"><span class="val" id="zv">38</span></label>
+  </div>
+</div>
+
+<div id="editor" hidden>
+  <h2>اسکرپٹ لکھیں یا پیسٹ کریں</h2>
+  <p>ہر لائن الگ سطر پر۔ پہلے Voice Memos میں ریکارڈ دبائیں، پھر یہاں آ کر شروع دبائیں: ریکارڈنگ پیچھے چلتی رہے گی۔</p>
+  <textarea id="txt" id-stable="txt"></textarea>
+  <div class="row"><button id="save" style="background:var(--acc);color:#000">محفوظ کریں</button><button id="cancel">واپس</button></div>
+</div>
+
+<script>
+{
+const DEFAULT = `کنڈیارو کے بہت پرانے کسٹمر ہیں، آج پھر ان کا مال تیار ہے۔
+ہیوی گولڈ کا 20 کلو کا بیگ، دودھ اور گوشت کے لیے۔
+ہیپٹا سیف کا کارٹن، مال کے ہاضمے کے لیے۔
+گرائپ واٹر کا کارٹن، پیٹ کی گیس اور اپھارے کے لیے۔
+اور ساتھ میں یورپ کا امپورٹڈ CTC اسپرے۔
+سب پیک ہو گیا، کنڈیارو کی طرف روانہ۔
+سالوں کا بھروسہ ایسے ہی قائم رہتا ہے۔`;
+const $ = id => document.getElementById(id);
+const stage = $("stage"), script = $("script");
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+let text = store.get("tp_text", DEFAULT);
+let running = false, last = 0, pos = 0;
+
+function render() {
+  script.innerHTML = "";
+  text.split(/\n+/).map(s => s.trim()).filter(Boolean).forEach(line => {
+    const p = document.createElement("p"); p.textContent = line; script.appendChild(p);
+  });
+}
+function setSize(v) { script.style.fontSize = v + "px"; $("zv").textContent = v; store.set("tp_size", v); }
+function setSpeed(v) { $("sv").textContent = v; store.set("tp_speed", v); }
+function markDone() {
+  const g = $("guide").getBoundingClientRect().top;
+  script.querySelectorAll("p").forEach(p => p.classList.toggle("done", p.getBoundingClientRect().bottom < g));
+}
+function tick(t) {
+  if (!running) return;
+  const dt = last ? (t - last) / 1000 : 0; last = t;
+  pos += dt * Number($("speed").value);
+  stage.scrollTop = pos;
+  if (stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 2) stop();
+  markDone();
+  requestAnimationFrame(tick);
+}
+function start() {
+  let n = 3; const c = $("count"); c.hidden = false; c.textContent = n;
+  const iv = setInterval(() => {
+    n--; if (n > 0) { c.textContent = n; return; }
+    clearInterval(iv); c.hidden = true;
+    pos = stage.scrollTop; running = true; last = 0; $("play").textContent = "❚❚ روکیں";
+    requestAnimationFrame(tick);
+  }, 700);
+}
+function stop() { running = false; $("play").textContent = "▶ شروع"; }
+
+$("play").onclick = () => running ? stop() : start();
+$("restart").onclick = () => { stop(); stage.scrollTop = 0; pos = 0; markDone(); };
+$("speed").oninput = e => setSpeed(e.target.value);
+$("size").oninput = e => setSize(e.target.value);
+stage.addEventListener("scroll", () => { if (!running) { pos = stage.scrollTop; markDone(); } });
+$("edit").onclick = () => { stop(); $("txt").value = text; $("editor").hidden = false; };
+$("cancel").onclick = () => { $("editor").hidden = true; };
+$("save").onclick = () => { text = $("txt").value.trim() || DEFAULT; store.set("tp_text", text); render(); $("editor").hidden = true; stage.scrollTop = 0; pos = 0; };
+
+const sp = store.get("tp_speed", "42"), sz = store.get("tp_size", "38");
+$("speed").value = sp; setSpeed(sp); $("size").value = sz; setSize(sz);
+render(); markDone();
+}
+</script>

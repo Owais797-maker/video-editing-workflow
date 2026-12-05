@@ -78,6 +78,8 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **SEO BEFORE UPLOAD (owner 2026-11-29):** before writing captions for any video, ask the owner one line "SEO ریسرچ کروں؟"; if yes follow `guides/seo-research.md` (Google autocomplete questions -> title + first line, ~150-word natural caption for IG/YouTube, max 5 hashtags).
 
+**URDU TEXT CENTRED IN BOXES (owner 2026-12-05):** Urdu inside any box/plate must sit vertically centred, not riding high. Use line-height ~1.3 (Noori) / 1.15 (Aslam) with more top than bottom padding (e.g. `padding: 16px 30px 8px`), never the old `0 36px 16px`; check a full-res crop of every box.
+
 **IPHONE HDR CLIPS (learned 2026-11-30):** iPhone footage is often HDR (HLG, bt2020). HyperFrames then auto-renders in HDR and DROPS all overlays (captions, cards). Always tone-map such clips to SDR bt709 with ffmpeg zscale+tonemap before use, render with `--sdr`, and check frames of the FINAL file before sending.
 
 **VIDEOS = NO SHOP BRANDING (owner 2026-11-26):** never put the Khyber Traders name, logo or number inside a video (resellers repost them). Thumbnails/posts: make a with-KT and a `-nokt` version.

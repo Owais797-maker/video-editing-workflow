@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.ttf"); }
+      @font-face { font-family: "Play"; src: url("assets/fonts/play.ttf"); }
+      @font-face { font-family: "PlayI"; src: url("assets/fonts/playi.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont.ttf"); }
+      :root { --em: #0f3d2e; --em2: #1b5a44; --iv: #f7f2e6; --gold: #c9a35a; --gl: #ecd49a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 62% at 50% 48%, rgba(0,0,0,0) 50%, rgba(5,22,16,.55) 100%); }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,26,19,.8) 0%, rgba(6,26,19,.45) 18%, rgba(6,26,19,0) 34%, rgba(6,26,19,0) 60%, rgba(6,26,19,.55) 100%); }
+      /* hook */
+      #head { position: absolute; left: 40px; right: 110px; top: 250px; text-align: center; z-index: 8; }
+      #head .k { display: inline-block; direction: rtl; font: 400 58px/1.3 "Noori"; color: var(--em); background: #f6d10a; border-radius: 14px; padding: 16px 30px 8px; border-bottom: 5px solid var(--gold); }
+      #head .t { display: block; margin-top: 18px; direction: rtl; font: 400 120px/1.15 "Aslam"; white-space: nowrap; color: #fff; text-shadow: 0 5px 0 var(--em), 0 16px 40px rgba(0,0,0,.6); }
+      #head .t b { font-weight: 400; color: #f6d10a; }
+      #head .ln { display: block; margin: 14px auto 0; width: 0; height: 4px; background: linear-gradient(90deg, rgba(201,163,90,0), var(--gold), rgba(201,163,90,0)); }
+      .tag { position: absolute; left: 70px; right: 150px; text-align: center; z-index: 8; opacity: 0; }
+      .tag span { display: inline-block; direction: rtl; font: 400 60px/1.3 "Noori"; color: var(--em); background: var(--iv); border-radius: 18px; padding: 16px 32px 8px; border-bottom: 5px solid var(--gold); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+      /* product title card */
+      .pt { position: absolute; left: 70px; right: 150px; top: 260px; text-align: center; z-index: 8; opacity: 0; }
+      .pt .n { display: block; direction: rtl; font: 400 130px/1.15 "Aslam"; color: #fff; text-shadow: 0 6px 0 var(--pd), 0 14px 36px rgba(0,0,0,.6); }
+      .pt .s { display: inline-block; margin-top: 14px; direction: rtl; font: 400 58px/1.3 "Noori"; color: var(--pd); background: var(--pa); border-radius: 16px; padding: 16px 30px 8px; box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+      .cut { position: absolute; z-index: 7; opacity: 0; filter: drop-shadow(0 24px 30px rgba(0,0,0,.5)); }
+      /* medallions */
+      .med { position: absolute; width: 330px; z-index: 9; text-align: center; opacity: 0; }
+      .med .disc { position: relative; width: 300px; height: 300px; margin: 0 auto; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #fffdf6, var(--iv) 60%, #e6dcc4 100%); box-shadow: 0 26px 50px rgba(0,0,0,.45), inset 0 0 0 6px rgba(201,163,90,.35); }
+      .med svg.ic { position: absolute; inset: 30px; width: 240px; height: 240px; }
+      .med svg.ring { position: absolute; inset: -14px; width: 328px; height: 328px; }
+      .med .lb { display: inline-block; margin-top: 18px; direction: rtl; font: 400 64px/1.3 "Noori"; color: #fff; background: var(--em); border: 0; border-radius: 18px; padding: 14px 30px 6px; }
+      .med .lb small { font: 400 26px/1 "Mont"; letter-spacing: 5px; color: var(--gl); margin-left: 12px; }
+      /* ctc */
+      #ctc { position: absolute; left: 70px; right: 150px; top: 250px; text-align: center; z-index: 8; opacity: 0; }
+      #ctc .in { position: relative; display: inline-block; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(15,61,46,.92) 0%, rgba(15,61,46,.82) 70%); border: 2px solid var(--gold); box-shadow: 0 26px 60px rgba(0,0,0,.45); }
+      #stars { position: absolute; inset: 0; }
+      #ctc .c { position: absolute; left: 0; right: 0; top: 140px; font: 400 150px/1 "Play"; color: #fff; letter-spacing: 6px; }
+      #ctc .s1 { position: absolute; left: 0; right: 0; top: 305px; font: 400 34px/1 "Mont"; letter-spacing: 12px; color: var(--gl); }
+      #ctc .s2 { position: absolute; left: 0; right: 0; top: 360px; font: 400 46px/1 "PlayI"; color: #fff; }
+      /* checklist */
+      #list { position: absolute; left: 90px; right: 170px; top: 520px; z-index: 8; background: var(--iv); border-radius: 34px; padding: 40px 44px 24px; box-shadow: 0 30px 60px rgba(0,0,0,.45); opacity: 0; }
+      #list .hd { text-align: center; direction: rtl; font: 400 80px/1.15 "Aslam"; color: var(--em); margin-bottom: 6px; }
+      .li { display: flex; align-items: center; gap: 22px; direction: rtl; padding: 16px 0 6px; border-bottom: 1px solid rgba(15,61,46,.15); opacity: 0; }
+      .li:last-child { border-bottom: 0; }
+      .li .u { font: 400 60px/1.3 "Noori"; color: var(--em); flex: 1; }
+      .li svg { width: 60px; height: 60px; flex: none; }
+      .li svg circle { fill: var(--em); }
+      .li svg path { fill: none; stroke: var(--gl); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      #route { position: absolute; left: 70px; right: 150px; top: 1270px; text-align: center; z-index: 8; opacity: 0; }
+      #route .in { display: inline-flex; align-items: center; gap: 22px; direction: rtl; background: var(--em); border: 2px solid var(--gold); border-radius: 50px; padding: 18px 40px 10px; }
+      #route .u { font: 400 56px/1.3 "Noori"; color: #fff; }
+      #route .ar { font: 400 56px/1 "Play"; color: var(--gl); }
+      #stamp { position: absolute; left: 610px; top: 430px; z-index: 10; opacity: 0; direction: rtl; font: 400 64px/1.3 "Noori"; color: var(--gold); border: 5px solid var(--gold); border-radius: 18px; padding: 12px 26px 2px; background: rgba(247,242,230,.94); }
+      /* end */
+      #s9 { background: radial-gradient(ellipse 90% 65% at 50% 40%, #1f6a50 0%, var(--em) 55%, #082519 100%); }
+      #s9 .rays { position: absolute; left: 50%; top: 1010px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; background: repeating-conic-gradient(from 0deg, rgba(236,212,154,.07) 0deg 6deg, rgba(236,212,154,0) 6deg 18deg); border-radius: 50%; }
+      #e1 { position: absolute; left: 70px; right: 150px; top: 270px; text-align: center; }
+      #e1 .a { display: block; direction: rtl; font: 400 150px/1.15 "Aslam"; color: #fff; opacity: 0; }
+      #e1 .a b { font-weight: 400; color: var(--gl); }
+      #e1 .b { display: inline-block; margin-top: 18px; direction: rtl; font: 400 60px/1.3 "Noori"; color: var(--em); background: var(--iv); border-radius: 18px; padding: 16px 32px 8px; border-bottom: 5px solid var(--gold); opacity: 0; }
+      #shelf { position: absolute; left: 110px; right: 110px; top: 1405px; height: 18px; border-radius: 9px; background: linear-gradient(90deg, rgba(201,163,90,0), var(--gold), rgba(201,163,90,0)); opacity: 0; }
+      #ectc { position: absolute; left: 0; right: 0; top: 1460px; text-align: center; opacity: 0; }
+      #ectc span { display: inline-block; direction: rtl; font: 400 54px/1.3 "Noori"; color: var(--em); background: var(--gl); border-radius: 18px; padding: 16px 30px 8px; }
+      .spark { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #fff6d8; box-shadow: 0 0 14px 5px rgba(236,212,154,.9); opacity: 0; z-index: 3; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.4" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v1" class="clip full" data-start="0" data-duration="2.48" data-media-start="2.0" src="assets/video/c1.mp4" muted></video>
+      <video id="v2" class="clip full" data-start="2.48" data-duration="1.88" data-media-start="4.4" src="assets/video/c2.mp4" muted></video>
+      <video id="v3" class="clip full" data-start="4.36" data-duration="2.98" data-media-start="0.3" src="assets/video/c2.mp4" muted></video>
+      <video id="v4" class="clip full" data-start="7.34" data-duration="2.82" data-media-start="2.8" src="assets/video/c1.mp4" muted></video>
+      <video id="v5" class="clip full" data-start="10.16" data-duration="3.02" data-media-start="3.6" src="assets/video/c1.mp4" muted></video>
+      <video id="v6" class="clip full" data-start="13.18" data-duration="2.9" data-media-start="6.0" src="assets/video/c2.mp4" muted></video>
+      <video id="v7" class="clip full" data-start="16.08" data-duration="2.9" data-media-start="7.6" src="assets/video/c1.mp4" muted></video>
+
+      <div id="fx" class="scene" style="opacity:1; z-index:5;"><div class="vig"></div><div class="shade"></div></div>
+      <div id="dimL" class="scene" style="z-index:6; background: rgba(6,26,19,.45);"></div>
+
+      <div id="s1" class="scene" style="opacity:1; z-index:9;"><div style="position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(6,26,19,.85),rgba(6,26,19,.55) 60%,rgba(6,26,19,0));"></div>
+        <div id="head"><span class="k">ڈینسو ہال سے</span><span class="t"><b>کنڈیارو</b> کی طرف</span><span class="ln"></span></div>
+      </div>
+      <div id="t1" class="tag" style="top:1300px;"><span>بہت پرانے کسٹمر · آج پھر مال تیار</span></div>
+
+      <!-- heavy gold -->
+      <div id="p1" class="pt" style="--pd:#1e3fa0;--pa:#ffd400;"><span class="n">ہیوی گولڈ</span><span class="s">20 کلو کا بیگ · 5 ان 1</span></div>
+      <div id="mMilk" class="med" style="left:90px; top:930px;">
+        <div class="disc">
+          <svg class="ring" viewBox="0 0 328 328"><circle cx="164" cy="164" r="158" fill="none" stroke="#c9a35a" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="rg"/></svg>
+          <svg class="ic" viewBox="0 0 200 200">
+            <defs>
+              <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#8d98a3"/><stop offset=".35" stop-color="#eef2f5"/><stop offset=".6" stop-color="#b9c3cc"/><stop offset="1" stop-color="#6f7b86"/></linearGradient>
+              <radialGradient id="milkg" cx=".45" cy=".4"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#efe9dc"/></radialGradient>
+            </defs>
+            <path d="M48 70 Q100 10 152 70" fill="none" stroke="#7b8691" stroke-width="6" stroke-linecap="round"/>
+            <path d="M42 72 L158 72 L142 178 Q100 190 58 178 Z" fill="url(#steel)"/>
+            <path d="M50 100 L150 100" stroke="#7b8691" stroke-width="3" opacity=".6"/>
+            <path d="M54 150 L146 150" stroke="#7b8691" stroke-width="3" opacity=".6"/>
+            <ellipse cx="100" cy="72" rx="58" ry="14" fill="#9aa5af"/>
+            <ellipse cx="100" cy="73" rx="52" ry="10" fill="url(#milkg)" class="milk"/>
+            <g class="drops" fill="#ffffff" stroke="#e3dccb" stroke-width="1.5">
+              <circle cx="82" cy="52" r="6"/><circle cx="112" cy="44" r="4.5"/><circle cx="126" cy="58" r="3.5"/>
+            </g>
+          </svg>
+        </div>
+        <span class="lb">دودھ</span>
+      </div>
+      <div id="mMeat" class="med" style="left:580px; top:930px;">
+        <div class="disc">
+          <svg class="ring" viewBox="0 0 328 328"><circle cx="164" cy="164" r="158" fill="none" stroke="#c9a35a" stroke-width="4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="rg"/></svg>
+          <svg class="ic" viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="beef" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#e2545a"/><stop offset=".7" stop-color="#b8262f"/><stop offset="1" stop-color="#861a22"/></radialGradient>
+            </defs>
+            <path d="M30 100 C26 58 70 34 112 40 C156 46 180 78 172 112 C164 150 120 170 80 162 C46 156 32 132 30 100 Z" fill="#f4e3c8"/>
+            <path d="M40 100 C38 64 74 46 110 50 C148 55 166 82 160 110 C154 142 118 156 84 150 C54 145 42 126 40 100 Z" fill="url(#beef)"/>
+            <g fill="none" stroke="#f6dccc" stroke-width="3" stroke-linecap="round" opacity=".85">
+              <path d="M62 82 C78 76 90 90 104 84"/><path d="M118 70 C130 78 142 74 150 86"/><path d="M70 120 C86 112 100 126 118 118"/><path d="M126 112 C134 124 146 120 152 112"/><path d="M90 140 C100 134 110 142 122 136"/>
+            </g>
+            <circle cx="96" cy="100" r="15" fill="#f8efe0" stroke="#e0cfb2" stroke-width="3"/>
+            <circle cx="96" cy="100" r="6" fill="#d9c3a0"/>
+            <path d="M58 70 C66 62 78 58 88 58" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <span class="lb">گوشت</span>
+      </div>
+      
+
+      <!-- hepta + liver -->
+      <div id="p2" class="pt" style="--pd:#6d2a6b;--pa:#f5d31c;"><span class="n">ہیپٹا سیف</span><span class="s">5 لیٹر کا کارٹن</span></div>
+      <img id="hep" class="cut" src="assets/img/hepta.png" style="left:80px; top:820px; width:250px;" />
+      <div id="mLiver" class="med" style="left:420px; top:780px; width:470px;">
+        <div class="disc" style="width:420px; height:420px;">
+          <svg class="ring" viewBox="0 0 328 328" style="inset:-18px; width:456px; height:456px;"><circle cx="164" cy="164" r="158" fill="none" stroke="#c9a35a" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" class="rg"/></svg>
+          <div id="glow" style="position:absolute; inset:40px; border-radius:50%; background: radial-gradient(circle, rgba(255,120,110,.45), rgba(255,120,110,0) 70%); opacity:0;"></div>
+          <svg class="ic" viewBox="0 0 200 200" style="inset:40px; width:340px; height:340px;">
+            <defs>
+              <radialGradient id="liv" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#c25360"/><stop offset=".6" stop-color="#8e2936"/><stop offset="1" stop-color="#5e1722"/></radialGradient>
+              <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <clipPath id="livclip"><path d="M18 92 C14 58 52 40 100 44 C140 46 178 52 184 74 C190 96 160 112 130 128 C108 140 92 160 70 158 C40 156 22 124 18 92 Z"/></clipPath>
+            </defs>
+            <g id="livBody">
+              <path d="M18 92 C14 58 52 40 100 44 C140 46 178 52 184 74 C190 96 160 112 130 128 C108 140 92 160 70 158 C40 156 22 124 18 92 Z" fill="url(#liv)"/>
+              <path d="M100 46 C96 80 92 110 84 150" fill="none" stroke="#5a1520" stroke-width="3" opacity=".6"/>
+              <path d="M40 72 C56 58 80 54 98 56" fill="none" stroke="#ffd0d0" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+              <ellipse cx="104" cy="132" rx="11" ry="17" fill="#5f8f3e" transform="rotate(-18 104 132)"/>
+              <ellipse cx="101" cy="126" rx="4" ry="6" fill="#a9cf7c" opacity=".7" transform="rotate(-18 101 126)"/>
+              <g fill="none" stroke="#ecd49a" stroke-width="2.5" stroke-linecap="round">
+                <path d="M100 150 C100 160 98 172 96 184"/><path d="M96 168 C88 170 80 176 74 184"/><path d="M98 166 C108 170 116 176 122 184"/>
+              </g>
+            </g>
+            <path id="livLine" d="M18 92 C14 58 52 40 100 44 C140 46 178 52 184 74 C190 96 160 112 130 128 C108 140 92 160 70 158 C40 156 22 124 18 92 Z" fill="none" stroke="#c9a35a" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+            <g clip-path="url(#livclip)"><rect id="sweep" x="-80" y="20" width="60" height="160" fill="url(#shine)" transform="skewX(-20)"/></g>
+          </svg>
+        </div>
+        <span class="lb">ہاضمہ اور جگر</span>
+      </div>
+
+      <!-- gripe -->
+      <div id="p3" class="pt" style="--pd:#14408f;--pa:#ffffff;"><span class="n">گرائپ واٹر</span><span class="s">5 لیٹر کا کارٹن</span></div>
+      <img id="gw" class="cut" src="assets/img/gripe.png" style="left:110px; top:860px; width:280px;" />
+      <div id="t3" class="tag" style="top:1250px; left:360px; right:110px;"><span>پیٹ کی گیس<br />اور اپھارہ</span></div>
+
+      <!-- ctc -->
+      <div id="ctc" class="pt" style="--pd:#0a5a9c;--pa:#ffffff;"><span class="n" style="font-size:112px;white-space:nowrap;">سی ٹی سی اسپرے</span><span class="s">یورپ کا امپورٹڈ</span><svg id="stars" viewBox="0 0 520 520" style="display:none"></svg></div>
+      
+
+      <!-- packed -->
+      <div id="list">
+        <div class="hd">پیک ہو گیا</div>
+        <div class="li"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28"/><path d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="u">ہیوی گولڈ · 20 کلو</span></div>
+        <div class="li"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28"/><path d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="u">ہیپٹا سیف کا کارٹن</span></div>
+        <div class="li"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28"/><path d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="u">گرائپ واٹر کا کارٹن</span></div>
+        <div class="li"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="28"/><path d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span class="u">سی ٹی سی اسپرے</span></div>
+      </div>
+      <div id="stamp">روانہ ✓</div>
+      <div id="route"><div class="in"><span class="u">ڈینسو ہال</span><span class="ar">←</span><span class="u">کنڈیارو</span></div></div>
+
+      <!-- end -->
+      <div id="s9" class="scene" style="z-index:12;">
+        <div class="rays"></div>
+        <div id="sparks"></div>
+        <div id="e1"><span class="a">سالوں کا <b>بھروسہ</b></span><span class="b">ایسے ہی قائم رہتا ہے</span></div>
+        <img id="eh" class="cut" src="assets/img/hepta.png" style="left:120px; top:930px; width:250px; z-index:4;" />
+        <img id="eg" class="cut" src="assets/img/gripe.png" style="left:700px; top:960px; width:250px; z-index:4;" />
+        <img id="ehg" class="cut" src="assets/img/hg.png" style="left:330px; top:880px; width:400px; z-index:5;" />
+        <div id="shelf"></div>
+        <div id="ectc"><span>ساتھ میں یورپ کا سی ٹی سی اسپرے</span></div>
+      </div>
+
+      <audio id="vo" data-start="0" data-duration="22.4" src="assets/audio/vo.wav" data-volume="1"></audio>
+      <audio id="fx0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.22"></audio>
+      <audio id="w1" data-start="2.44" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.2"></audio>
+      <audio id="w2" data-start="4.32" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="p1a" data-start="6.22" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
+      <audio id="p2a" data-start="6.7" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
+      <audio id="w3" data-start="7.3" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="d1" data-start="8.66" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.15"></audio>
+      <audio id="w4" data-start="10.12" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="s1a" data-start="11.26" data-duration="0.5" src="assets/audio/swish.wav" data-volume="0.2"></audio>
+      <audio id="w5" data-start="13.14" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="d2" data-start="14.6" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.14"></audio>
+      <audio id="w6" data-start="16.04" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="l1" data-start="16.4" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
+      <audio id="l2" data-start="16.65" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
+      <audio id="l3" data-start="16.9" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
+      <audio id="l4" data-start="17.15" data-duration="0.22" src="assets/audio/lip.wav" data-volume="0.22"></audio>
+      <audio id="im2" data-start="17.5" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.2"></audio>
+      <audio id="w7" data-start="18.94" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.24"></audio>
+      <audio id="d3" data-start="20.3" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.14"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const soft = (sel, at, out) => {
+        tl.fromTo(sel, { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, at);
+        if (out) tl.to(sel, { opacity: 0, duration: 0.16 }, out - 0.16);
+      };
+      const zoom = (id, a, d, s0, s1) => tl.fromTo(id, { scale: s0 }, { scale: s1, duration: d, ease: "none" }, a);
+      const rise = (sel, at, out, rot) => {
+        tl.fromTo(sel, { opacity: 0, y: 260, rotation: rot || 0 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, at);
+        tl.to(sel, { y: -12, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, at + 0.5);
+        if (out) tl.to(sel, { opacity: 0, duration: 0.16 }, out - 0.16);
+      };
+      const medal = (sel, at, out) => {
+        tl.fromTo(sel, { opacity: 0, scale: 0.4, y: 80 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.9)" }, at);
+        tl.to(sel + " .rg", { strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, at + 0.1);
+        if (out) tl.to(sel, { opacity: 0, duration: 0.16 }, out - 0.16);
+      };
+      // hook: heading on frame 1, punch-in
+      tl.fromTo("#v1", { scale: 1.22 }, { scale: 1.07, duration: 0.3, ease: "power3.out" }, 0);
+      tl.to("#v1", { scale: 1.13, duration: 2.2, ease: "none" }, 0.3);
+      tl.fromTo("#head .t", { scale: 1.1 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.fromTo("#head .ln", { width: 0 }, { width: 520, duration: 0.6, ease: "power3.out" }, 0.15);
+      tl.to("#s1", { opacity: 0, duration: 0.2 }, 2.3);
+      zoom("#v2", 2.48, 1.88, 1.12, 1.02);
+      soft("#t1", 2.55, 4.36);
+      // heavy gold
+      zoom("#v3", 4.36, 2.98, 1.02, 1.12);
+      soft("#p1", 4.42, 7.34);
+      tl.to("#dimL", { opacity: 1, duration: 0.3 }, 6.0); tl.set("#dimL", { opacity: 0 }, 7.34);
+      medal("#mMilk", 6.22, 7.34);
+      tl.fromTo("#mMilk .drops circle", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.08, ease: "back.out(3)" }, 6.4);
+      medal("#mMeat", 6.7, 7.34);
+      
+      // hepta + liver
+      zoom("#v4", 7.34, 2.82, 1.12, 1.02);
+      soft("#p2", 7.4, 10.16);
+      tl.to("#dimL", { opacity: 1, duration: 0.3 }, 7.5); tl.set("#dimL", { opacity: 0 }, 10.16);
+      rise("#hep", 7.6, 10.16, -8);
+      tl.fromTo("#mLiver", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 8.5);
+      tl.to("#mLiver .rg", { strokeDashoffset: 0, duration: 0.7, ease: "power2.out" }, 8.55);
+      tl.fromTo("#livBody", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 8.95);
+      tl.fromTo("#livLine", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut" }, 8.6);
+      tl.to("#livLine", { opacity: 0, duration: 0.4 }, 9.4);
+      tl.fromTo("#sweep", { x: -80 }, { x: 320, duration: 0.7, ease: "power2.inOut" }, 9.35);
+      tl.fromTo("#glow", { opacity: 0 }, { opacity: 1, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 9.1);
+      tl.to("#livBody", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "50% 50%" }, 9.6);
+      tl.to("#mLiver", { opacity: 0, duration: 0.16 }, 10.0);
+      // gripe
+      zoom("#v5", 10.16, 3.02, 1.02, 1.12);
+      soft("#p3", 10.22, 13.18);
+      tl.to("#dimL", { opacity: 1, duration: 0.3 }, 10.9); tl.set("#dimL", { opacity: 0 }, 13.18);
+      rise("#gw", 10.5, 13.18, 6);
+      soft("#t3", 11.26, 13.18);
+      // ctc
+      zoom("#v6", 13.18, 2.9, 1.14, 1.02);
+      const st = document.getElementById("stars");
+      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 - Math.PI / 2, x = 260 + Math.cos(a) * 220, y = 260 + Math.sin(a) * 220;
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); let d = "";
+        for (let k = 0; k < 10; k++) { const r = k % 2 ? 6 : 14, b = k / 10 * Math.PI * 2 - Math.PI / 2; d += (k ? "L" : "M") + (x + Math.cos(b) * r).toFixed(1) + " " + (y + Math.sin(b) * r).toFixed(1); }
+        p.setAttribute("d", d + "Z"); p.setAttribute("fill", "#ecd49a"); st.appendChild(p);
+        tl.fromTo(p, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, 13.6 + i * 0.05); }
+      tl.fromTo("#ctc", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 13.3);
+      tl.to("#ctc", { opacity: 0, duration: 0.16 }, 15.92);
+      
+      // packed
+      zoom("#v7", 16.08, 2.9, 1.02, 1.1);
+      tl.to("#dimL", { opacity: 1, duration: 0.25 }, 16.08); tl.set("#dimL", { opacity: 0 }, 18.98);
+      tl.fromTo("#list", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 16.12);
+      document.querySelectorAll(".li").forEach((el, i) => {
+        tl.fromTo(el, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 16.35 + i * 0.25);
+        tl.to(el.querySelector("path"), { strokeDashoffset: 0, duration: 0.25 }, 16.5 + i * 0.25);
+      });
+      tl.fromTo("#stamp", { opacity: 0, scale: 2.2, rotation: 0 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.22, ease: "power4.in" }, 17.3);
+      tl.to("#list", { x: 10, duration: 0.04, yoyo: true, repeat: 3 }, 17.52);
+      tl.fromTo("#route", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, 17.4);
+      ["#list", "#stamp", "#route"].forEach(s => tl.to(s, { opacity: 0, duration: 0.16 }, 18.82));
+      // end
+      tl.set("#s9", { opacity: 1 }, 18.98);
+      tl.fromTo("#s9 .rays", { rotation: 0, scale: 0.8 }, { rotation: 25, scale: 1, duration: 5.4, ease: "none" }, 18.98);
+      soft("#e1 .a", 19.05);
+      soft("#e1 .b", 20.3);
+      tl.fromTo("#ehg", { opacity: 0, y: 400 }, { opacity: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" }, 19.2);
+      tl.fromTo("#eh", { opacity: 0, x: -300, rotation: -10 }, { opacity: 1, x: 0, rotation: -6, duration: 0.5, ease: "back.out(1.4)" }, 19.5);
+      tl.fromTo("#eg", { opacity: 0, x: 300, rotation: 10 }, { opacity: 1, x: 0, rotation: 6, duration: 0.5, ease: "back.out(1.4)" }, 19.7);
+      tl.fromTo("#shelf", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.5 }, 19.4);
+      soft("#ectc", 20.8);
+      tl.to("#ehg", { y: -14, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 20.0);
+      let sd = 7; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+      const sp = document.getElementById("sparks");
+      for (let i = 0; i < 18; i++) { const d = document.createElement("div"); d.className = "spark"; d.style.left = (140 + rnd() * 780) + "px"; d.style.top = (700 + rnd() * 760) + "px"; sp.appendChild(d);
+        tl.fromTo(d, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1.3, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 19.4 + rnd() * 4.5); }
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

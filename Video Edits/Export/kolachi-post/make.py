@@ -19,6 +19,8 @@ pts.append((W,200))
 d="M"+" L".join(f"{a:.0f} {b:.0f}" for a,b in pts)
 wins="".join(f'<rect x="{a}" y="{b}" width="3" height="5"/>' for a,b in win)
 sky=f'<svg class="sky" viewBox="0 0 1080 200" ><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2C94C" stop-opacity=".22"/><stop offset="1" stop-color="#F2C94C" stop-opacity=".03"/></linearGradient></defs><path d="{d} Z" fill="url(#sg)" stroke="#C9971C" stroke-opacity=".55" stroke-width="1.4"/><g fill="#C9971C" opacity=".35">{wins}</g><rect x="0" y="198" width="1080" height="2" fill="#C9971C" opacity=".6"/></svg>'
-h=open('post.tpl.html').read().replace('{{SKY}}',sky)
+import sys
+v=sys.argv[1] if len(sys.argv)>1 else ''
+h=open(f'post{v}.tpl.html').read().replace('{{SKY}}',sky)
 open('post.html','w').write(h)
-subprocess.run(['node','render.js'],check=True)
+subprocess.run(['node','render.js',v],check=True)

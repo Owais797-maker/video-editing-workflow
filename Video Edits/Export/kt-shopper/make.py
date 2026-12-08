@@ -5,6 +5,6 @@ q = qrcode.QRCode(border=0, error_correction=qrcode.constants.ERROR_CORRECT_M); 
 buf = io.BytesIO(); q.make_image(image_factory=qrcode.image.svg.SvgPathImage).save(buf)
 svg = buf.getvalue().decode(); svg = svg[svg.index('<svg'):]
 fbtxt = FB.replace("https://", "").replace("www.", "").rstrip("/")
-for side, tpl in [("urdu", "shopper.tpl.html"), ("english", "shopper-en.tpl.html")]:
+for side, tpl in [("urdu", "shopper.tpl.html"), ("english", "shopper-en.tpl.html"), ("urdu-red", "shopper-red.tpl.html"), ("english-red", "shopper-en-red.tpl.html")]:
     (D / f"shopper-{side}.html").write_text((D / tpl).read_text().replace("{{QR}}", svg).replace("{{FB}}", fbtxt))
     subprocess.run(["node", str(D / "render.js"), str(D), side], check=True)

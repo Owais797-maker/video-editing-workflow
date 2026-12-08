@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3A1"/><stop offset=".5" stop-color="#D4A73A"/><stop offset="1" stop-color="#9C7420"/></linearGradient><radialGradient id="bg" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#1E4D36"/><stop offset="1" stop-color="#0B2419"/></radialGradient>
+<path id="t" d="M52 200 A148 148 0 0 1 348 200"/><path id="b" d="M40 200 A160 160 0 0 0 360 200"/></defs>
+<circle cx="200" cy="200" r="196" fill="url(#bg)"/><circle cx="200" cy="200" r="186" fill="none" stroke="url(#g)" stroke-width="5"/><circle cx="200" cy="200" r="174" fill="none" stroke="url(#g)" stroke-width="1.5" opacity=".7"/>
+<text font-family="Mont" font-weight="800" font-size="28" letter-spacing="10" fill="url(#g)" text-anchor="middle"><textPath href="#t" startOffset="50%">HAMMOODI</textPath></text>
+<text font-family="Mont" font-weight="800" font-size="19" letter-spacing="5" fill="#F7E3A1" text-anchor="middle"><textPath href="#b" startOffset="50%">GOAT · &amp; · CATTLE · FARM</textPath></text>
+<g transform="translate(200 205) scale(.72) translate(-200 -200)" fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M168 140 C150 104 120 92 96 104 C120 108 136 126 146 152"/>
+<path d="M232 140 C250 104 280 92 304 104 C280 108 264 126 254 152"/>
+<path d="M146 152 C126 156 112 166 104 180 C122 184 138 180 152 172"/>
+<path d="M254 152 C274 156 288 166 296 180 C278 184 262 180 248 172"/>
+<path d="M160 140 L240 140 C246 180 236 226 220 256 C214 268 186 268 180 256 C164 226 154 180 160 140 Z"/>
+<path d="M188 268 L200 300 L212 268"/></g>
+<circle cx="183" cy="190" r="4.5" fill="#F7E3A1"/><circle cx="217" cy="190" r="4.5" fill="#F7E3A1"/>
+
+</svg>

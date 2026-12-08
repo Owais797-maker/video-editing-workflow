@@ -88,24 +88,47 @@
       #bars::before, #bars::after { content:""; position:absolute; left:0; right:0; height:70px; background:#000; }
       #bars::before { top:0; } #bars::after { bottom:0; }
       .dim2 { position:absolute; inset:0; background:rgba(4,30,30,.55); }
+          #vn { position:absolute; left:70px; right:70px; top:300px; z-index:10; opacity:0; }
+      #vn .who { direction:rtl; text-align:right; font:400 46px/1.3 "Noori"; color:#fff; text-shadow:0 3px 10px rgba(0,0,0,.7); margin:0 20px 10px 0; }
+      #vn .bub { position:relative; display:flex; align-items:center; gap:22px; background:#dcf8c6; border-radius:34px 34px 34px 10px; padding:26px 30px; box-shadow:0 22px 50px rgba(0,0,0,.5); }
+      #vn .av { width:120px; height:120px; border-radius:50%; flex:none; object-fit:cover; border:4px solid #fff; }
+      #vn .pb { width:90px; height:90px; flex:none; border-radius:50%; background:#25a35a; display:flex; align-items:center; justify-content:center; }
+      #vn .pb svg { width:46px; height:46px; }
+      #vn .wv { flex:1; height:110px; display:flex; align-items:center; gap:7px; position:relative; }
+      #vn .wv i { flex:1; border-radius:6px; background:#9fb7a4; }
+      #vn .wv i.on { background:#1f8f4e; }
+      #vn .dt { position:absolute; width:30px; height:30px; border-radius:50%; background:#1f8f4e; top:40px; left:-10px; }
+      #vn .tm { position:absolute; left:250px; bottom:6px; font:500 30px/1 "Montserrat", sans-serif; color:#5b6b5e; }
+      #vn .mic { position:absolute; right:-14px; bottom:-14px; width:56px; height:56px; border-radius:50%; background:#25a35a; display:flex; align-items:center; justify-content:center; border:4px solid #dcf8c6; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="19.0" data-width="1080" data-height="1920" data-fps="30">
-      <video id="s1v" class="clip full" data-start="0" data-duration="3.6" data-media-start="0" src="assets/video/v1.mp4" muted></video>
-      <video id="s2v" class="clip full" data-start="3.6" data-duration="1.8" data-media-start="0" src="assets/video/v2.mp4" muted></video>
-      <video id="s3v" class="clip full" data-start="5.4" data-duration="3.1" data-media-start="9.5" src="assets/video/v2.mp4" muted></video>
-      <video id="s4v" class="clip full" data-start="8.5" data-duration="2.7" data-media-start="12.5" src="assets/video/v2.mp4" muted></video>
-      <video id="s5v" class="clip full" data-start="11.2" data-duration="1.6" data-media-start="4.0" src="assets/video/v2.mp4" muted></video>
-      <video id="s6v" class="clip full" data-start="12.8" data-duration="1.7" data-media-start="5.5" src="assets/video/v1.mp4" muted></video>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.0" data-width="1080" data-height="1920" data-fps="30">
+      <video id="a1" class="clip full" data-start="0" data-duration="2.0" data-media-start="0" src="assets/video/v1.mp4" muted></video>
+      <video id="a2" class="clip full" data-start="2.0" data-duration="2.9" data-media-start="9.5" src="assets/video/v2.mp4" muted></video>
+      <video id="a3" class="clip full" data-start="4.9" data-duration="3.3" data-media-start="0" src="assets/video/v2.mp4" muted></video>
+      <video id="a4" class="clip full" data-start="8.2" data-duration="4.0" data-media-start="2.0" src="assets/video/v1.mp4" muted></video>
+      <video id="a5" class="clip full" data-start="12.2" data-duration="3.6" data-media-start="12.5" src="assets/video/v2.mp4" muted></video>
+      <video id="a6" class="clip full" data-start="15.8" data-duration="1.8" data-media-start="4.0" src="assets/video/v2.mp4" muted></video>
+      <video id="a7" class="clip full" data-start="17.6" data-duration="1.5" data-media-start="5.5" src="assets/video/v1.mp4" muted></video>
       <div id="dim" class="dim2" style="opacity:0; z-index:5;"></div>
       <div id="s1" class="scene" style="opacity:1; z-index:9;">
-        <div id="h1" class="hd"><span class="k">ہیپی کسٹمر فیڈبیک</span><br /><span class="big" style="font-size:108px;">سوچ سے اچھا رزلٹ!</span></div>
+        <div id="h1" class="hd"><span class="k">بکرے پالنے والو!</span><br /><span class="big" style="font-size:112px;">ذرا رکو، یہ سنو!</span></div>
       </div>
-      <div id="cr" class="hd2" style="top:300px;"><span class="A2">داتاری <b>گوٹ فارم</b></span></div>
-      <img id="pBM" class="prod" src="assets/img/bm.png" style="left:70px; top:560px; width:330px;" />
-      <img id="pHS" class="prod" src="assets/img/hepta.png" style="left:390px; top:520px; width:290px;" />
-      <img id="pGW" class="prod" src="assets/img/gripe.png" style="left:700px; top:600px; width:220px;" />
+      <div id="cr" class="hd2" style="top:300px;"><span class="A2">داتاری <b>گوٹ فارم</b></span><br /><span class="pl py2" style="font-size:56px; margin-top:12px;">کا وائس نوٹ 🎙️</span></div>
+      <div id="vn">
+        <div class="who">داتاری گوٹ فارم</div>
+        <div class="bub">
+          <div class="pb"><svg id="play" viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg><svg id="pause" viewBox="0 0 24 24" style="display:none; position:absolute;"><path fill="#fff" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></div>
+          <div class="wv"><i style="height:79%"></i><i style="height:87%"></i><i style="height:89%"></i><i style="height:79%"></i><i style="height:100%"></i><i style="height:92%"></i><i style="height:84%"></i><i style="height:32%"></i><i style="height:15%"></i><i style="height:77%"></i><i style="height:75%"></i><i style="height:82%"></i><i style="height:22%"></i><i style="height:79%"></i><i style="height:72%"></i><i style="height:90%"></i><i style="height:73%"></i><i style="height:67%"></i><i style="height:78%"></i><i style="height:15%"></i><i style="height:15%"></i><i style="height:56%"></i><i style="height:84%"></i><i style="height:87%"></i><i style="height:92%"></i><i style="height:80%"></i><i style="height:88%"></i><i style="height:84%"></i><i style="height:98%"></i><i style="height:84%"></i><i style="height:85%"></i><i style="height:94%"></i><i style="height:85%"></i><i style="height:51%"></i><i style="height:98%"></i><i style="height:75%"></i><i style="height:70%"></i><i style="height:64%"></i><span class="dt"></span></div>
+          <img class="av" src="assets/img/av.jpg" />
+          <span class="tm" id="tm">0:14</span>
+          <span class="mic"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></span>
+        </div>
+      </div>
+      <img id="pBM" class="prod" src="assets/img/bm.png" style="left:70px; top:660px; width:320px;" />
+      <img id="pHS" class="prod" src="assets/img/hepta.png" style="left:390px; top:620px; width:280px;" />
+      <img id="pGW" class="prod" src="assets/img/gripe.png" style="left:700px; top:700px; width:210px;" />
       <div id="c1" class="cap"><span>بہت بہت <b>بیسٹ رزلٹ</b> آیا!</span></div>
       <div id="c2" class="cap"><span><b>سوچ سے اچھا</b> رزلٹ آیا!</span></div>
       <div id="c3" class="cap"><span><i>داتاری گوٹ فارم</i> کے نام سے ہے</span></div>
@@ -120,48 +143,61 @@
         <img id="eBM" class="prod" src="assets/img/bm.png" style="left:50px; top:660px; width:400px; z-index:2;" />
         <img id="eHS" class="prod" src="assets/img/hepta.png" style="left:410px; top:600px; width:340px; z-index:3;" />
         <img id="eGW" class="prod" src="assets/img/gripe.png" style="left:730px; top:720px; width:260px; z-index:2;" />
-        <div id="e2" class="hd2" style="top:1380px;"><span class="pl pw" style="font-size:58px;">بٹری ملک • ہیپٹا سیف • گرائپ واٹر</span></div>
-        <div id="e3" class="hd2" style="top:1560px;"><span class="pl pr" style="font-size:72px;">بیسٹ رزلٹ!</span></div>
+        <div id="e2" class="hd2" style="top:1380px;"><span class="pl pw" style="font-size:58px;">تینوں ساتھ چلائیں!</span></div>
+        <div id="e3" class="hd2" style="top:1560px;"><span class="pl pr" style="font-size:68px;">رزلٹ آپ کے سامنے!</span></div>
       </div>
 
-      <audio id="vo" data-start="0.3" data-duration="14.3" src="assets/audio/voice.wav" data-volume="1"></audio>
+      <audio id="vh" data-start="0" data-duration="4.8" src="assets/audio/hook.wav" data-volume="1"></audio>
+      <audio id="vo" data-start="4.9" data-duration="14.3" src="assets/audio/voice.wav" data-volume="1"></audio>
+      <audio id="vx" data-start="19.3" data-duration="4.3" src="assets/audio/outro.wav" data-volume="1"></audio>
       <audio id="fx0" data-start="0.00" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.22"></audio>
-      <audio id="w1" data-start="3.56" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.18"></audio>
-      <audio id="w2" data-start="5.36" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.18"></audio>
-      <audio id="sw1" data-start="5.50" data-duration="0.5" src="assets/audio/swish.wav" data-volume="0.18"></audio>
-      <audio id="w3" data-start="8.46" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.18"></audio>
-      <audio id="pp0" data-start="9.30" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
-      <audio id="pp1" data-start="9.88" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
-      <audio id="pp2" data-start="10.62" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
-      <audio id="w4" data-start="11.16" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.18"></audio>
-      <audio id="w5" data-start="12.76" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.18"></audio>
-      <audio id="w6" data-start="14.46" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
-      <audio id="d1" data-start="15.00" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.14"></audio>
-      <audio id="tk0" data-start="15.60" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
-      <audio id="tk1" data-start="15.90" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
-      <audio id="tk2" data-start="16.20" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="w1" data-start="1.96" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.18"></audio>
+      <audio id="pv" data-start="4.00" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.3"></audio>
+      <audio id="tp" data-start="4.78" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.5"></audio>
+      <audio id="pp0" data-start="13.90" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
+      <audio id="pp1" data-start="14.48" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
+      <audio id="pp2" data-start="15.22" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
+      <audio id="w2" data-start="8.16" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.15"></audio>
+      <audio id="w3" data-start="12.16" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.15"></audio>
+      <audio id="w4" data-start="15.76" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.15"></audio>
+      <audio id="w6" data-start="19.26" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="pe1" data-start="19.32" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
+      <audio id="pe2" data-start="20.14" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
+      <audio id="pe3" data-start="20.74" data-duration="0.22" src="assets/audio/pop.wav" data-volume="0.22"></audio>
+      <audio id="d1" data-start="22.40" data-duration="1.2" src="assets/audio/ding.wav" data-volume="0.14"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       const pop = (sel, at) => tl.fromTo(sel, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, at);
       const zoom = (sel, at, d, a, b) => tl.fromTo(sel, { scale: a }, { scale: b, duration: d, ease: "none" }, at);
-      tl.fromTo("#s1v", { scale: 1.3 }, { scale: 1.1, duration: 0.35, ease: "power3.out" }, 0); zoom("#s1v", 0.35, 3.25, 1.1, 1.2);
+      tl.fromTo("#a1", { scale: 1.3 }, { scale: 1.1, duration: 0.35, ease: "power3.out" }, 0); zoom("#a1", 0.35, 1.65, 1.1, 1.18);
       tl.fromTo("#h1 .big", { scale: 1.15 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
-      tl.set("#s1", { opacity: 0 }, 3.6);
-      zoom("#s2v", 3.6, 1.8, 1.15, 1.05); zoom("#s3v", 5.4, 3.1, 1.05, 1.18); zoom("#s4v", 8.5, 2.7, 1.2, 1.1); zoom("#s5v", 11.2, 1.6, 1.05, 1.15); zoom("#s6v", 12.8, 1.7, 1.15, 1.05);
-      tl.fromTo("#cr", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, 5.46); tl.set("#cr", { opacity: 0 }, 8.5);
-      tl.to("#dim", { opacity: 1, duration: 0.2 }, 8.5); tl.set("#dim", { opacity: 0 }, 11.2);
-      [["#pBM", 9.3, -6], ["#pHS", 9.88, 0], ["#pGW", 10.620000000000001, 6]].forEach(([id, at, r]) => tl.fromTo(id, { opacity: 0, y: 420, rotation: r * 2 }, { opacity: 1, y: 0, rotation: r, duration: 0.42, ease: "back.out(1.5)" }, at));
-      tl.to(["#pBM", "#pHS", "#pGW"], { y: -12, duration: 0.6, yoyo: true, repeat: 1, stagger: 0.08 }, 10.8);
-      tl.set(["#pBM", "#pHS", "#pGW"], { opacity: 0 }, 11.2);
-      [["#c1",0.92,3.50],["#c2",3.64,5.30],["#c3",5.46,8.40],["#c4",8.56,11.20],["#c5",11.20,12.80],["#c6",12.82,14.50]].forEach(([id, a, b]) => { tl.fromTo(id, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, a); tl.set(id, { opacity: 0 }, Math.min(b, 14.5)); });
-      tl.set("#bars", { opacity: 0 }, 14.5);
-      tl.set("#s6", { opacity: 1 }, 14.5);
-      tl.fromTo("#s6 .rays", { rotation: 0 }, { rotation: 30, duration: 4.5, ease: "none" }, 14.5);
-      tl.fromTo("#e1", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 14.55);
-      [["#eBM", 14.8], ["#eHS", 14.95], ["#eGW", 15.1]].forEach(([id, at]) => tl.fromTo(id, { opacity: 0, y: 400 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, at));
-      pop("#e2", 15.6); pop("#e3", 16.2);
-      tl.to(["#eBM", "#eHS", "#eGW"], { y: -14, duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.1 }, 16.4);
+      tl.to("#h1 .big", { rotation: -2, duration: 0.08, yoyo: true, repeat: 3 }, 1.1);
+      tl.set("#s1", { opacity: 0 }, 2.0);
+      zoom("#a2", 2.0, 2.9, 1.05, 1.16);
+      tl.fromTo("#cr", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.8)" }, 2.0); tl.set("#cr", { opacity: 0 }, 3.95);
+      // voice note
+      tl.to("#dim", { opacity: 1, duration: 0.3 }, 3.9); tl.set("#dim", { opacity: 0 }, 19.3);
+      tl.fromTo("#vn", { opacity: 0, y: 80, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.7)" }, 4.0);
+      tl.to("#vn .pb", { scale: 0.85, duration: 0.1, yoyo: true, repeat: 1 }, 4.7);
+      tl.set("#play", { opacity: 0 }, 4.9); tl.set("#pause", { display: "block" }, 4.9);
+      const bs = document.querySelectorAll("#vn .wv i"), tm = document.getElementById("tm"), pg = { v: 0 }, W = document.querySelector("#vn .wv");
+      tl.fromTo(pg, { v: 0 }, { v: 1, duration: 14.2, ease: "none", onUpdate: () => { const k = Math.floor(pg.v * bs.length); bs.forEach((b, i) => b.classList.toggle("on", i < k)); const sec = Math.floor(pg.v * 14.2); tm.textContent = "0:" + String(sec).padStart(2, "0"); } }, 4.9);
+      tl.fromTo("#vn .dt", { x: 0 }, { x: 480, duration: 14.2, ease: "none" }, 4.9);
+      tl.to("#vn .mic", { scale: 1.15, duration: 0.4, yoyo: true, repeat: 17, ease: "sine.inOut" }, 4.9);
+      tl.set(["#play"], { opacity: 1 }, 19.1); tl.set("#pause", { display: "none" }, 19.1);
+      tl.to("#vn", { opacity: 0, duration: 0.2 }, 19.1);
+      zoom("#a3", 4.9, 3.3, 1.15, 1.05); zoom("#a4", 8.2, 4.0, 1.05, 1.18); zoom("#a5", 12.2, 3.6, 1.18, 1.06); zoom("#a6", 15.8, 1.8, 1.05, 1.15); zoom("#a7", 17.6, 1.5, 1.15, 1.05);
+      [["#pBM", 13.9, -6], ["#pHS", 14.48, 0], ["#pGW", 15.22, 6]].forEach(([id, at, r]) => tl.fromTo(id, { opacity: 0, y: 420, rotation: r * 2 }, { opacity: 1, y: 0, rotation: r, duration: 0.42, ease: "back.out(1.5)" }, at));
+      tl.set(["#pBM", "#pHS", "#pGW"], { opacity: 0 }, 15.8);
+      [["#c1",5.52,8.10],["#c2",8.24,9.90],["#c3",10.06,13.00],["#c4",13.16,15.80],["#c5",15.80,17.40],["#c6",17.42,19.10]].forEach(([id, a, b]) => { tl.fromTo(id, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.25, ease: "power3.out" }, a); tl.set(id, { opacity: 0 }, Math.min(b, 19.3)); });
+      tl.set("#bars", { opacity: 0 }, 19.3);
+      tl.set("#s6", { opacity: 1 }, 19.3);
+      tl.fromTo("#s6 .rays", { rotation: 0 }, { rotation: 30, duration: 5.70, ease: "none" }, 19.3);
+      tl.fromTo("#e1", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 19.3);
+      [["#eBM", 19.32], ["#eHS", 20.14], ["#eGW", 20.740000000000002]].forEach(([id, at]) => tl.fromTo(id, { opacity: 0, y: 400 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, at));
+      pop("#e2", 21.3); pop("#e3", 22.400000000000002);
+      tl.to(["#eBM", "#eHS", "#eGW"], { y: -14, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.1 }, 22.3);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);

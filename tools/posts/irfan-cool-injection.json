@@ -1,0 +1,37 @@
+{
+ "name": "irfan-cool-injection-post",
+ "P": "#0A74C9",
+ "P2": "#2D9BE8",
+ "PD": "#06335F",
+ "A": "#E3262D",
+ "AT": "#FFFFFF",
+ "top": "<b>IRFAN <i>RAZA</i></b> &nbsp;·&nbsp; COOLING INJECTION",
+ "l1": "<span>بکروں</span> کو ٹھنڈا کرنے والا",
+ "hero": "ٹیکہ دستیاب ہے!",
+ "hero_size": 132,
+ "en": "COOLING <i>INJECTION</i>",
+ "en_size": 80,
+ "bag_top": 790,
+ "bag_h": 620,
+ "c1": [
+  "SPECIAL",
+  "FOR GOATS"
+ ],
+ "c2": [
+  "NOW",
+  "AVAILABLE"
+ ],
+ "c1x": 70,
+ "c1y": 960,
+ "c2x": 40,
+ "c2y": 820,
+ "l4": "Available with <i>Irfan Raza</i>",
+ "l5": "رابطہ: <span><bdi dir=\"ltr\" style=\"font-family:Montserrat,sans-serif;font-weight:900\">0333-2000193</bdi></span>",
+ "ft": "IRFAN RAZA · 0333-2000193",
+ "en_top": 604,
+ "l1_top": 200,
+ "l1_size": 66,
+ "hero_top": 360,
+ "src": "Video Edits/Raw/irfan-cool-injection/syringe.png",
+ "up": 1
+}

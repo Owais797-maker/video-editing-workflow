@@ -1,0 +1,13 @@
+@font-face{font-family:Montserrat;font-weight:900;src:url(assets/Montserrat-900.ttf)}
+@font-face{font-family:Montserrat;font-weight:500;src:url(assets/Montserrat-800.ttf)}
+@font-face{font-family:Poppins;font-weight:600;src:url(assets/Poppins-600.ttf)}
+@font-face{font-family:Noori;src:url(assets/JameelNooriNastaleeq-400.ttf)}
+@font-face{font-family:Aslam;src:url(assets/Aslam-400.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--P:#E3262D;--P2:#FF5258;--PD:#9E1016;--G:#1E9E4A;--G2:#3CC46A;--GD:#0E6B30;--INK:#1B1B1F}
+#p{position:absolute;inset:0;overflow:hidden;font-family:Poppins;color:var(--INK);background:radial-gradient(ellipse 70% 60% at 50% 45%,#FFFFFF 0%,#F4F4F6 45%,#E2E3E8 100%)}
+.sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%)}
+.mark{filter:drop-shadow(0 18px 22px rgba(0,0,0,.22))}
+.wm{font:900 1em/1 Montserrat;letter-spacing:-.02em;color:var(--INK)}.wm i{font-style:normal;color:var(--P)}
+.on{display:inline-flex;align-items:center;gap:.45em;background:linear-gradient(160deg,var(--G2),var(--G) 60%,var(--GD));color:#fff;font:900 1em/1 Montserrat;letter-spacing:.28em;padding:.5em 1.1em .5em .9em;border-radius:2em;box-shadow:0 10px 22px rgba(14,107,48,.35)}
+.on b{width:.62em;height:.62em;border-radius:50%;background:#fff;box-shadow:0 0 0 .22em rgba(255,255,255,.35)}

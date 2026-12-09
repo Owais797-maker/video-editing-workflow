@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont.ttf"); font-weight: 900; }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); font-weight: 800; }
+      :root { --red: #d7232e; --blue: #1c4fa8; --yel: #ffd84a; --ink: #111; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noori"; }
+      video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .ur { direction: rtl; text-align: center; }
+      .ur b, .cap b { font-family: "Aslam"; font-weight: 400; }
+      .plate { display: inline-block; padding: 16px 36px 6px; border-radius: 22px; box-shadow: 0 16px 36px rgba(0,0,0,.45); line-height: 1.3; }
+      .shadeT { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 82%, rgba(0,0,0,.7)); }
+      /* hook */
+      #hook { position: absolute; left: 70px; right: 150px; top: 270px; }
+      #hook .plate { background: var(--red); color: #fff; font: 400 104px/1.3 "Aslam"; text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+      #hook2 { position: absolute; left: 70px; right: 150px; top: 520px; opacity: 0; }
+      #hook2 .plate { background: #fff; color: var(--ink); font: 400 66px/1.3 "Noori"; padding: 16px 30px 8px; }
+      #hook2 .plate b { color: var(--red); }
+      /* farm credit */
+      #credit { position: absolute; left: 70px; top: 1090px; display: flex; align-items: center; gap: 22px; direction: rtl; opacity: 0; }
+      #credit .lg { width: 170px; height: 170px; border-radius: 50%; background: #efe9df url(assets/img/logo.png) center/112% no-repeat; border: 5px solid #fff; box-shadow: 0 14px 30px rgba(0,0,0,.5); }
+      #credit .nm { font: 400 70px/1.25 "Aslam"; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.75); }
+      #credit .fm { display: inline-block; font: 800 26px "Pop"; letter-spacing: 3px; color: #fff; background: var(--red); border-radius: 8px; padding: 4px 14px; direction: ltr; margin-top: 6px; }
+      #hpouch { position: absolute; right: 160px; top: 760px; height: 330px; opacity: 0; filter: drop-shadow(0 18px 24px rgba(0,0,0,.55)); }
+      /* feedback */
+      .cap { position: absolute; left: 70px; right: 150px; top: 1150px; text-align: center; opacity: 0; }
+      .cap span { display: inline-block; direction: rtl; font: 400 70px/1.5 "Noori"; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.75); }
+      .cap b { color: var(--yel); }
+      #lt { position: absolute; left: 70px; top: 930px; display: flex; align-items: center; gap: 18px; direction: rtl; opacity: 0; }
+      #lt .lg { width: 120px; height: 120px; border-radius: 50%; background: #efe9df url(assets/img/logo.png) center/112% no-repeat; border: 4px solid #fff; box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+      #lt .nm { font: 400 60px/1.25 "Mehr"; color: #fff; text-shadow: 0 3px 10px rgba(0,0,0,.7); }
+      #lt .fm { display: inline-block; font: 800 24px "Pop"; letter-spacing: 3px; color: #fff; background: var(--red); border-radius: 8px; padding: 3px 12px; direction: ltr; }
+      #fbtag { position: absolute; left: 70px; right: 150px; top: 250px; opacity: 0; }
+      #fbtag .plate { background: #fff; color: var(--ink); font: 400 54px/1.3 "Noori"; padding: 14px 28px 6px; }
+      #fbtag .plate b { color: var(--red); }
+      /* outro */
+      #s3 { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 85% 60% at 50% 38%, #ffffff 0%, #f1f4f9 55%, #dfe5ee 100%); overflow: hidden; }
+      #spots { position: absolute; inset: 0; opacity: .06; }
+      #disc { position: absolute; left: 290px; top: 860px; width: 500px; height: 120px; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.95), rgba(200,212,232,.7) 60%, rgba(28,79,168,.25)); box-shadow: 0 26px 40px rgba(28,79,168,.22), inset 0 -6px 14px rgba(28,79,168,.18); }
+      #pouch { position: absolute; left: 50%; top: 300px; height: 620px; margin-left: -205px; filter: drop-shadow(0 30px 30px rgba(10,20,50,.35)); }
+      #ttl { position: absolute; left: 70px; right: 150px; top: 1000px; text-align: center; }
+      #ttl .t1 { font: 900 30px "Mont"; letter-spacing: 8px; color: var(--blue); }
+      #ttl .t2 { direction: rtl; font: 400 76px/1.3 "Aslam"; color: var(--ink); text-shadow: 0 6px 14px rgba(0,0,0,.18); }
+      .grid { position: absolute; left: 70px; right: 150px; top: 1150px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; direction: rtl; }
+      .chip { display: flex; align-items: center; gap: 14px; background: #fff; border: 2px solid rgba(28,79,168,.18); border-radius: 22px; padding: 14px 20px 6px; box-shadow: 0 12px 26px rgba(28,79,168,.14); opacity: 0; }
+      .chip .ck { flex: none; width: 46px; height: 46px; margin-top: -8px; border-radius: 50%; background: var(--blue); color: #fff; font: 900 28px/46px "Mont"; text-align: center; }
+      .chip .tx { font: 400 50px/1.3 "Noori"; color: var(--ink); white-space: nowrap; }
+      .chip .tx .en { font: 900 34px "Mont"; direction: ltr; unicode-bidi: isolate; }
+      .ben { position: absolute; left: 70px; right: 150px; top: 1150px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+      .ben .plate { opacity: 0; font: 400 62px/1.3 "Aslam"; color: #fff; padding: 16px 40px 6px; direction: rtl; }
+      #cta { position: absolute; left: 70px; right: 150px; top: 1150px; text-align: center; opacity: 0; }
+      #cta .plate { background: var(--red); color: #fff; font: 400 96px/1.3 "Aslam"; }
+      #pack { margin-top: 26px; direction: rtl; font: 400 40px/1.3 "Noori"; color: #3a4252; }
+      #pack .en { font: 900 30px "Mont"; direction: ltr; unicode-bidi: isolate; color: var(--blue); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.8" data-width="1080" data-height="1920" data-fps="30">
+      <!-- 1 hook: goats full-bleed -->
+      <video id="g1" class="clip" data-start="0" data-duration="2.6" data-media-start="0.5" muted src="assets/video/goat1.mp4"></video>
+      <video id="g2" class="clip" data-start="2.6" data-duration="2.55" data-media-start="0.3" muted src="assets/video/goat2.mp4"></video>
+      <!-- 2 feedback -->
+      <video id="fb" class="clip" data-start="5.15" data-duration="9.4" data-media-start="0" data-has-audio="true" src="assets/video/fb.mp4"></video>
+      <div class="shadeT"></div>
+
+      <div id="hook" class="ur"><span class="plate">دودھ کم ہو رہا ہے؟</span></div>
+      <div id="hook2" class="ur"><span class="plate">سنیں <b>اَحسن بھائی</b> کیا کہتے ہیں 👇</span></div>
+      <div id="credit"><div class="lg"></div><div><div class="nm">الفتح گوٹ فارم</div><div class="fm">AL FATEH GOAT FARM</div></div></div>
+      <img id="hpouch" src="assets/img/pouch.png" />
+
+      <div id="fbtag" class="ur"><span class="plate"><b>لیکٹو سول</b> کا اصل رزلٹ</span></div>
+      <div id="c1" class="cap"><span>میں <b>لیکٹو سول</b> لے گیا تھا<br>اویس بھائی سے</span></div>
+      <div id="c2" class="cap"><span>دودھ والے جانوروں میں <b>کافی اچھا رزلٹ</b> ہے</span></div>
+      <div id="c3" class="cap"><span><b>بہترین رزلٹ</b> ہے اس کا! 👌</span></div>
+      <div id="c4" class="cap"><span>دودھ والے جانوروں میں <b>کافی فرق</b> ہے!</span></div>
+      <div id="lt"><div class="lg"></div><div><div class="nm">اَحسن بھائی</div><div class="fm">AL FATEH GOAT FARM</div></div></div>
+
+      <!-- 3 product -->
+      <div id="s3">
+        <svg id="spots" viewBox="0 0 1080 1920"><g fill="#000">
+          <path d="M80 140c60-40 150-10 140 60s-90 90-150 50-50-80 10-110z"/><path d="M900 220c50-30 120 0 110 60s-80 70-120 30-30-60 10-90z"/>
+          <path d="M60 900c70-30 140 20 120 90s-110 60-140 10 0-80 20-100z"/><path d="M930 1050c60-20 110 30 90 80s-90 50-110 10-20-70 20-90z"/>
+          <path d="M120 1600c80-40 170 10 150 80s-120 70-170 30-40-80 20-110z"/><path d="M860 1700c50-40 130-10 120 50s-80 80-130 40-30-60 10-90z"/>
+          <path d="M480 60c40-20 100 0 90 40s-60 50-90 20-30-40 0-60z"/></g></svg>
+        <div id="disc"></div>
+        <img id="pouch" src="assets/img/pouch.png" />
+        <div id="ttl"><div class="t1">HEALTH &amp; MILK BOOSTER</div><div class="t2">مکمل فارمولا</div></div>
+        <div class="grid">
+          <div class="chip" id="k1"><div class="ck">✓</div><div class="tx">بائی پاس فیٹ</div></div>
+          <div class="chip" id="k2"><div class="ck">✓</div><div class="tx">کیلشیم</div></div>
+          <div class="chip" id="k3"><div class="ck">✓</div><div class="tx"><span class="en">DCP</span></div></div>
+          <div class="chip" id="k4"><div class="ck">✓</div><div class="tx">وٹامن <span class="en">A·D3·E</span></div></div>
+        </div>
+        <div class="ben">
+          <span class="plate" id="b1" style="background:var(--blue)">دودھ بڑھائے</span>
+          <span class="plate" id="b2" style="background:#1e8a3a">چکنائی بڑھائے</span>
+          <span class="plate" id="b3" style="background:var(--red)">ملک فیور سے بچائے</span>
+        </div>
+        <div id="cta"><span class="plate">آپ بھی آزمائیں</span><div id="pack"><span class="en">PACKING · 1 KG &amp; 20 KG</span></div></div>
+      </div>
+      <div id="flash"></div>
+
+      <audio id="vo1" data-start="0.05" data-duration="4.97" src="assets/audio/hook.wav" data-volume="1"></audio>
+      <audio id="vo2" data-start="14.75" data-duration="9.09" src="assets/audio/outro.wav" data-volume="1"></audio>
+      <audio id="fx0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.22"></audio>
+      <audio id="fx1" data-start="2.55" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.25"></audio>
+      <audio id="fx2" data-start="1.6" data-duration="0.22" src="assets/audio/swish.wav" data-volume="0.2"></audio>
+      <audio id="fx3" data-start="3.8" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.3"></audio>
+      <audio id="fx4" data-start="5.1" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.25"></audio>
+      <audio id="fx5" data-start="14.5" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.28"></audio>
+      <audio id="fx6" data-start="14.8" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.28"></audio>
+      <audio id="t1" data-start="15.41" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="t2" data-start="16.49" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="t3" data-start="17.15" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="t4" data-start="17.83" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="t5" data-start="20.35" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.3"></audio>
+      <audio id="t6" data-start="21.13" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.3"></audio>
+      <audio id="t7" data-start="22.11" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.3"></audio>
+      <audio id="fx7" data-start="23.35" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.2"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // hook: plate on frame 1, punch-in
+      tl.fromTo("#g1", { scale: 1.18 }, { scale: 1.02, duration: 0.5, ease: "power3.out" }, 0);
+      tl.to("#g1", { scale: 1.08, duration: 2.1, ease: "none" }, 0.5);
+      tl.fromTo("#g2", { scale: 1.12 }, { scale: 1.0, duration: 2.55, ease: "power1.out" }, 2.6);
+      tl.fromTo("#hook", { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.fromTo("#hook2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 1.3);
+      tl.fromTo("#credit", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.6);
+      tl.fromTo("#credit .lg", { scale: 0.4, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 1.6);
+      tl.fromTo("#hpouch", { scale: 0.3, opacity: 0, rotation: 18 }, { scale: 1, opacity: 1, rotation: -6, duration: 0.4, ease: "back.out(2)" }, 3.8);
+      tl.to(["#hook", "#hook2", "#credit", "#hpouch"], { opacity: 0, duration: 0.2 }, 4.95);
+      // feedback
+      tl.fromTo("#fb", { scale: 1.1 }, { scale: 1, duration: 0.45, ease: "power3.out" }, 5.15);
+      tl.fromTo("#fbtag", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 5.2);
+      tl.to("#fbtag", { opacity: 0, duration: 0.25 }, 8.6);
+      tl.fromTo("#lt", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 5.5);
+      tl.to("#lt", { opacity: 0, x: -60, duration: 0.3 }, 10.6);
+      const F = 5.15;
+      [["#c1", 0, 2.02], ["#c2", 2.04, 4.74], ["#c3", 4.76, 6.22], ["#c4", 6.26, 9.4]].forEach(([id, a, b]) => {
+        tl.set(id, { opacity: 1 }, F + a);
+        tl.fromTo(id + " span", { y: 40, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, F + a);
+        tl.to(id, { opacity: 0, duration: 0.12 }, F + b - 0.12);
+      });
+      // product scene
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.9, duration: 0.1 }, 14.45);
+      tl.set("#s3", { opacity: 1 }, 14.55);
+      tl.to("#flash", { opacity: 0, duration: 0.35 }, 14.55);
+      tl.fromTo("#pouch", { y: 160, scale: 0.7, opacity: 0, rotation: 8 }, { y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 14.7);
+      tl.to("#pouch", { y: -14, duration: 4.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 15.3);
+      tl.fromTo("#disc", { scaleX: 0.3, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 14.7);
+      tl.fromTo("#ttl .t1", { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6 }, 14.9);
+      tl.fromTo("#ttl .t2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 15.1);
+      const O = 14.75;
+      [["#k1", 0.66], ["#k2", 1.74], ["#k3", 2.4], ["#k4", 3.08]].forEach(([id, a]) => {
+        tl.fromTo(id, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, O + a);
+        tl.fromTo(id + " .ck", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" }, O + a + 0.05);
+      });
+      tl.to(".chip", { opacity: 0, y: -20, duration: 0.2, stagger: 0.03 }, O + 5.35);
+      [["#b1", 5.6], ["#b2", 6.38], ["#b3", 7.36]].forEach(([id, a]) => {
+        tl.fromTo(id, { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, O + a);
+      });
+      tl.to(".ben .plate", { opacity: 0, duration: 0.2 }, O + 8.45);
+      tl.to("#ttl", { opacity: 0, duration: 0.2 }, O + 8.45);
+      tl.fromTo("#cta", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, O + 8.6);
+      tl.to("#pouch", { scale: 1.08, duration: 0.5, ease: "power2.out" }, O + 8.32);
+      tl.fromTo("#cta .plate", { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, O + 8.9);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

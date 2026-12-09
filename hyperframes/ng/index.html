@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont.ttf"); font-weight: 900; }
+      @font-face { font-family: "Pop"; src: url("assets/fonts/pop800.ttf"); font-weight: 800; }
+      :root { --gold: #ffd400; --blue: #1e3fa0; --ink: #0d1a4a; --red: #d7232e; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noori"; }
+      video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shadeT { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,0) 34%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 82%, rgba(0,0,0,.7)); }
+      .ur { direction: rtl; text-align: center; }
+      .plate { display: inline-block; border-radius: 22px; box-shadow: 0 16px 36px rgba(0,0,0,.45); line-height: 1.3; white-space: nowrap; }
+      /* hook */
+      #h1 { position: absolute; left: 70px; right: 150px; top: 250px; }
+      #h1 .a { background: var(--blue); color: #fff; font: 400 64px/1.3 "Aslam"; padding: 14px 34px 6px; transform: rotate(-2deg); }
+      #h1 .b { margin-top: 14px; background: var(--gold); color: var(--ink); font: 400 92px/1.3 "Aslam"; padding: 16px 40px 6px; }
+      #h2 { position: absolute; left: 70px; right: 150px; top: 300px; opacity: 0; }
+      #h2 .plate { background: #fff; color: var(--ink); font: 400 108px/1.3 "Aslam"; padding: 16px 46px 6px; }
+      #nm { position: absolute; left: 70px; right: 150px; top: 520px; opacity: 0; text-align: center; }
+      #nm .n { direction: rtl; font: 400 124px/1.3 "Aslam"; color: #fff; text-shadow: 0 6px 0 var(--blue), 0 14px 30px rgba(0,0,0,.6); }
+      #nm .ul { width: 380px; height: 12px; margin: -6px auto 0; background: var(--gold); border-radius: 6px; transform-origin: 100% 50%; }
+      #nm .pill { display: inline-block; margin-top: 22px; direction: rtl; background: var(--blue); color: #fff; font: 400 58px/1.3 "Noori"; padding: 12px 34px 4px; border-radius: 40px; border: 3px solid var(--gold); box-shadow: 0 12px 26px rgba(0,0,0,.45); }
+      #kg { position: absolute; right: 160px; top: 930px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6a8, var(--gold) 55%, #e0a800); border: 8px solid #fff; box-shadow: 0 20px 40px rgba(0,0,0,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      #kg .v { font: 900 92px/1 "Mont"; color: var(--blue); letter-spacing: -2px; }
+      #kg .s { direction: rtl; font: 400 44px/1.2 "Aslam"; color: var(--ink); margin-top: 4px; }
+      /* feedback */
+      .cap { position: absolute; left: 70px; right: 150px; top: 1150px; text-align: center; opacity: 0; }
+      .cap span { display: inline-block; direction: rtl; font: 400 72px/1.5 "Noori"; color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.75); }
+      .cap b { font-family: "Aslam"; font-weight: 400; color: var(--gold); }
+      #lt { position: absolute; left: 70px; top: 960px; direction: rtl; opacity: 0; }
+      #lt .nm2 { font: 400 66px/1.25 "Aslam"; color: #fff; text-shadow: 0 4px 0 var(--blue), 0 8px 18px rgba(0,0,0,.6); }
+      #lt .fm { display: inline-block; font: 800 24px "Pop"; letter-spacing: 3px; color: var(--ink); background: var(--gold); border-radius: 8px; padding: 4px 14px; direction: ltr; }
+      /* outro: floating product over blur */
+      #s3 { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      #bgb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #glow { position: absolute; left: 140px; top: 200px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(255,212,0,.55), rgba(255,212,0,.12) 45%, rgba(255,212,0,0) 70%); }
+      #pw { position: absolute; left: 50%; top: 210px; width: 480px; margin-left: -240px; }
+      #pouch { width: 480px; display: block; filter: drop-shadow(0 40px 40px rgba(0,0,0,.55)); }
+      #shadow { position: absolute; left: 380px; top: 930px; width: 320px; height: 40px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.55), rgba(0,0,0,0) 70%); }
+      #five { position: absolute; left: 700px; top: 250px; width: 170px; height: 170px; border-radius: 50%; background: var(--blue); border: 6px solid var(--gold); box-shadow: 0 16px 30px rgba(0,0,0,.5); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; opacity: 0; }
+      #five .v { font: 900 64px/1 "Mont"; color: var(--gold); }
+      #five .s { font: 900 24px/1.2 "Mont"; letter-spacing: 3px; }
+      .grid { position: absolute; left: 70px; right: 150px; top: 1000px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; direction: rtl; }
+      .chip { display: flex; align-items: center; gap: 14px; background: rgba(14,30,90,.42); backdrop-filter: blur(14px); border: 2px solid rgba(255,255,255,.35); border-radius: 24px; padding: 14px 20px 6px; box-shadow: 0 14px 30px rgba(0,0,0,.35); opacity: 0; }
+      .chip .ck { flex: none; width: 48px; height: 48px; margin-top: -8px; border-radius: 50%; background: var(--gold); color: var(--blue); font: 900 28px/48px "Mont"; text-align: center; }
+      .chip .tx { font: 400 50px/1.3 "Noori"; color: #fff; white-space: nowrap; }
+      .ben { position: absolute; left: 70px; right: 150px; top: 1250px; display: flex; justify-content: center; gap: 18px; direction: rtl; }
+      .ben .plate { opacity: 0; font: 400 58px/1.3 "Aslam"; padding: 14px 30px 6px; }
+      #one { position: absolute; left: 70px; right: 150px; top: 1020px; text-align: center; opacity: 0; }
+      #one .plate { background: #fff; color: var(--ink); font: 400 86px/1.3 "Aslam"; padding: 16px 40px 6px; }
+      #one .plate .en { font: 900 80px "Mont"; color: var(--blue); direction: ltr; unicode-bidi: isolate; }
+      #cta { position: absolute; left: 70px; right: 150px; top: 1020px; text-align: center; opacity: 0; }
+      #cta .plate { background: var(--gold); color: var(--ink); font: 400 100px/1.3 "Aslam"; padding: 18px 46px 6px; }
+      #cta .pill { display: inline-block; margin-top: 24px; direction: rtl; background: var(--blue); color: #fff; font: 400 52px/1.3 "Noori"; padding: 12px 32px 4px; border-radius: 40px; border: 3px solid #fff; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.6" data-width="1080" data-height="1920" data-fps="30">
+      <video id="br" class="clip" data-start="0" data-duration="7.15" data-media-start="0" muted src="assets/video/broll.mp4"></video>
+      <video id="fb" class="clip" data-start="7.15" data-duration="9.3" data-media-start="0" data-has-audio="true" src="assets/video/fb.mp4"></video>
+      <div class="shadeT"></div>
+
+      <div id="h1" class="ur"><span class="plate a">کم بکرے پالے ہیں؟</span><br><span class="plate b">چیز بہترین کھلانی ہے؟</span></div>
+      <div id="h2" class="ur"><span class="plate">فکر نہ کریں! 😎</span></div>
+      <div id="nm"><div class="n">نوید بھائی</div><div class="ul"></div><div class="pill">🛵 گھر تک پہنچا کر</div></div>
+      <div id="kg"><div class="v">1 KG</div><div class="s">بھی!</div></div>
+
+      <div id="c1" class="cap"><span>بھائی میں <b>ایک کے جی</b> بھی دیتا ہوں</span></div>
+      <div id="c2" class="cap"><span>اور <b>پہنچا</b> بھی دیتا ہوں! 🛵</span></div>
+      <div id="c3" class="cap"><span>یہ پہنچا بھی دیتے ہیں<br><b>ایک کے جی</b> بھی دیتے ہیں</span></div>
+      <div id="c4" class="cap"><span><b>ہیوی گولڈ</b> بہت سارے<br>لے کے جا رہے ہیں</span></div>
+      <div id="c5" class="cap"><span><b>میگا وی مکس</b> بھی<br>لے کے جا رہے ہیں! 🔥</span></div>
+      <div id="lt"><div class="nm2">نوید بھائی</div><div class="fm">ONLINE · HOME DELIVERY</div></div>
+
+      <div id="s3">
+        <video id="bgb" class="clip" data-start="16.45" data-duration="11.15" data-media-start="0" muted src="assets/video/bgblur.mp4"></video>
+        <div id="glow"></div>
+        <div id="shadow"></div>
+        <div id="pw"><img id="pouch" src="assets/img/pouch.png" /></div>
+        <div id="five"><div class="v">5</div><div class="s">IN 1</div></div>
+        <div class="grid">
+          <div class="chip" id="k1"><div class="ck">✓</div><div class="tx">بائی پاس فیٹ</div></div>
+          <div class="chip" id="k2"><div class="ck">✓</div><div class="tx">ییسٹ</div></div>
+          <div class="chip" id="k3"><div class="ck">✓</div><div class="tx">وٹامنز</div></div>
+          <div class="chip" id="k4"><div class="ck">✓</div><div class="tx">منرلز</div></div>
+        </div>
+        <div class="ben">
+          <span class="plate" id="b1" style="background:var(--gold);color:var(--ink)">دودھ بڑھائے 🥛</span>
+          <span class="plate" id="b2" style="background:var(--blue);color:#fff">گوشت بنائے 💪</span>
+        </div>
+        <div id="one"><span class="plate">اب <span class="en">1 KG</span> پیک میں بھی!</span></div>
+        <div id="cta"><span class="plate">آج ہی منگوائیں!</span><br><div class="pill">🛵 نوید بھائی گھر تک پہنچائیں گے</div></div>
+      </div>
+      <div id="flash"></div>
+
+      <audio id="vo1" data-start="0.05" data-duration="7.01" src="assets/audio/hook.wav" data-volume="1"></audio>
+      <audio id="vo2" data-start="16.6" data-duration="8.52" src="assets/audio/outro.wav" data-volume="1"></audio>
+      <audio id="fx0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.22"></audio>
+      <audio id="fx1" data-start="2.7" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.25"></audio>
+      <audio id="fx2" data-start="3.72" data-duration="0.22" src="assets/audio/swish.wav" data-volume="0.22"></audio>
+      <audio id="fx3" data-start="5.19" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.32"></audio>
+      <audio id="fx4" data-start="7.1" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.25"></audio>
+      <audio id="fx5" data-start="16.4" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.28"></audio>
+      <audio id="fx6" data-start="17.5" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.28"></audio>
+      <audio id="t1" data-start="18.66" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="t2" data-start="19.88" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="t3" data-start="20.32" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="t4" data-start="21.08" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.35"></audio>
+      <audio id="t5" data-start="21.74" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.3"></audio>
+      <audio id="t6" data-start="22.82" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.3"></audio>
+      <audio id="fx7" data-start="23.96" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.3"></audio>
+      <audio id="fx8" data-start="25.15" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.22"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const H = 0.05;
+      // hook (text visible on frame 1)
+      tl.fromTo("#br", { scale: 1.2 }, { scale: 1.04, duration: 0.5, ease: "power3.out" }, 0);
+      tl.to("#br", { scale: 1.12, duration: 6.6, ease: "none" }, 0.5);
+      tl.fromTo("#h1 .b", { scale: 1.15 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.fromTo("#h1 .a", { scale: 1.1 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.to("#h1", { x: 300, opacity: 0, duration: 0.25, ease: "power2.in" }, H + 2.6);
+      tl.fromTo("#h2", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.4)" }, H + 2.66);
+      tl.to("#h2", { y: -40, opacity: 0, duration: 0.25 }, H + 3.55);
+      tl.fromTo("#nm", { y: 40, opacity: 0 }, { y: -150, opacity: 1, duration: 0.35, ease: "back.out(2)" }, H + 3.62);
+      tl.fromTo("#nm .ul", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, H + 3.85);
+      tl.fromTo("#nm .pill", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, H + 5.9);
+      tl.fromTo("#kg", { scale: 0.2, opacity: 0, rotation: -60 }, { scale: 1, opacity: 1, rotation: -10, duration: 0.45, ease: "back.out(2.2)" }, H + 5.12);
+      tl.to("#kg", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, H + 5.6);
+      tl.to(["#nm", "#kg"], { opacity: 0, duration: 0.2 }, 6.95);
+      // feedback
+      tl.fromTo("#fb", { scale: 1.1 }, { scale: 1, duration: 0.45, ease: "power3.out" }, 7.15);
+      tl.fromTo("#lt", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 7.4);
+      tl.to("#lt", { opacity: 0, x: -60, duration: 0.3 }, 12.3);
+      const F = 7.15;
+      [["#c1", 0, 1.92], ["#c2", 1.96, 2.84], ["#c3", 2.86, 5.36], ["#c4", 5.4, 7.46], ["#c5", 7.5, 9.3]].forEach(([id, a, b]) => {
+        tl.set(id, { opacity: 1 }, F + a);
+        tl.fromTo(id + " span", { y: 40, scale: 0.85, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.28, ease: "back.out(2.2)" }, F + a);
+        tl.to(id, { opacity: 0, duration: 0.1 }, F + b - 0.1);
+      });
+      // floating product over blurred footage
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.08 }, 16.38);
+      tl.set("#s3", { opacity: 1 }, 16.45);
+      tl.to("#flash", { opacity: 0, duration: 0.35 }, 16.46);
+      tl.fromTo("#bgb", { scale: 1.15 }, { scale: 1.0, duration: 11, ease: "none" }, 16.45);
+      tl.fromTo("#glow", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power2.out" }, 16.5);
+      tl.fromTo("#pw", { y: 700, rotation: 18, scale: 0.7 }, { y: 0, rotation: -4, scale: 1, duration: 0.8, ease: "back.out(1.4)" }, 16.5);
+      tl.to("#pw", { y: -28, rotation: 3, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 6 }, 17.3);
+      tl.to("#shadow", { scaleX: 0.8, opacity: 0.7, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 6 }, 17.3);
+      tl.to("#glow", { scale: 1.08, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 6 }, 17.3);
+      const O = 16.6;
+      tl.fromTo("#five", { scale: 0, rotation: -120, opacity: 0 }, { scale: 1, rotation: 12, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, O + 0.9);
+      [["#k1", 2.06], ["#k2", 3.28], ["#k3", 3.72], ["#k4", 4.48]].forEach(([id, a]) => {
+        tl.fromTo(id, { scale: 0.6, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.3, ease: "back.out(2.4)" }, O + a);
+        tl.fromTo(id + " .ck", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" }, O + a + 0.05);
+      });
+      tl.fromTo("#b1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, O + 5.14);
+      tl.fromTo("#b2", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, O + 6.22);
+      tl.to([".chip", ".ben .plate"], { opacity: 0, y: -20, duration: 0.2 }, O + 7.2);
+      tl.fromTo("#one", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, O + 7.36);
+      tl.to("#one", { opacity: 0, scale: 0.9, duration: 0.2 }, O + 8.45);
+      tl.fromTo("#cta", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, O + 8.55);
+      tl.fromTo("#cta .plate", { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, O + 9.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

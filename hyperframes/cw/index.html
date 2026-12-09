@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont.ttf"); font-weight: 900; }
+      :root { --y: #ffcf1f; --blue: #1c3a9e; --red: #e02a2f; --pur: #8a2f8f; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Noori"; }
+      video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.15) 30%, rgba(0,0,0,0) 50%, rgba(0,0,0,.2) 64%, rgba(0,0,0,.7) 82%); }
+      .ln { position: absolute; left: 70px; right: 150px; text-align: center; direction: rtl; opacity: 0; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,.65), 0 2px 4px rgba(0,0,0,.5); white-space: nowrap; }
+      .big { font: 400 96px/1.3 "Aslam"; }
+      .mid { font: 400 70px/1.35 "Aslam"; }
+      .ln em { font-style: normal; color: var(--y); position: relative; display: inline-block; }
+      .ln em::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: 6px; height: 8px; border-radius: 4px; background: var(--y); transform: scaleX(var(--u, 0)); transform-origin: right; opacity: .9; }
+      .pill { position: absolute; left: 70px; right: 150px; text-align: center; opacity: 0; }
+      .pill span { display: inline-block; font: 900 24px/1 "Mont"; letter-spacing: 3px; color: #fff; padding: 14px 24px 12px; white-space: nowrap; border-radius: 40px; background: rgba(10,16,40,.55); border: 1.5px solid rgba(255,255,255,.6); backdrop-filter: blur(14px); }
+      .pill span i { font-style: normal; color: var(--y); }
+      #a1 { top: 270px; } #a2 { top: 400px; }
+      #p1 { top: 1230px; } #b1 { top: 1290px; } #b2 { top: 1410px; }
+      #d1 { top: 1250px; } #d2 { top: 1400px; }
+      /* product scene */
+      #ps { position: absolute; inset: 0; opacity: 0; }
+      #ps .tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,28,84,.55), rgba(8,14,40,.75)); }
+      #f1 { top: 250px; }
+      .prod { position: absolute; top: 470px; width: 360px; height: 560px; display: flex; align-items: flex-end; justify-content: center; opacity: 0; }
+      .prod img { max-width: 100%; max-height: 100%; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.6)); }
+      #pr1 { left: 130px; } #pr2 { left: 520px; }
+      .nm { position: absolute; top: 1070px; width: 400px; text-align: center; opacity: 0; }
+      .nm span { display: inline-block; white-space: nowrap; font: 900 36px/1 "Mont"; letter-spacing: 2px; color: #fff; }
+      .nm .ck { display: inline-block; width: 50px; height: 50px; border-radius: 50%; background: #22b35a; font: 900 32px/50px "Mont"; text-align: center; margin-right: 12px; vertical-align: middle; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+      #n1 { left: 110px; } #n2 { left: 500px; }
+      #n1 span b { color: var(--y); } #n2 span b { color: #e59be8; }
+      .bar { position: absolute; top: 1150px; height: 4px; width: 200px; border-radius: 2px; transform: scaleX(0); }
+      #u1 { left: 210px; background: var(--y); } #u2 { left: 600px; background: #e59be8; }
+      #go { top: 1260px; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11.4" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v1" class="clip" data-start="0" data-duration="6.55" data-media-start="0" muted src="assets/video/c.mp4"></video>
+      <video id="v2" class="clip" data-start="6.55" data-duration="4.85" data-media-start="0" muted src="assets/video/bg.mp4"></video>
+
+      <div id="ov" class="clip" data-start="0" data-duration="11.4" data-layout-allow-overlap>
+        <div class="shade"></div>
+        <div id="a1" class="ln mid">ہماری ویڈیو دیکھی…</div>
+        <div id="a2" class="ln big">سیدھا <em>دکان</em> پر! 📱</div>
+        <div id="p1" class="pill"><span>CHEESE WHOLESALER <i>·</i> RANCHORE LINE</span></div>
+        <div id="b1" class="ln mid">بڑے بڑے <em>پیزا والے</em> 🍕</div>
+        <div id="b2" class="ln mid">انہی سے مال لیتے ہیں</div>
+        <div id="d1" class="ln big"><em>خاندانی</em> لوگ ہیں</div>
+        <div id="d2" class="ln mid">شوق سے جانور بھی پالے ہیں 🐐</div>
+        <div id="ps">
+          <div class="tint"></div>
+          <div id="f1" class="ln mid">فاروق بھائی سے…</div>
+          <div id="pr1" class="prod"><img src="assets/img/pv.png" alt="" /></div>
+          <div id="pr2" class="prod"><img src="assets/img/hs.png" alt="" /></div>
+          <div id="n1" class="nm"><span><span class="ck">✓</span>POWER <b>VIMIX</b></span></div>
+          <div id="n2" class="nm"><span><span class="ck">✓</span>HEPTA <b>SEF</b></span></div>
+          <div id="go" class="ln big">اور <em>روانہ!</em> 🚀</div>
+        </div>
+        <div id="flash"></div>
+      </div>
+
+      <audio id="vo" data-start="0.05" data-duration="11.07" src="assets/audio/vo.wav" data-volume="1"></audio>
+      <audio id="fx0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.18"></audio>
+      <audio id="fx1" data-start="1.55" data-duration="0.22" src="assets/audio/swish.wav" data-volume="0.18"></audio>
+      <audio id="fx2" data-start="4.05" data-duration="0.22" src="assets/audio/swish.wav" data-volume="0.18"></audio>
+      <audio id="fx3" data-start="6.5" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="tk1" data-start="7.3" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.32"></audio>
+      <audio id="tk2" data-start="8.6" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.32"></audio>
+      <audio id="fx4" data-start="9.85" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.2"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const rise = (sel, t, d = 0.4) => tl.fromTo(sel, { opacity: 0, y: 26, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d, ease: "power3.out" }, t);
+      const und = (sel, t) => tl.fromTo(sel + " em", { "--u": 0 }, { "--u": 1, duration: 0.35, ease: "power2.out" }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, y: -14, filter: "blur(8px)", duration: 0.2 }, t);
+      tl.fromTo("#v1", { scale: 1.2 }, { scale: 1.02, duration: 6.55, ease: "power2.out" }, 0);
+      // hook visible on frame 1
+      tl.set(["#a1", "#a2"], { opacity: 1 }, 0);
+      tl.fromTo("#a2", { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "power3.out" }, 0);
+      und("#a2", 0.15);
+      out(["#a1", "#a2"], 1.5);
+      rise("#p1", 0.2);
+      tl.to("#p1", { y: -120, duration: 0.4, ease: "power2.inOut" }, 1.55);
+      rise("#b1", 1.6); und("#b1", 1.9);
+      rise("#b2", 2.4);
+      out(["#b1", "#b2", "#p1"], 3.95);
+      rise("#d1", 4.05); und("#d1", 4.35);
+      rise("#d2", 5.2);
+      out(["#d1", "#d2"], 6.45);
+      // product scene
+      tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.25, immediateRender: false }, 6.55);
+      tl.to("#ps", { opacity: 1, duration: 0.2 }, 6.5);
+      rise("#f1", 6.6);
+      tl.fromTo("#pr1", { opacity: 0, y: 120, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 7.2);
+      tl.fromTo("#n1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 7.3);
+      tl.to("#u1", { scaleX: 1, duration: 0.35 }, 7.4);
+      tl.fromTo("#pr2", { opacity: 0, y: 120, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 8.5);
+      tl.fromTo("#n2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 8.6);
+      tl.to("#u2", { scaleX: 1, duration: 0.35 }, 8.7);
+      tl.to(["#pr1", "#pr2"], { y: -16, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 9.0);
+      tl.to(["#n1", "#n2", "#u1", "#u2"], { y: -10, duration: 0.01 }, 9.8);
+      rise("#go", 9.85); und("#go", 10.15);
+      tl.to(["#n1", "#n2"], { opacity: 0, duration: 0.2 }, 9.8);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

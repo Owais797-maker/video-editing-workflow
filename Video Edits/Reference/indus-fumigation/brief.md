@@ -38,3 +38,10 @@
 - رنگ / لُک (گرم، ٹھنڈا، زیادہ رنگین، سیاہ و سفید...):
 - لوگو یا واٹر مارک:
 - آخری تاریخ:
+
+## Facts (from owner's friend's poster, 2026-12-10)
+- Indus Fumigation, phone/WhatsApp 0321-8958618
+- Address: R-346 Sindhi Muslim Society
+- Web: www.indusfumigation.com
+- Poster look: dark green + gold + cream, "Clean kitchen. Safe family. Worry free."
+- Style: separate from owner's style: Roman Urdu (Montserrat) + Urdu line, logo colours.

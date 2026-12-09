@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ur">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/noori.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "MB"; src: url("assets/fonts/mont.ttf"); font-weight: 900; }
+      @font-face { font-family: "M8"; src: url("assets/fonts/m800.ttf"); font-weight: 800; }
+      @font-face { font-family: "M5"; src: url("assets/fonts/m500.ttf"); font-weight: 500; }
+      :root { --ink: #0e1020; --or: #e5532b; --ye: #f2b21c; --bl: #5a6cc0; --rd: #d3313a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,16,32,.55) 0%, rgba(14,16,32,0) 24%, rgba(14,16,32,0) 50%, rgba(14,16,32,.82) 74%, rgba(14,16,32,.9) 100%); }
+      .scn { position: absolute; inset: 0; opacity: 0; }
+      /* problem block */
+      .chip { position: absolute; left: 76px; top: 250px; display: flex; align-items: center; gap: 14px; }
+      .chip .n { font: 800 26px/1 "M8"; letter-spacing: 6px; color: #fff; background: var(--or); padding: 12px 16px 10px; border-radius: 8px; }
+      .chip .t { font: 500 26px/1 "M5"; letter-spacing: 8px; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+      .head { position: absolute; left: 76px; right: 150px; top: 1170px; }
+      .kick { font: 800 30px/1 "M8"; letter-spacing: 7px; color: var(--ye); margin-bottom: 18px; }
+      .hl { font: 900 92px/1.02 "MB"; color: #fff; text-transform: uppercase; letter-spacing: -1px; }
+      .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 4px; margin: 0 -4px; }
+      .w > span { display: inline-block; }
+      .w.hi { color: #fff; padding: 2px 14px 0; margin: 0 2px; border-radius: 10px; background-image: linear-gradient(var(--ye), var(--ye)); background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; }
+      .ur { margin-top: 18px; direction: rtl; text-align: right; font: 400 54px/1.5 "Noori"; color: #fff; display: flex; align-items: center; gap: 16px; justify-content: flex-start; }
+      .ur::before { content: ""; width: 70px; height: 6px; border-radius: 3px; background: var(--or); flex: none; }
+      .badge { position: absolute; right: 150px; top: 230px; width: 150px; height: 150px; border-radius: 50%; background: rgba(255,255,255,.95); box-shadow: 0 16px 34px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; font-size: 84px; }
+      .badge::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; border: 9px solid var(--rd); background: linear-gradient(45deg, transparent 46%, var(--rd) 46%, var(--rd) 54%, transparent 54%); opacity: var(--x, 0); }
+      /* bars transition */
+      .bars { position: absolute; inset: -200px; pointer-events: none; }
+      .bars i { position: absolute; top: 0; bottom: 0; width: 520px; transform: skewX(-14deg) translateX(-1400px); }
+      .bars i:nth-child(1) { background: var(--or); left: 0; }
+      .bars i:nth-child(2) { background: var(--ye); left: 380px; }
+      .bars i:nth-child(3) { background: var(--bl); left: 760px; }
+      /* brand scenes */
+      .ink { position: absolute; inset: 0; background: radial-gradient(110% 70% at 50% 40%, #1c2140 0%, var(--ink) 70%); }
+      .arc { position: absolute; border-radius: 50%; border-style: solid; border-color: transparent; }
+      #a1 { left: -260px; top: 300px; width: 1100px; height: 1100px; border-width: 34px; border-left-color: var(--ye); border-top-color: var(--ye); transform: rotate(-20deg); opacity: .9; }
+      #a2 { left: -160px; top: 180px; width: 1200px; height: 1200px; border-width: 30px; border-top-color: var(--or); transform: rotate(10deg); opacity: .9; }
+      .big { position: absolute; left: 70px; right: 150px; text-align: center; }
+      #g1 { top: 700px; }
+      #g1 .hl { font-size: 100px; line-height: 1.12; }
+      #g1 .ur { justify-content: center; text-align: center; }
+      #g1 .ur::before { display: none; }
+      .logo { position: absolute; left: 190px; width: 620px; height: 462px; border-radius: 40px; background: #fff url(assets/img/logo.jpg) center/92% no-repeat; box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+      #lg1 { top: 680px; }
+      #tm { position: absolute; left: 70px; right: 150px; top: 1200px; text-align: center; font: 500 30px/1 "M5"; letter-spacing: 10px; color: #fff; opacity: 0; }
+      /* feature chips */
+      .feat { position: absolute; left: 76px; right: 150px; display: flex; align-items: center; gap: 22px; opacity: 0; }
+      .feat .ck { width: 74px; height: 74px; border-radius: 18px; background: var(--ye); flex: none; display: flex; align-items: center; justify-content: center; font: 900 44px/1 "MB"; color: var(--ink); }
+      .feat .tx { background: rgba(14,16,32,.82); border-left: 6px solid var(--or); border-radius: 10px; padding: 14px 24px 16px; flex: 1; }
+      .feat .e { font: 900 46px/1.05 "MB"; color: #fff; text-transform: uppercase; }
+      .feat .u { font: 400 38px/1.5 "Noori"; color: #ffd98a; direction: rtl; text-align: right; }
+      #f1 { top: 1010px; } #f2 { top: 1170px; } #f3 { top: 1330px; }
+      .mini { position: absolute; left: 76px; top: 240px; width: 220px; height: 164px; border-radius: 18px; background: #fff url(assets/img/logo.jpg) center/90% no-repeat; box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+      /* places */
+      .tiles { position: absolute; left: 76px; right: 150px; top: 1010px; display: flex; gap: 22px; }
+      .tile { flex: 1; height: 220px; border-radius: 26px; background: rgba(255,255,255,.95); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; opacity: 0; box-shadow: 0 18px 36px rgba(0,0,0,.4); }
+      .tile .i { font-size: 76px; line-height: 1; }
+      .tile .e { font: 900 34px/1 "MB"; color: var(--ink); letter-spacing: 1px; }
+      .tile .u { font: 400 32px/1.4 "Noori"; color: var(--or); }
+      #pl { top: 1270px; }
+      /* end card */
+      #lg2 { top: 250px; left: 240px; width: 520px; height: 388px; }
+      #cta { position: absolute; left: 70px; right: 150px; top: 700px; text-align: center; }
+      #cta .k { font: 800 34px/1 "M8"; letter-spacing: 9px; color: var(--ye); }
+      #cta .u { font: 400 56px/1.5 "Noori"; color: #fff; margin-top: 10px; }
+      #ph { position: absolute; left: 90px; right: 150px; top: 880px; height: 170px; border-radius: 85px; background: linear-gradient(90deg, var(--or), #f0772f); box-shadow: 0 24px 50px rgba(229,83,43,.45); display: flex; align-items: center; gap: 24px; padding: 0 34px; }
+      #ph .ic { width: 112px; height: 112px; border-radius: 50%; background: #fff; flex: none; display: flex; align-items: center; justify-content: center; font-size: 58px; }
+      #ph .num { font: 900 72px/1 "MB"; color: #fff; letter-spacing: 1px; white-space: nowrap; }
+      #ph .num span { opacity: 0; display: inline-block; }
+      .info { position: absolute; left: 70px; right: 150px; text-align: center; font: 500 32px/1.3 "M5"; color: #fff; opacity: 0; letter-spacing: 1px; }
+      .info b { font-family: "M8"; font-weight: 800; color: var(--ye); }
+      #i1 { top: 1090px; } #i2 { top: 1150px; }
+      #nj { position: absolute; left: 70px; right: 150px; top: 1250px; text-align: center; }
+      #nj .hl { font-size: 70px; }
+      #nj .ur { justify-content: center; font-size: 46px; }
+      #nj .ur::before { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.3" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v1" class="clip" data-start="0" data-duration="3.15" data-media-start="0.3" muted src="assets/video/v2.mp4"></video>
+      <video id="v2" class="clip" data-start="3.15" data-duration="1.9" data-media-start="0.2" muted src="assets/video/v3.mp4"></video>
+      <video id="v3" class="clip" data-start="5.05" data-duration="2.35" data-media-start="4.3" muted src="assets/video/v1.mp4"></video>
+      <video id="v4" class="clip" data-start="7.4" data-duration="2.1" data-media-start="0" muted src="assets/video/v1.mp4"></video>
+      <video id="v5" class="clip" data-start="12.5" data-duration="3.55" data-media-start="0.5" muted src="assets/video/v4.mp4"></video>
+      <video id="v6" class="clip" data-start="16.05" data-duration="3.5" data-media-start="13.8" muted src="assets/video/v1.mp4"></video>
+      <video id="v7" class="clip" data-start="19.55" data-duration="7.75" data-media-start="0" muted src="assets/video/bg.mp4"></video>
+
+      <div id="ov" class="clip" data-start="0" data-duration="27.3" data-layout-allow-overlap>
+        <div class="shade"></div>
+
+        <div id="s1" class="scn" style="opacity: 1">
+          <div class="chip"><span class="n">01</span><span class="t">KARACHI</span></div>
+          <div class="badge">🪳</div>
+          <div class="head"><div class="kick">KAHIN…</div><div class="hl"><span class="w"><span>Cockroach</span></span> <span class="w"><span>ka</span></span> <span class="w hi"><span>Baseera</span></span></div><div class="ur">کہیں کاکروچ کا بسیرا</div></div>
+        </div>
+        <div id="s2" class="scn">
+          <div class="chip"><span class="n">02</span><span class="t">KARACHI</span></div>
+          <div class="badge">🪲</div>
+          <div class="head"><div class="kick">TO KAHIN…</div><div class="hl"><span class="w"><span>Khatmal</span></span> <span class="w"><span>se</span></span> <span class="w hi"><span>Pareshan</span></span></div><div class="ur">لوگ کھٹمل سے پریشان</div></div>
+        </div>
+        <div id="s3" class="scn">
+          <div class="chip"><span class="n">03</span><span class="t">KARACHI</span></div>
+          <div class="badge">🪵</div>
+          <div class="head"><div class="kick">KISI KI QEEMTI LAKRI…</div><div class="hl"><span class="w hi"><span>Deemak</span></span> <span class="w"><span>kha</span></span> <span class="w"><span>gayi</span></span></div><div class="ur">قیمتی لکڑی کو دیمک کھا گئی</div></div>
+        </div>
+        <div id="s4" class="scn">
+          <div class="chip"><span class="n">04</span><span class="t">KARACHI</span></div>
+          <div class="badge">🦟</div>
+          <div class="head"><div class="kick">TO KOI…</div><div class="hl"><span class="w hi"><span>Dengue</span></span> <span class="w"><span>Machhar</span></span></div><div class="ur">ڈینگی مچھر سے پریشان</div></div>
+        </div>
+
+        <div id="s5" class="scn">
+          <div class="ink"></div>
+          <div id="a2" class="arc"></div><div id="a1" class="arc"></div>
+          <div id="g1" class="big"><div class="hl"><span class="w"><span>Ghabrane</span></span> <span class="w"><span>ki</span></span><br /><span class="w"><span>baat</span></span> <span class="w hi"><span>Nahi!</span></span></div><div class="ur">گھبرانے کی کوئی بات نہیں</div></div>
+          <div id="lg1" class="logo"></div>
+          <div id="tm">PEST CONTROL · KARACHI</div>
+        </div>
+
+        <div id="s7" class="scn">
+          <div class="mini"></div>
+          <div id="f1" class="feat"><div class="ck">✓</div><div class="tx"><div class="e">Maahir Team</div><div class="u">ماہر ٹیم</div></div></div>
+          <div id="f2" class="feat"><div class="ck">✓</div><div class="tx"><div class="e">Family-Safe Spray</div><div class="u">فیملی کے لیے محفوظ اسپرے</div></div></div>
+          <div id="f3" class="feat"><div class="ck">✓</div><div class="tx"><div class="e">Der-Pa Hal</div><div class="u">دیرپا حل</div></div></div>
+        </div>
+
+        <div id="s8" class="scn">
+          <div class="mini"></div>
+          <div class="tiles">
+            <div id="t1" class="tile"><div class="i">🏠</div><div class="e">GHAR</div><div class="u">گھر</div></div>
+            <div id="t2" class="tile"><div class="i">🏪</div><div class="e">DUKAAN</div><div class="u">دکان</div></div>
+            <div id="t3" class="tile"><div class="i">🏭</div><div class="e">GODAAM</div><div class="u">گودام</div></div>
+          </div>
+          <div id="pl" class="head"><div class="hl" style="font-size: 72px"><span class="w"><span>Hum</span></span> <span class="w"><span>har</span></span> <span class="w hi"><span>jagah</span></span> <span class="w"><span>pahonchte</span></span> <span class="w"><span>hain</span></span></div></div>
+        </div>
+
+        <div id="s9" class="scn">
+          <div class="ink" style="opacity: .78"></div>
+          <div id="lg2" class="logo"></div>
+          <div id="cta"><div class="k">AAJ HI RABTA KAREIN</div><div class="u">آج ہی رابطہ کریں</div></div>
+          <div id="ph"><div class="ic">📞</div><div class="num"><span id="d1">0321</span> <span id="d2">895</span> <span id="d3">8618</span></div></div>
+          <div id="i1" class="info"><b>WhatsApp</b> · Call · <b>www.indusfumigation.com</b></div>
+          <div id="i2" class="info">📍 R-346 Sindhi Muslim Society</div>
+          <div id="nj"><div class="hl"><span class="w"><span>Har</span></span> <span class="w"><span>pareshani</span></span> <span class="w"><span>se</span></span> <span class="w hi"><span>Nijaat</span></span></div><div class="ur">ہر پریشانی سے نجات</div></div>
+        </div>
+
+        <div class="bars" id="bars"><i></i><i></i><i></i></div>
+      </div>
+
+      <audio id="vo" data-start="0.05" data-duration="26.94" src="assets/audio/vo.wav" data-volume="1"></audio>
+      <audio id="x0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.2"></audio>
+      <audio id="x1" data-start="3.05" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="x2" data-start="4.95" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="x3" data-start="7.3" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="x4" data-start="9.4" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.24"></audio>
+      <audio id="x5" data-start="11.2" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.2"></audio>
+      <audio id="x6" data-start="12.4" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.2"></audio>
+      <audio id="k1" data-start="12.65" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.3"></audio>
+      <audio id="k2" data-start="13.4" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.3"></audio>
+      <audio id="k3" data-start="15.15" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.3"></audio>
+      <audio id="x7" data-start="15.95" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.2"></audio>
+      <audio id="p1" data-start="16.15" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.24"></audio>
+      <audio id="p2" data-start="16.7" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.24"></audio>
+      <audio id="p3" data-start="17.65" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.24"></audio>
+      <audio id="x8" data-start="19.45" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.22"></audio>
+      <audio id="k4" data-start="20.47" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.32"></audio>
+      <audio id="k5" data-start="21.35" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.32"></audio>
+      <audio id="k6" data-start="22.19" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.32"></audio>
+      <audio id="x9" data-start="25.7" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.2"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => document.querySelectorAll(s);
+      // word reveal: words slide up from mask; highlight box wipes
+      function words(scope, t, gap = 0.07, instant = false) {
+        const ws = q(scope + " .hl .w > span");
+        if (instant) {
+          tl.set(scope + " .hi", { backgroundSize: "100% 100%", color: "#0e1020" }, 0);
+          tl.set([scope + " .kick", scope + " .ur"], { opacity: 1 }, 0);
+          return;
+        }
+        if (instant) { tl.set(ws, { yPercent: 0 }, 0); } else {
+          tl.fromTo(ws, { yPercent: 110 }, { yPercent: 0, duration: 0.42, ease: "power4.out", stagger: gap }, t);
+        }
+        q(scope + " .hi").forEach((h) => tl.fromTo(h, { backgroundSize: "0% 100%", color: "#ffffff" }, { backgroundSize: "100% 100%", color: "#0e1020", duration: 0.3, ease: "power3.out" }, t + (instant ? 0 : 0.25)));
+        tl.fromTo(scope + " .kick", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", immediateRender: !instant }, instant ? 0 : t - 0.05);
+        tl.fromTo(scope + " .ur", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, t + (instant ? 0.1 : 0.3));
+      }
+      function wipe(t) {
+        tl.fromTo("#bars i", { x: -1400 }, { x: 2200, duration: 0.5, ease: "power3.inOut", stagger: 0.04, immediateRender: false }, t - 0.28);
+      }
+      function badge(scope, t) {
+        tl.fromTo(scope + " .badge", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, t);
+        tl.fromTo(scope + " .badge", { "--x": 0 }, { "--x": 1, duration: 0.2 }, t + 0.45);
+        tl.fromTo(scope + " .chip", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3 }, t);
+      }
+      const show = (s, t) => tl.set(s, { opacity: 1 }, t);
+      const hide = (s, t) => tl.set(s, { opacity: 0 }, t);
+      // punch-ins
+      [["#v1", 0, 3.15], ["#v2", 3.15, 1.9], ["#v3", 5.05, 2.35], ["#v4", 7.4, 2.1], ["#v5", 12.5, 3.55], ["#v6", 16.05, 3.5]].forEach(([v, t, d]) => tl.fromTo(v, { scale: 1.18 }, { scale: 1.02, duration: d, ease: "power2.out" }, t));
+      // S1 (frame-1 visible)
+      words("#s1", 0, 0, true);
+      tl.set("#s1 .chip", { opacity: 1 }, 0); tl.set("#s1 .badge", { scale: 1 }, 0);
+      tl.fromTo("#s1 .badge", { "--x": 0 }, { "--x": 1, duration: 0.2 }, 1.95);
+      tl.fromTo("#s1 .hl", { scale: 1.08 }, { scale: 1, duration: 0.35, ease: "power3.out", transformOrigin: "left center" }, 0);
+      hide("#s1", 3.15);
+      // S2..S4
+      wipe(3.15); show("#s2", 3.15); badge("#s2", 3.25); words("#s2", 3.2); hide("#s2", 5.05);
+      wipe(5.05); show("#s3", 5.05); badge("#s3", 5.15); words("#s3", 5.1); hide("#s3", 7.4);
+      wipe(7.4); show("#s4", 7.4); badge("#s4", 7.5); words("#s4", 7.45); hide("#s4", 9.5);
+      // S5 ghabrane + logo
+      wipe(9.5); show("#s5", 9.5);
+      tl.fromTo("#a1", { rotation: -60, opacity: 0 }, { rotation: -20, opacity: 0.9, duration: 0.8, ease: "power3.out" }, 9.5);
+      tl.fromTo("#a2", { rotation: 50, opacity: 0 }, { rotation: 10, opacity: 0.9, duration: 0.8, ease: "power3.out" }, 9.6);
+      words("#g1", 9.6, 0.08);
+      tl.to("#g1", { y: -380, scale: 0.7, opacity: 0, duration: 0.35, ease: "power3.in" }, 11.0);
+      tl.fromTo("#lg1", { scale: 0.4, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.6)" }, 11.2);
+      tl.fromTo("#tm", { opacity: 0, letterSpacing: "30px" }, { opacity: 1, letterSpacing: "10px", duration: 0.6, ease: "power3.out" }, 11.5);
+      tl.to("#a1", { rotation: 20, duration: 2.5, ease: "none" }, 10.3);
+      hide("#s5", 12.5);
+      // S7 features
+      wipe(12.5); show("#s7", 12.5);
+      tl.fromTo("#s7 .mini", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35 }, 12.55);
+      [["#f1", 12.6], ["#f2", 13.35], ["#f3", 15.1]].forEach(([f, t]) => {
+        tl.fromTo(f, { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, t);
+        tl.fromTo(f + " .ck", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2.4)" }, t + 0.08);
+      });
+      hide("#s7", 16.05);
+      // S8 places
+      wipe(16.05); show("#s8", 16.05);
+      tl.set("#s8 .mini", { opacity: 1 }, 16.05);
+      [["#t1", 16.15], ["#t2", 16.7], ["#t3", 17.65]].forEach(([t0, t]) => tl.fromTo(t0, { opacity: 0, y: 80, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, t));
+      words("#pl", 18.05, 0.06);
+      hide("#s8", 19.55);
+      // S9 end card
+      wipe(19.55); show("#s9", 19.55);
+      tl.fromTo("#lg2", { scale: 0.5, opacity: 0, y: 60 }, { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 19.6);
+      tl.to("#lg2", { y: -12, duration: 1.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 20.2);
+      tl.fromTo("#cta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 19.7);
+      tl.fromTo("#ph", { opacity: 0, scaleX: 0.3 }, { opacity: 1, scaleX: 1, duration: 0.45, ease: "power4.out" }, 20.1);
+      tl.fromTo("#ph .ic", { rotation: -30 }, { rotation: 15, duration: 0.08, yoyo: true, repeat: 9, ease: "none" }, 20.6);
+      [["#d1", 20.45], ["#d2", 21.33], ["#d3", 22.17]].forEach(([d, t]) => tl.fromTo(d, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, t));
+      tl.fromTo("#i1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35 }, 22.6);
+      tl.fromTo("#i2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35 }, 22.8);
+      words("#nj", 23.3, 0.07);
+      tl.fromTo("#ph", { scale: 1 }, { scale: 1.05, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, 25.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

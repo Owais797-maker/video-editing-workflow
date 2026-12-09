@@ -91,6 +91,10 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 **CUSTOMER STICKERS (owner 2026-11-22):** customer photo -> comic sticker + big bubbly text + name, `styles/customer-sticker/style.md`
 (`tools/posts/customer_sticker.py`, card for posts + transparent sticker PNG for video overlays).
 
+**KINETIC-PRO ANIMATION (owner 2026-12-10, loved the Indus Fumigation video):** bring its tight animation touch
+(word mask reveals, wipe-in highlight box, colour-bar transitions, numbered chips, tick rows) into the owner's videos
+too, keeping URDU as the main text: `styles/kinetic-pro/style.md`, master hyperframes/if.
+
 **Owner's working rules (learned the hard way):**
 - Confirm caption WORDING with the owner first (Caption Review page), then do the rest.
   Never guess unclear words; mark them `_` with a note and ask.

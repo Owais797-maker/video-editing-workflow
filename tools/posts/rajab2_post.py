@@ -67,10 +67,30 @@ html=f'''<div id="p"><svg class="sky" viewBox="0 0 1080 1920" width="1080" heigh
 <svg class="lan" viewBox="0 0 60 100"><defs><radialGradient id="lg"><stop offset="0" stop-color="#FFE0A0"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="58" r="30" fill="url(#lg)"/><path d="M22 30 h16 l6 10 v30 l-6 10 h-16 l-6 -10 v-30z" fill="none" stroke="#E8B56A" stroke-width="3"/><rect x="24" y="44" width="12" height="24" rx="6" fill="#FFD68A"/><path d="M30 18 v12" stroke="#E8B56A" stroke-width="3"/></svg>
 <div class="kt"><img src="file://{R}/assets/logos/khyber-traders-wordmark-white-red.png"><div class="ph">0310-2999262</div></div>
 <div class="ft">RAJAB 1448 · DECEMBER 2026</div></div>'''
-NOKT=bool(os.environ.get("NO_KT")); IMAM=bool(os.environ.get("IMAM"))
+NOKT=bool(os.environ.get("NO_KT"))
+if os.environ.get("LIGHT"):
+    css+=f"""
+#p{{background:radial-gradient(ellipse 90% 55% at 50% 42%,#FFFFFF 0%,#FBF7F4 55%,#F1E7E3 100%)}}
+.sky circle[fill="#fff"]{{fill:#C8102E;opacity:.18}}
+.cl{{display:none}}
+.top{{color:#8a7f82}} .top b{{color:#C8102E}}
+.dua{{color:#8E0E22;text-shadow:none}}
+.tr{{color:#1B1B1F;text-shadow:none}} .tr b{{color:#C8102E}}
+.en{{color:#6d6468}}
+.k{{color:#C8102E}}
+.m1 span,.mb span{{background:linear-gradient(180deg,#F0344B,#B00D25);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #6e0715) drop-shadow(0 2px 0 #6e0715) drop-shadow(0 3px 0 #6e0715) drop-shadow(0 4px 0 #6e0715) drop-shadow(0 6px 0 #6e0715) drop-shadow(0 8px 0 #6e0715) drop-shadow(0 20px 22px rgba(176,13,37,.28))}}
+.m2 span{{background:linear-gradient(180deg,#3a3a40,#111114);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 3px 0 #000) drop-shadow(0 4px 0 #000) drop-shadow(0 6px 0 #000) drop-shadow(0 8px 0 #000) drop-shadow(0 20px 22px rgba(0,0,0,.25))}}
+.m3 span{{background:linear-gradient(180deg,#E4E4E8,#B4B4BC);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #6c6c74) drop-shadow(0 2px 0 #6c6c74) drop-shadow(0 3px 0 #6c6c74) drop-shadow(0 4px 0 #6c6c74) drop-shadow(0 6px 0 #6c6c74) drop-shadow(0 8px 0 #6c6c74) drop-shadow(0 20px 22px rgba(0,0,0,.2))}}
+.yr div{{background:#C8102E;border-color:#C8102E;color:#fff;backdrop-filter:none}} .yr b{{color:#fff}}
+.im{{background:#fff;border:2px solid #C8102E;box-shadow:0 14px 34px rgba(176,13,37,.15)}}
+.im .u{{color:#C8102E}} .im .u small{{color:#6d6468}} .im .e{{color:#1B1B1F}} .im .p{{color:#6d6468}} .im .p b{{color:#C8102E}}
+.im .bar{{background:linear-gradient(180deg,transparent,#C8102E,transparent)}}"""
+    html=html.replace('fill="#141019"','fill="#EDE3DF"').replace('fill="#1d1722"','fill="#E2D5D0"').replace('stop-color="#3a2c3c"','stop-color="#FFFFFF"').replace('stop-color="#6b4a4a"','stop-color="#F6ECE8"').replace('fill="#16131c"','fill="#F4ECE9"').replace('stroke="#3b2f3e"','stroke="#d9c9c3"').replace('fill="#FFE3B0" mask','fill="#C8102E" mask').replace('stop-color="#FFD58A" stop-opacity=".35"','stop-color="#C8102E" stop-opacity=".12"').replace('fill="#FFE3C4"','fill="#C8102E"'); IMAM=bool(os.environ.get("IMAM")); WHO=os.environ.get("WHO"); LIGHT=bool(os.environ.get("LIGHT"))
+if WHO:
+    en,ur,ln=WHO.split("|"); html=re.sub(r'<div class="kt">.*?</div></div>\n',f'<div class="im"><div class="r"><div class="e">{en}</div><div class="bar"></div><div class="u"><small>منجانب </small>{ur}</div></div><div class="p">{ln}</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)
 if IMAM: html=re.sub(r'<div class="kt">.*?</div></div>\n','<div class="im"><div class="r"><div class="e">Allama Ayaz Jami</div><div class="bar"></div><div class="u"><small>منجانب </small>علامہ ایاز جامی</div></div><div class="p"><b>IMAM</b> · FAIZAN-E-FAROOQ MASJID · AL HILAL SOCIETY</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)
 if NOKT: html=re.sub(r'<div class="kt">.*?</div></div>\n','',html,flags=re.S)
-name="rajab-1448-imam" if IMAM else ("rajab-1448-night-nokt" if NOKT else "rajab-1448-night")
+name=os.environ.get("OUT") or ("rajab-1448-imam" if IMAM else ("rajab-1448-night-nokt" if NOKT else "rajab-1448-night"))
 out=d/f"{name}.png"; job=d/"job.json"
 job.write_text(json.dumps({"width":1080,"height":1920,"scale":float(os.environ.get("POST_SCALE",3)),"css":css,"fonts":fonts,"states":[{"file":str(out),"html":html}]}))
 subprocess.run(["node",str(R/"tools/htmlcaps/render.js"),str(job)],check=True,capture_output=True)

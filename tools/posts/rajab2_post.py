@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Rajab 1448 night-sky post (dusk sky, mosque arcade, extruded Urdu month names رجب→شعبان→رمضان with a sparkle trail).
+Mood studied from a Dawat-e-Islami Rajab post; own drawing. NO_KT=1 -> without the Khyber Traders bar."""
+import json,os,re,subprocess,random
+from pathlib import Path
+from PIL import Image
+R=Path(__file__).resolve().parents[2]
+F=lambda g: str(next(R.joinpath('fonts').rglob(g)))
+fonts=[{"family":"Noori","path":F("JameelNooriNastaleeq-400.ttf"),"weight":400,"style":"normal"},
+ {"family":"Aslam","path":F("Aslam-400.ttf"),"weight":400,"style":"normal"},
+ {"family":"Amiri","path":F("Amiri-700.ttf"),"weight":700,"style":"normal"},
+ {"family":"Montserrat","path":F("Montserrat-900.ttf"),"weight":900,"style":"normal"},
+ {"family":"Montserrat","path":F("Montserrat-500.ttf"),"weight":500,"style":"normal"}]
+d=R/"Video Edits/Export/rajab-1448"; d.mkdir(parents=True,exist_ok=True)
+rnd=random.Random(7)
+stars="".join(f'<circle cx="{rnd.uniform(0,1080):.0f}" cy="{rnd.uniform(0,1100)**1.0:.0f}" r="{rnd.choice([1,1,1.4,1.8,2.4])}" fill="#fff" opacity="{rnd.uniform(.25,.9):.2f}"/>' for _ in range(170))
+spark="".join(f'<circle cx="{540+70*__import__("math").sin(i/7)+rnd.uniform(-26,26):.0f}" cy="{640+i*8:.0f}" r="{rnd.choice([1.4,2,2.6,3.4])}" fill="#FFE3C4" opacity="{rnd.uniform(.35,1):.2f}"/>' for i in range(110))
+def ext(c1,c2,dark,n=14):   # extruded 3D text shadow
+    sh=",".join(f"0 {i}px 0 {dark}" for i in range(1,n))
+    return f"background:linear-gradient(180deg,{c1},{c2});-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 {dark}) drop-shadow(0 2px 0 {dark}) drop-shadow(0 3px 0 {dark}) drop-shadow(0 4px 0 {dark}) drop-shadow(0 6px 0 {dark}) drop-shadow(0 8px 0 {dark}) drop-shadow(0 22px 26px rgba(0,0,0,.55))"
+arches='<rect x="0" y="1548" width="1080" height="152" fill="#141019"/><rect x="0" y="1540" width="1080" height="14" fill="#1d1722"/>'+"".join(f'<path d="M{x} 1700 V1625 Q{x} 1582 {x+31} 1578 Q{x+62} 1582 {x+62} 1625 V1700 Z" fill="url(#ag)"/>' for x in range(-10,1100,90))
+css=f"""*{{margin:0;padding:0;box-sizing:border-box}}
+#p{{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#07101f 0%,#13213a 30%,#33405e 50%,#8a6f86 66%,#d79a92 76%,#e8b7a2 81%,#2a2230 82%,#16131c 100%)}}
+.sky{{position:absolute;inset:0}}
+.cl{{position:absolute;left:-100px;right:-100px;top:1060px;height:300px;background:radial-gradient(ellipse 40% 30% at 20% 50%,rgba(255,255,255,.12),transparent 70%),radial-gradient(ellipse 45% 26% at 75% 40%,rgba(255,230,220,.14),transparent 70%);filter:blur(10px)}}
+.top{{position:absolute;top:96px;left:0;right:0;text-align:center;font:500 20px Montserrat;letter-spacing:8px;color:#c9b9d8}} .top b{{font-weight:900;color:#FFD9A8}}
+.dua{{position:absolute;top:140px;left:40px;right:40px;text-align:center;direction:rtl;font:700 50px/1.9 Amiri;color:#F6D48A;text-shadow:0 0 18px rgba(246,212,138,.35)}}
+.tr{{position:absolute;top:262px;left:60px;right:60px;text-align:center;direction:rtl;font:52px/1.65 Noori;color:#f3eef8;text-shadow:0 4px 14px rgba(0,0,0,.5)}} .tr b{{font-weight:400;color:#FFD9A8}}
+.ref{{position:absolute;top:500px;left:0;right:0;text-align:center;direction:rtl;font:28px/1.4 Noori;color:#a99bbd}}
+.m{{position:absolute;left:0;right:0;text-align:center;direction:rtl;font-family:Aslam;line-height:1.2}}
+.m1{{top:500px;font-size:300px}} .m1 span{{{ext('#FFE7D6','#F0A98C','#8c4a3c')}}}
+.k{{position:absolute;top:590px;left:640px;direction:rtl;font:44px Noori;color:#FFD9A8}}
+.mb{{position:absolute;top:790px;left:0;right:0;text-align:center;direction:rtl;font:150px/1.2 Aslam}} .mb span{{{ext('#FFF4EA','#F4C9A6','#9a6650')}}}
+.m2{{top:990px;font-size:190px}} .m2 span{{{ext('#ffffff','#E5E2EE','#8f8aa6')}}}
+.m3{{top:1210px;font-size:150px}} .m3 span{{{ext('#E9F1FA','#B9C8DA','#5d6c86')}}}
+.yr{{position:absolute;top:1430px;left:0;right:0;display:flex;justify-content:center}}
+.yr div{{direction:rtl;font:44px/1.3 Noori;color:#fff;background:rgba(10,12,24,.55);border:2px solid #FFD9A8;border-radius:50px;padding:10px 34px 4px;backdrop-filter:blur(6px)}} .yr b{{font:900 40px Montserrat;color:#FFD9A8;padding:0 8px}}
+.lan{{position:absolute;left:510px;top:1600px;width:60px}}
+.kt{{position:absolute;left:44px;right:44px;top:1745px;height:118px;border-radius:60px;background:rgba(18,16,26,.92);border:1.5px solid rgba(255,217,168,.4);display:flex;align-items:center;padding:0 26px 0 22px;gap:20px;box-shadow:0 14px 30px rgba(0,0,0,.35)}}
+.kt img{{height:74px;margin-left:20px}} .kt .ph{{margin-left:auto;display:flex;align-items:center;background:#FFD400;color:#1B1B1F;border-radius:40px;padding:14px 24px;font:900 32px Montserrat}}
+.ft{{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:500 15px Montserrat;letter-spacing:6px;color:#9a8fae}}"""
+html=f'''<div id="p"><svg class="sky" viewBox="0 0 1080 1920" width="1080" height="1920"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c3c"/><stop offset="1" stop-color="#6b4a4a"/></linearGradient></defs>{stars}
+<radialGradient id="mg"><stop offset="0" stop-color="#FFD58A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient><circle cx="540" cy="520" r="150" fill="url(#mg)"/><mask id="cm"><rect width="1080" height="1920" fill="#fff"/><circle cx="566" cy="500" r="58" fill="#000"/></mask><circle cx="540" cy="520" r="62" fill="#FFE3B0" mask="url(#cm)"/>{spark}
+<rect x="0" y="1700" width="1080" height="220" fill="#16131c"/>{arches}
+<path d="M0 1700 H1080" stroke="#3b2f3e" stroke-width="3"/>
+<ellipse cx="540" cy="1712" rx="300" ry="26" fill="#FFB86B" opacity=".16"/></svg>
+<div class="cl"></div>
+<div class="top"><b>RAJAB UL MURAJJAB</b> · 1448 AH</div>
+<div class="dua">اَللّٰهُمَّ بَارِكْ لَنَا فِيْ رَجَبٍ وَّشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ</div>
+<div class="tr">اے اللہ! ہمارے لیے <b>رجب</b> اور <b>شعبان</b> میں برکت عطا فرما<br>اور ہمیں <b>رمضان</b> تک پہنچا</div>
+<div class="m m1"><span>رجب</span></div>
+<div class="mb"><span>مبارک</span></div>
+<div class="m m2"><span>شعبان</span></div>
+<div class="m m3"><span>رمضان</span></div>
+<div class="yr"><div><b>1448</b> ہجری کا چاند مبارک</div></div>
+<svg class="lan" viewBox="0 0 60 100"><defs><radialGradient id="lg"><stop offset="0" stop-color="#FFE0A0"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="58" r="30" fill="url(#lg)"/><path d="M22 30 h16 l6 10 v30 l-6 10 h-16 l-6 -10 v-30z" fill="none" stroke="#E8B56A" stroke-width="3"/><rect x="24" y="44" width="12" height="24" rx="6" fill="#FFD68A"/><path d="M30 18 v12" stroke="#E8B56A" stroke-width="3"/></svg>
+<div class="kt"><img src="file://{R}/assets/logos/khyber-traders-wordmark-white-red.png"><div class="ph">0310-2999262</div></div>
+<div class="ft">RAJAB 1448 · DECEMBER 2026</div></div>'''
+NOKT=bool(os.environ.get("NO_KT"))
+if NOKT: html=re.sub(r'<div class="kt">.*?</div></div>\n','',html,flags=re.S)
+name="rajab-1448-night-nokt" if NOKT else "rajab-1448-night"
+out=d/f"{name}.png"; job=d/"job.json"
+job.write_text(json.dumps({"width":1080,"height":1920,"scale":float(os.environ.get("POST_SCALE",3)),"css":css,"fonts":fonts,"states":[{"file":str(out),"html":html}]}))
+subprocess.run(["node",str(R/"tools/htmlcaps/render.js"),str(job)],check=True,capture_output=True)
+job.unlink(); (d/"page.html").unlink(missing_ok=True)
+Image.open(out).convert("RGB").save(d/f"{name}.jpg",quality=95); out.unlink(); print(d/f"{name}.jpg")

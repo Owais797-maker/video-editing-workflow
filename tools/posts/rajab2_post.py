@@ -11,6 +11,7 @@ fonts=[{"family":"Noori","path":F("JameelNooriNastaleeq-400.ttf"),"weight":400,"
  {"family":"Lalezar","path":F("Lalezar-400.ttf"),"weight":400,"style":"normal"},
  {"family":"Cinzel","path":F("Cinzel-700.ttf"),"weight":700,"style":"normal"},
  {"family":"Playfair","path":F("PlayfairDisplay-600i.ttf"),"weight":600,"style":"italic"},
+ {"family":"Sig","path":F("GreatVibes-400.ttf"),"weight":400,"style":"normal"},
  {"family":"Amiri","path":F("Amiri-700.ttf"),"weight":700,"style":"normal"},
  {"family":"Montserrat","path":F("Montserrat-900.ttf"),"weight":900,"style":"normal"},
  {"family":"Montserrat","path":F("Montserrat-500.ttf"),"weight":500,"style":"normal"}]
@@ -104,6 +105,14 @@ if os.environ.get("ENH"):
 .dv2{{position:absolute;top:1396px;left:50%;width:420px;margin-left:-210px;height:22px;display:flex;align-items:center;gap:12px}}
 .dv2 i{{flex:1;height:2px;background:linear-gradient(90deg,transparent,#C8102E)}} .dv2 i:last-child{{background:linear-gradient(90deg,#C8102E,transparent)}} .dv2 b{{width:14px;height:14px;background:#E8B400;transform:rotate(45deg)}}"""
     html=html.replace('<div class="cl"></div>','<div class="cl"></div><div class="glow"></div><div class="frame"></div><div class="frame2"></div><svg class="orn" style="left:62px;top:62px" viewBox="0 0 86 86"><g fill="none" stroke="#C8102E" stroke-width="2.4"><rect x="23" y="23" width="40" height="40"/><rect x="23" y="23" width="40" height="40" transform="rotate(45 43 43)"/></g><circle cx="43" cy="43" r="9" fill="#E8B400"/></svg><svg class="orn" style="right:62px;top:62px" viewBox="0 0 86 86"><g fill="none" stroke="#C8102E" stroke-width="2.4"><rect x="23" y="23" width="40" height="40"/><rect x="23" y="23" width="40" height="40" transform="rotate(45 43 43)"/></g><circle cx="43" cy="43" r="9" fill="#E8B400"/></svg><svg class="orn" style="left:62px;top:1420px" viewBox="0 0 86 86"><g fill="none" stroke="#C8102E" stroke-width="2.4"><rect x="23" y="23" width="40" height="40"/><rect x="23" y="23" width="40" height="40" transform="rotate(45 43 43)"/></g><circle cx="43" cy="43" r="9" fill="#E8B400"/></svg><svg class="orn" style="right:62px;top:1420px" viewBox="0 0 86 86"><g fill="none" stroke="#C8102E" stroke-width="2.4"><rect x="23" y="23" width="40" height="40"/><rect x="23" y="23" width="40" height="40" transform="rotate(45 43 43)"/></g><circle cx="43" cy="43" r="9" fill="#E8B400"/></svg>',1).replace('<div class="yr">','<div class="dv2"><i></i><b></b><i></i></div><div class="yr">',1)
+SIG=os.environ.get("SIG")
+if SIG:
+    n,c=SIG.split("|"); css+=f"""
+.sig{{position:absolute;top:1580px;left:0;right:0;text-align:center}}
+.sig .n{{font:104px/1.1 Sig;color:#1B1B1F}}
+.sig .c{{margin-top:6px;font:700 22px Cinzel;letter-spacing:9px;color:#C8102E}}
+.sig .ln{{width:260px;height:2px;margin:6px auto 0;background:linear-gradient(90deg,transparent,#E8B400,transparent)}}"""
+    html=re.sub(r'<div class="kt">.*?</div></div>\n','',html,flags=re.S); html=re.sub(r'<rect x="0" y="1700"[^>]*/>','',html); css+='.frame{{inset:34px}} .frame2{{inset:48px}}'.replace('{{','{').replace('}}','}'); html=re.sub(r'<rect x="0" y="1548".*?<path d="M0 1700 H1080"[^>]*/>','',html,flags=re.S); html=re.sub(r'<svg class="lan".*?</svg>','',html,flags=re.S); html=re.sub(r'<ellipse cx="540" cy="1712"[^>]*/>','',html); html=re.sub(r'<div class="ft">.*?</div>',f'<div class="sig"><div class="n">{n}</div><div class="ln"></div><div class="c">{c}</div></div>',html)
 IMAM=bool(os.environ.get("IMAM")); WHO=os.environ.get("WHO"); LIGHT=bool(os.environ.get("LIGHT"))
 if WHO:
     en,ur,ln=WHO.split("|"); html=re.sub(r'<div class="kt">.*?</div></div>\n',f'<div class="im"><div class="r"><div class="e">{en}</div><div class="bar"></div><div class="u"><small>منجانب </small>{ur}</div></div><div class="p">{ln}</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)

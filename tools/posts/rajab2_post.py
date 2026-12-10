@@ -8,6 +8,7 @@ R=Path(__file__).resolve().parents[2]
 F=lambda g: str(next(R.joinpath('fonts').rglob(g)))
 fonts=[{"family":"Noori","path":F("JameelNooriNastaleeq-400.ttf"),"weight":400,"style":"normal"},
  {"family":"Aslam","path":F("Aslam-400.ttf"),"weight":400,"style":"normal"},
+ {"family":"Lalezar","path":F("Lalezar-400.ttf"),"weight":400,"style":"normal"},
  {"family":"Amiri","path":F("Amiri-700.ttf"),"weight":700,"style":"normal"},
  {"family":"Montserrat","path":F("Montserrat-900.ttf"),"weight":900,"style":"normal"},
  {"family":"Montserrat","path":F("Montserrat-500.ttf"),"weight":500,"style":"normal"}]
@@ -27,12 +28,12 @@ css=f"""*{{margin:0;padding:0;box-sizing:border-box}}
 .dua{{position:absolute;top:140px;left:40px;right:40px;text-align:center;direction:rtl;font:700 50px/1.9 Amiri;color:#F6D48A;text-shadow:0 0 18px rgba(246,212,138,.35)}}
 .tr{{position:absolute;top:262px;left:60px;right:60px;text-align:center;direction:rtl;font:52px/1.65 Noori;color:#f3eef8;text-shadow:0 4px 14px rgba(0,0,0,.5)}} .tr b{{font-weight:400;color:#FFD9A8}}
 .ref{{position:absolute;top:500px;left:0;right:0;text-align:center;direction:rtl;font:28px/1.4 Noori;color:#a99bbd}}
-.m{{position:absolute;left:0;right:0;text-align:center;direction:rtl;font-family:Aslam;line-height:1.2}}
-.m1{{top:500px;font-size:300px}} .m1 span{{{ext('#FFE7D6','#F0A98C','#8c4a3c')}}}
-.k{{position:absolute;top:590px;left:640px;direction:rtl;font:44px Noori;color:#FFD9A8}}
-.mb{{position:absolute;top:790px;left:0;right:0;text-align:center;direction:rtl;font:150px/1.2 Aslam}} .mb span{{{ext('#FFF4EA','#F4C9A6','#9a6650')}}}
-.m2{{top:990px;font-size:190px}} .m2 span{{{ext('#ffffff','#E5E2EE','#8f8aa6')}}}
-.m3{{top:1210px;font-size:150px}} .m3 span{{{ext('#E9F1FA','#B9C8DA','#5d6c86')}}}
+.m{{position:absolute;left:0;right:0;text-align:center;direction:rtl;font-family:Lalezar;line-height:1.3}}
+.m1{{top:470px;font-size:290px}} .m1 span{{{ext('#FFE7D6','#F0A98C','#8c4a3c')}}}
+.k{{position:absolute;top:560px;left:650px;direction:rtl;font:44px Noori;color:#FFD9A8}}
+.mb{{position:absolute;top:820px;left:0;right:0;text-align:center;direction:rtl;font:130px/1.3 Lalezar}} .mb span{{{ext('#FFF4EA','#F4C9A6','#9a6650')}}}
+.m2{{top:1020px;font-size:165px}} .m2 span{{{ext('#ffffff','#E5E2EE','#8f8aa6')}}}
+.m3{{top:1225px;font-size:135px}} .m3 span{{{ext('#E9F1FA','#B9C8DA','#5d6c86')}}}
 .yr{{position:absolute;top:1430px;left:0;right:0;display:flex;justify-content:center}}
 .yr div{{direction:rtl;font:44px/1.3 Noori;color:#fff;background:rgba(10,12,24,.55);border:2px solid #FFD9A8;border-radius:50px;padding:10px 34px 4px;backdrop-filter:blur(6px)}} .yr b{{font:900 40px Montserrat;color:#FFD9A8;padding:0 8px}}
 .lan{{position:absolute;left:510px;top:1600px;width:60px}}
@@ -48,7 +49,7 @@ html=f'''<div id="p"><svg class="sky" viewBox="0 0 1080 1920" width="1080" heigh
 <div class="top"><b>RAJAB UL MURAJJAB</b> · 1448 AH</div>
 <div class="dua">اَللّٰهُمَّ بَارِكْ لَنَا فِيْ رَجَبٍ وَّشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ</div>
 <div class="tr">اے اللہ! ہمارے لیے <b>رجب</b> اور <b>شعبان</b> میں برکت عطا فرما<br>اور ہمیں <b>رمضان</b> تک پہنچا</div>
-<div class="m m1"><span>رجب</span></div>
+<div class="k">شریف کا مہینا</div><div class="m m1"><span>رجب</span></div>
 <div class="mb"><span>مبارک</span></div>
 <div class="m m2"><span>شعبان</span></div>
 <div class="m m3"><span>رمضان</span></div>

@@ -95,6 +95,15 @@ if os.environ.get("YELLOW"):
 .im .r{{gap:20px}} .im .e{{color:#fff;font-size:36px}} .im .u{{color:#FFD21F;font-size:50px}} .im .u small{{color:#ffe9a0}} .im .p{{color:#ffe9a0}} .im .p b{{color:#fff}}
 .im .bar{{background:linear-gradient(180deg,transparent,#FFD21F,transparent)}}"""
     html=html.replace('fill="#C8102E" mask','fill="#F2B400" mask')
+if os.environ.get("ENH"):
+    css+=f"""
+.frame{{position:absolute;inset:34px 34px 232px;border:3px solid #C8102E;border-radius:28px;pointer-events:none}}
+.frame2{{position:absolute;inset:48px 48px 246px;border:1.5px solid #E8B400;border-radius:20px;pointer-events:none}}
+.orn{{position:absolute;width:86px;height:86px}}
+.glow{{position:absolute;left:190px;top:560px;width:700px;height:560px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,210,31,.28),rgba(255,210,31,0) 70%)}}
+.dv2{{position:absolute;top:1396px;left:50%;width:420px;margin-left:-210px;height:22px;display:flex;align-items:center;gap:12px}}
+.dv2 i{{flex:1;height:2px;background:linear-gradient(90deg,transparent,#C8102E)}} .dv2 i:last-child{{background:linear-gradient(90deg,#C8102E,transparent)}} .dv2 b{{width:14px;height:14px;background:#E8B400;transform:rotate(45deg)}}"""
+    html=html.replace('<div class="cl"></div>','<div class="cl"></div><div class="glow"></div><div class="frame"></div><div class="frame2"></div><svg class="orn" style="left:62px;top:62px" viewBox="0 0 86 86"><g fill="none" stroke="#C8102E" stroke-width="2.4"><rect x="23" y="23" width="40" height="40"/><rect x="23" y="23" width="40" height="40" transform="rotate(45 43 43)"/></g><circle cx="43" cy="43" r="9" fill="#E8B400"/></svg><svg class="orn" style="right:62px;top:62px" viewBox="0 0 86 86"><g fill="none" stroke="#C8102E" stroke-width="2.4"><rect x="23" y="23" width="40" height="40"/><rect x="23" y="23" width="40" height="40" transform="rotate(45 43 43)"/></g><circle cx="43" cy="43" r="9" fill="#E8B400"/></svg><svg class="orn" style="left:62px;top:1420px" viewBox="0 0 86 86"><g fill="none" stroke="#C8102E" stroke-width="2.4"><rect x="23" y="23" width="40" height="40"/><rect x="23" y="23" width="40" height="40" transform="rotate(45 43 43)"/></g><circle cx="43" cy="43" r="9" fill="#E8B400"/></svg><svg class="orn" style="right:62px;top:1420px" viewBox="0 0 86 86"><g fill="none" stroke="#C8102E" stroke-width="2.4"><rect x="23" y="23" width="40" height="40"/><rect x="23" y="23" width="40" height="40" transform="rotate(45 43 43)"/></g><circle cx="43" cy="43" r="9" fill="#E8B400"/></svg>',1).replace('<div class="yr">','<div class="dv2"><i></i><b></b><i></i></div><div class="yr">',1)
 IMAM=bool(os.environ.get("IMAM")); WHO=os.environ.get("WHO"); LIGHT=bool(os.environ.get("LIGHT"))
 if WHO:
     en,ur,ln=WHO.split("|"); html=re.sub(r'<div class="kt">.*?</div></div>\n',f'<div class="im"><div class="r"><div class="e">{en}</div><div class="bar"></div><div class="u"><small>منجانب </small>{ur}</div></div><div class="p">{ln}</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)

@@ -86,6 +86,15 @@ if os.environ.get("LIGHT"):
 .im .u{{color:#C8102E}} .im .u small{{color:#6d6468}} .im .e{{color:#1B1B1F}} .im .p{{color:#6d6468}} .im .p b{{color:#C8102E}}
 .im .bar{{background:linear-gradient(180deg,transparent,#C8102E,transparent)}}"""
     html=html.replace('fill="#141019"','fill="#EDE3DF"').replace('fill="#1d1722"','fill="#E2D5D0"').replace('stop-color="#3a2c3c"','stop-color="#FFFFFF"').replace('stop-color="#6b4a4a"','stop-color="#F6ECE8"').replace('fill="#16131c"','fill="#F4ECE9"').replace('stroke="#3b2f3e"','stroke="#d9c9c3"').replace('fill="#FFE3B0" mask','fill="#C8102E" mask').replace('stop-color="#FFD58A" stop-opacity=".35"','stop-color="#C8102E" stop-opacity=".12"').replace('fill="#FFE3C4"','fill="#C8102E"')
+if os.environ.get("YELLOW"):
+    css+=f"""
+.m2 span{{background:linear-gradient(180deg,#FFE066,#F2A900);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #9a6400) drop-shadow(0 2px 0 #9a6400) drop-shadow(0 3px 0 #9a6400) drop-shadow(0 4px 0 #9a6400) drop-shadow(0 6px 0 #9a6400) drop-shadow(0 8px 0 #9a6400) drop-shadow(0 20px 22px rgba(242,169,0,.3))}}
+.yr div{{background:#FFD21F;border-color:#FFD21F;color:#1B1B1F}} .yr b{{color:#C8102E}}
+.top b{{color:#C8102E}} .k{{color:#E0A100}}
+.im{{background:linear-gradient(135deg,#D3132F,#A80C22);border:3px solid #FFD21F;flex-direction:column}}
+.im .r{{gap:20px}} .im .e{{color:#fff;font-size:36px}} .im .u{{color:#FFD21F;font-size:50px}} .im .u small{{color:#ffe9a0}} .im .p{{color:#ffe9a0}} .im .p b{{color:#fff}}
+.im .bar{{background:linear-gradient(180deg,transparent,#FFD21F,transparent)}}"""
+    html=html.replace('fill="#C8102E" mask','fill="#F2B400" mask')
 IMAM=bool(os.environ.get("IMAM")); WHO=os.environ.get("WHO"); LIGHT=bool(os.environ.get("LIGHT"))
 if WHO:
     en,ur,ln=WHO.split("|"); html=re.sub(r'<div class="kt">.*?</div></div>\n',f'<div class="im"><div class="r"><div class="e">{en}</div><div class="bar"></div><div class="u"><small>منجانب </small>{ur}</div></div><div class="p">{ln}</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)

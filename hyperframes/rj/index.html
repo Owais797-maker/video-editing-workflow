@@ -32,6 +32,11 @@
       .chip em { font: 700 44px Cinzel; font-style: normal; color: #1b1420; background: #FFD9A8; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
       .dua { font: 700 54px/1.8 Amiri; color: #F6D48A; text-shadow: 0 0 18px rgba(246,212,138,.35); }
       .sweep { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,226,180,.55) 50%, transparent 70%); transform: translateX(-120%); }
+          @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      #cr { position: absolute; left: 40px; right: 40px; top: 1540px; text-align: center; direction: rtl; }
+      #cr .t { display: inline-block; font: 44px/1.5 Noori; color: #fff; background: #12204a; border: 3px solid #fff; border-radius: 18px; padding: 6px 30px 0; box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+      #cr .n { position: relative; display: inline-block; margin-top: 6px; font: 68px/1.4 Aslam; color: #fff; -webkit-text-stroke: 11px #12204a; paint-order: stroke fill; filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); white-space: nowrap; }
+      #cr .n small { position: absolute; right: 150px; top: -10px; font: 26px/1 Noori; -webkit-text-stroke: 6px #12204a; }
     </style>
   </head>
   <body>
@@ -70,6 +75,7 @@
           <div class="c" style="top:1180px" id="du"><div class="dua">اَللّٰهُمَّ بَارِكْ لَنَا فِيْ رَجَبٍ وَّشَعْبَانَ</div></div>
         </div>
         <div class="sweep"></div>
+        <div id="cr"><div class="t">طالبِ دعا</div><div class="n"><small>ابوحنظلہ</small>سید فرحان فضیلت شاہ کاظمی مشہدی</div></div>
       </div>
       <audio id="vo" data-start="0" data-duration="30.14" src="assets/audio/vo.wav" data-volume="1"></audio>
       <audio id="f1" data-start="3.7" data-duration="0.5" src="assets/audio/swish.wav" data-volume="0.12"></audio>
@@ -113,6 +119,7 @@
       cut("#s4", "#s5", 27.6); words("#s5 .c:first-child", 27.65); pop("#eh", 27.95); words("#s5 .c:nth-child(3)", 28.4);
       tl.fromTo("#du", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 28.8);
       tl.set("#nr", { opacity: 0 }, 0);
+      tl.fromTo("#cr", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.6);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>

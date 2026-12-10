@@ -108,11 +108,12 @@ if os.environ.get("ENH"):
 SIG=os.environ.get("SIG")
 if SIG:
     n,c=SIG.split("|"); css+=f"""
-.sig{{position:absolute;top:1580px;left:0;right:0;text-align:center}}
+.sig{{position:absolute;top:1545px;left:0;right:0;text-align:center}}
 .sig .n{{font:104px/1.1 Sig;color:#1B1B1F}}
 .sig .c{{margin-top:6px;font:700 22px Cinzel;letter-spacing:9px;color:#C8102E}}
+.note{{position:absolute;top:1765px;left:80px;right:80px;text-align:center}} .note .u{{direction:rtl;font:44px/1.6 Noori;color:#1B1B1F}} .note .u b{{font-weight:400;color:#C8102E}} .note .e{{font:italic 600 24px Playfair;color:#6d6468}}
 .sig .ln{{width:260px;height:2px;margin:6px auto 0;background:linear-gradient(90deg,transparent,#E8B400,transparent)}}"""
-    html=re.sub(r'<div class="kt">.*?</div></div>\n','',html,flags=re.S); html=re.sub(r'<rect x="0" y="1700"[^>]*/>','',html); css+='.frame{{inset:34px}} .frame2{{inset:48px}}'.replace('{{','{').replace('}}','}'); html=re.sub(r'<rect x="0" y="1548".*?<path d="M0 1700 H1080"[^>]*/>','',html,flags=re.S); html=re.sub(r'<svg class="lan".*?</svg>','',html,flags=re.S); html=re.sub(r'<ellipse cx="540" cy="1712"[^>]*/>','',html); html=re.sub(r'<div class="ft">.*?</div>',f'<div class="sig"><div class="n">{n}</div><div class="ln"></div><div class="c">{c}</div></div>',html)
+    html=re.sub(r'<div class="kt">.*?</div></div>\n','',html,flags=re.S); html=re.sub(r'<rect x="0" y="1700"[^>]*/>','',html); css+='.frame{{inset:34px}} .frame2{{inset:48px}}'.replace('{{','{').replace('}}','}'); html=re.sub(r'<rect x="0" y="1548".*?<path d="M0 1700 H1080"[^>]*/>','',html,flags=re.S); html=re.sub(r'<svg class="lan".*?</svg>','',html,flags=re.S); html=re.sub(r'<ellipse cx="540" cy="1712"[^>]*/>','',html); html=re.sub(r'<div class="ft">.*?</div>',f'<div class="sig"><div class="n">{n}</div><div class="ln"></div><div class="c">{c}</div></div>'+(f'<div class="note"><div class="u">آج رجب کی <b>چاند رات</b> ہے، <b>سورۂ ملک</b> کی تلاوت کرنا نہ بھولیں</div><div class="e">Tonight is the moon night, do not forget to recite Surah Al-Mulk.</div></div>' if os.environ.get('MULK') else ''),html)
 IMAM=bool(os.environ.get("IMAM")); WHO=os.environ.get("WHO"); LIGHT=bool(os.environ.get("LIGHT"))
 if WHO:
     en,ur,ln=WHO.split("|"); html=re.sub(r'<div class="kt">.*?</div></div>\n',f'<div class="im"><div class="r"><div class="e">{en}</div><div class="bar"></div><div class="u"><small>منجانب </small>{ur}</div></div><div class="p">{ln}</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)

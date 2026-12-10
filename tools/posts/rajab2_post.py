@@ -9,6 +9,8 @@ F=lambda g: str(next(R.joinpath('fonts').rglob(g)))
 fonts=[{"family":"Noori","path":F("JameelNooriNastaleeq-400.ttf"),"weight":400,"style":"normal"},
  {"family":"Aslam","path":F("Aslam-400.ttf"),"weight":400,"style":"normal"},
  {"family":"Lalezar","path":F("Lalezar-400.ttf"),"weight":400,"style":"normal"},
+ {"family":"Cinzel","path":F("Cinzel-700.ttf"),"weight":700,"style":"normal"},
+ {"family":"Playfair","path":F("PlayfairDisplay-600i.ttf"),"weight":600,"style":"italic"},
  {"family":"Amiri","path":F("Amiri-700.ttf"),"weight":700,"style":"normal"},
  {"family":"Montserrat","path":F("Montserrat-900.ttf"),"weight":900,"style":"normal"},
  {"family":"Montserrat","path":F("Montserrat-500.ttf"),"weight":500,"style":"normal"}]
@@ -24,14 +26,15 @@ css=f"""*{{margin:0;padding:0;box-sizing:border-box}}
 #p{{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#07101f 0%,#13213a 30%,#33405e 50%,#8a6f86 66%,#d79a92 76%,#e8b7a2 81%,#2a2230 82%,#16131c 100%)}}
 .sky{{position:absolute;inset:0}}
 .cl{{position:absolute;left:-100px;right:-100px;top:1060px;height:300px;background:radial-gradient(ellipse 40% 30% at 20% 50%,rgba(255,255,255,.12),transparent 70%),radial-gradient(ellipse 45% 26% at 75% 40%,rgba(255,230,220,.14),transparent 70%);filter:blur(10px)}}
-.top{{position:absolute;top:96px;left:0;right:0;text-align:center;font:500 20px Montserrat;letter-spacing:8px;color:#c9b9d8}} .top b{{font-weight:900;color:#FFD9A8}}
+.top{{position:absolute;top:92px;left:0;right:0;text-align:center;font:700 24px Cinzel;letter-spacing:7px;color:#c9b9d8}} .top b{{font-weight:700;color:#FFD9A8}}
 .dua{{position:absolute;top:140px;left:40px;right:40px;text-align:center;direction:rtl;font:700 50px/1.9 Amiri;color:#F6D48A;text-shadow:0 0 18px rgba(246,212,138,.35)}}
 .tr{{position:absolute;top:262px;left:60px;right:60px;text-align:center;direction:rtl;font:52px/1.65 Noori;color:#f3eef8;text-shadow:0 4px 14px rgba(0,0,0,.5)}} .tr b{{font-weight:400;color:#FFD9A8}}
+.en{{position:absolute;top:448px;left:60px;right:60px;text-align:center;font:italic 600 27px/1.4 Playfair;color:#cfc2e0;letter-spacing:.3px}}
 .ref{{position:absolute;top:500px;left:0;right:0;text-align:center;direction:rtl;font:28px/1.4 Noori;color:#a99bbd}}
 .m{{position:absolute;left:0;right:0;text-align:center;direction:rtl;font-family:Lalezar;line-height:1.3}}
-.m1{{top:470px;font-size:290px}} .m1 span{{{ext('#FFE7D6','#F0A98C','#8c4a3c')}}}
-.k{{position:absolute;top:560px;left:650px;direction:rtl;font:44px Noori;color:#FFD9A8}}
-.mb{{position:absolute;top:820px;left:0;right:0;text-align:center;direction:rtl;font:130px/1.3 Lalezar}} .mb span{{{ext('#FFF4EA','#F4C9A6','#9a6650')}}}
+.m1{{top:530px;font-size:270px}} .m1 span{{{ext('#FFE7D6','#F0A98C','#8c4a3c')}}}
+.k{{position:absolute;top:630px;left:650px;direction:rtl;font:44px Noori;color:#FFD9A8}}
+.mb{{position:absolute;top:845px;left:0;right:0;text-align:center;direction:rtl;font:130px/1.3 Lalezar}} .mb span{{{ext('#FFF4EA','#F4C9A6','#9a6650')}}}
 .m2{{top:1020px;font-size:165px}} .m2 span{{{ext('#ffffff','#E5E2EE','#8f8aa6')}}}
 .m3{{top:1225px;font-size:135px}} .m3 span{{{ext('#E9F1FA','#B9C8DA','#5d6c86')}}}
 .yr{{position:absolute;top:1430px;left:0;right:0;display:flex;justify-content:center}}
@@ -39,9 +42,15 @@ css=f"""*{{margin:0;padding:0;box-sizing:border-box}}
 .lan{{position:absolute;left:510px;top:1600px;width:60px}}
 .kt{{position:absolute;left:44px;right:44px;top:1745px;height:118px;border-radius:60px;background:rgba(18,16,26,.92);border:1.5px solid rgba(255,217,168,.4);display:flex;align-items:center;padding:0 26px 0 22px;gap:20px;box-shadow:0 14px 30px rgba(0,0,0,.35)}}
 .kt img{{height:74px;margin-left:20px}} .kt .ph{{margin-left:auto;display:flex;align-items:center;background:#FFD400;color:#1B1B1F;border-radius:40px;padding:14px 24px;font:900 32px Montserrat}}
+.im{{position:absolute;left:44px;right:44px;top:1722px;height:160px;border-radius:34px;background:linear-gradient(180deg,rgba(28,22,36,.94),rgba(14,11,20,.96));border:2px solid rgba(255,217,168,.55);box-shadow:0 14px 34px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}}
+.im .r{{display:flex;align-items:center;gap:26px}}
+.im .u{{direction:rtl;font:58px/1.3 Noori;color:#FFD9A8;padding-top:8px}} .im .u small{{font-size:34px;color:#cfc2e0}}
+.im .bar{{width:2px;height:58px;background:linear-gradient(180deg,transparent,#FFD9A8,transparent)}}
+.im .e{{font:italic 600 42px Playfair;color:#fff}}
+.im .p{{font:700 19px Cinzel;letter-spacing:5px;color:#cfc2e0}} .im .p b{{color:#FFD9A8;font-weight:700}}
 .ft{{position:absolute;bottom:24px;left:0;right:0;text-align:center;font:500 15px Montserrat;letter-spacing:6px;color:#9a8fae}}"""
 html=f'''<div id="p"><svg class="sky" viewBox="0 0 1080 1920" width="1080" height="1920"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c3c"/><stop offset="1" stop-color="#6b4a4a"/></linearGradient></defs>{stars}
-<radialGradient id="mg"><stop offset="0" stop-color="#FFD58A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient><circle cx="540" cy="520" r="150" fill="url(#mg)"/><mask id="cm"><rect width="1080" height="1920" fill="#fff"/><circle cx="566" cy="500" r="58" fill="#000"/></mask><circle cx="540" cy="520" r="62" fill="#FFE3B0" mask="url(#cm)"/>{spark}
+<radialGradient id="mg"><stop offset="0" stop-color="#FFD58A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient><circle cx="540" cy="560" r="110" fill="url(#mg)"/><mask id="cm"><rect width="1080" height="1920" fill="#fff"/><circle cx="559" cy="546" r="41" fill="#000"/></mask><circle cx="540" cy="560" r="44" fill="#FFE3B0" mask="url(#cm)"/>{spark}
 <rect x="0" y="1700" width="1080" height="220" fill="#16131c"/>{arches}
 <path d="M0 1700 H1080" stroke="#3b2f3e" stroke-width="3"/>
 <ellipse cx="540" cy="1712" rx="300" ry="26" fill="#FFB86B" opacity=".16"/></svg>
@@ -49,7 +58,8 @@ html=f'''<div id="p"><svg class="sky" viewBox="0 0 1080 1920" width="1080" heigh
 <div class="top"><b>RAJAB UL MURAJJAB</b> · 1448 AH</div>
 <div class="dua">اَللّٰهُمَّ بَارِكْ لَنَا فِيْ رَجَبٍ وَّشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ</div>
 <div class="tr">اے اللہ! ہمارے لیے <b>رجب</b> اور <b>شعبان</b> میں برکت عطا فرما<br>اور ہمیں <b>رمضان</b> تک پہنچا</div>
-<div class="k">شریف کا مہینا</div><div class="m m1"><span>رجب</span></div>
+<div class="k">شریف کا مہینا</div><div class="en">“O Allah, bless us in Rajab and Sha‘ban, and let us reach Ramadan.”</div>
+<div class="m m1"><span>رجب</span></div>
 <div class="mb"><span>مبارک</span></div>
 <div class="m m2"><span>شعبان</span></div>
 <div class="m m3"><span>رمضان</span></div>
@@ -57,9 +67,10 @@ html=f'''<div id="p"><svg class="sky" viewBox="0 0 1080 1920" width="1080" heigh
 <svg class="lan" viewBox="0 0 60 100"><defs><radialGradient id="lg"><stop offset="0" stop-color="#FFE0A0"/><stop offset="1" stop-color="#FF9A3C" stop-opacity="0"/></radialGradient></defs><circle cx="30" cy="58" r="30" fill="url(#lg)"/><path d="M22 30 h16 l6 10 v30 l-6 10 h-16 l-6 -10 v-30z" fill="none" stroke="#E8B56A" stroke-width="3"/><rect x="24" y="44" width="12" height="24" rx="6" fill="#FFD68A"/><path d="M30 18 v12" stroke="#E8B56A" stroke-width="3"/></svg>
 <div class="kt"><img src="file://{R}/assets/logos/khyber-traders-wordmark-white-red.png"><div class="ph">0310-2999262</div></div>
 <div class="ft">RAJAB 1448 · DECEMBER 2026</div></div>'''
-NOKT=bool(os.environ.get("NO_KT"))
+NOKT=bool(os.environ.get("NO_KT")); IMAM=bool(os.environ.get("IMAM"))
+if IMAM: html=re.sub(r'<div class="kt">.*?</div></div>\n','<div class="im"><div class="r"><div class="e">Allama Ayaz Jami</div><div class="bar"></div><div class="u"><small>منجانب </small>علامہ ایاز جامی</div></div><div class="p"><b>IMAM</b> · FAIZAN-E-FAROOQ MASJID · AL HILAL SOCIETY</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)
 if NOKT: html=re.sub(r'<div class="kt">.*?</div></div>\n','',html,flags=re.S)
-name="rajab-1448-night-nokt" if NOKT else "rajab-1448-night"
+name="rajab-1448-imam" if IMAM else ("rajab-1448-night-nokt" if NOKT else "rajab-1448-night")
 out=d/f"{name}.png"; job=d/"job.json"
 job.write_text(json.dumps({"width":1080,"height":1920,"scale":float(os.environ.get("POST_SCALE",3)),"css":css,"fonts":fonts,"states":[{"file":str(out),"html":html}]}))
 subprocess.run(["node",str(R/"tools/htmlcaps/render.js"),str(job)],check=True,capture_output=True)

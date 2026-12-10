@@ -118,11 +118,12 @@ if os.environ.get("SYED"):
     css+=f"""
 .sy{{position:absolute;left:30px;right:30px;top:1556px;text-align:center;direction:rtl}}
 .sy .t{{display:inline-block;font:42px/1.5 Noori;color:#1b1420;background:linear-gradient(180deg,#FFE3B0,#E8B56A);border-radius:40px;padding:4px 34px 0;box-shadow:0 8px 20px rgba(0,0,0,.45)}}
-.sy .n{{position:relative;display:inline-block;margin-top:6px;font:82px/1.32 Aslam;color:#fff;-webkit-text-stroke:12px #12204a;paint-order:stroke fill;filter:drop-shadow(0 0 24px rgba(255,213,138,.35)) drop-shadow(0 10px 16px rgba(0,0,0,.55));white-space:nowrap}}
+.sy .n{{position:relative;display:inline-block;margin-top:6px;font:{os.environ.get("SYSIZE","82")}px/1.32 Aslam;color:#fff;-webkit-text-stroke:12px #12204a;paint-order:stroke fill;filter:drop-shadow(0 0 24px rgba(255,213,138,.35)) drop-shadow(0 10px 16px rgba(0,0,0,.55));white-space:nowrap}}
 .sy .n small{{position:absolute;right:10px;top:-16px;font:28px/1 Noori;-webkit-text-stroke:6px #12204a;color:#FFD9A8}}
 .sy .e{{margin-top:2px;font:700 20px Cinzel;letter-spacing:6px;color:#FFD9A8;direction:ltr}}
-.gf{{position:absolute;inset:30px;border:2px solid rgba(255,217,168,.55);border-radius:30px}} .gf2{{position:absolute;inset:44px;border:1px solid rgba(255,217,168,.3);border-radius:22px}}"""
-    html=re.sub(r'<div class="kt">.*?</div></div>\n','<div class="gf"></div><div class="gf2"></div><div class="sy"><div class="t">طالبِ دعا</div><br><div class="n"><small>ابوحنظلہ</small>سید فرحان فضیلت شاہ<br>کاظمی مشہدی</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html); html=re.sub(r'<svg class="lan".*?</svg>','',html,flags=re.S)
+.sy .e{{color:{"#B3122E" if os.environ.get("LIGHT") else "#FFD9A8"};font-size:24px}}
+.gf{{position:absolute;inset:30px;border:2px solid {"rgba(200,16,46,.45)" if os.environ.get("LIGHT") else "rgba(255,217,168,.55)"};border-radius:30px}} .gf2{{position:absolute;inset:44px;border:1px solid {"rgba(232,180,0,.7)" if os.environ.get("LIGHT") else "rgba(255,217,168,.3)"};border-radius:22px}}"""
+    html=re.sub(r'<div class="kt">.*?</div></div>\n','<div class="gf"></div><div class="gf2"></div><div class="sy"><div class="t">'+os.environ.get("SYTAG","طالبِ دعا")+'</div><br><div class="n">'+os.environ.get("SYNAME","<small>ابوحنظلہ</small>سید فرحان فضیلت شاہ<br>کاظمی مشہدی")+'</div>'+(f'<div class="e">{os.environ["SYEN"]}</div>' if os.environ.get("SYEN") else '')+'</div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html); html=re.sub(r'<svg class="lan".*?</svg>','',html,flags=re.S)
 IMAM=bool(os.environ.get("IMAM")); WHO=os.environ.get("WHO"); LIGHT=bool(os.environ.get("LIGHT"))
 if WHO:
     en,ur,ln=WHO.split("|"); html=re.sub(r'<div class="kt">.*?</div></div>\n',f'<div class="im"><div class="r"><div class="e">{en}</div><div class="bar"></div><div class="u"><small>منجانب </small>{ur}</div></div><div class="p">{ln}</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)

@@ -114,6 +114,15 @@ if SIG:
 .note{{position:absolute;top:1765px;left:80px;right:80px;text-align:center}} .note .u{{direction:rtl;font:44px/1.6 Noori;color:#1B1B1F}} .note .u b{{font-weight:400;color:#C8102E}} .note .e{{font:italic 600 24px Playfair;color:#6d6468}}
 .sig .ln{{width:260px;height:2px;margin:6px auto 0;background:linear-gradient(90deg,transparent,#E8B400,transparent)}}"""
     html=re.sub(r'<div class="kt">.*?</div></div>\n','',html,flags=re.S); html=re.sub(r'<rect x="0" y="1700"[^>]*/>','',html); css+='.frame{{inset:34px}} .frame2{{inset:48px}}'.replace('{{','{').replace('}}','}'); html=re.sub(r'<rect x="0" y="1548".*?<path d="M0 1700 H1080"[^>]*/>','',html,flags=re.S); html=re.sub(r'<svg class="lan".*?</svg>','',html,flags=re.S); html=re.sub(r'<ellipse cx="540" cy="1712"[^>]*/>','',html); html=re.sub(r'<div class="ft">.*?</div>',f'<div class="sig"><div class="n">{n}</div><div class="ln"></div><div class="c">{c}</div></div>'+(f'<div class="note"><div class="u">آج رجب کی <b>چاند رات</b> ہے، <b>سورۂ ملک</b> کی تلاوت کرنا نہ بھولیں</div><div class="e">Tonight is the moon night, do not forget to recite Surah Al-Mulk.</div></div>' if os.environ.get('MULK') else ''),html)
+if os.environ.get("SYED"):
+    css+=f"""
+.sy{{position:absolute;left:30px;right:30px;top:1556px;text-align:center;direction:rtl}}
+.sy .t{{display:inline-block;font:42px/1.5 Noori;color:#1b1420;background:linear-gradient(180deg,#FFE3B0,#E8B56A);border-radius:40px;padding:4px 34px 0;box-shadow:0 8px 20px rgba(0,0,0,.45)}}
+.sy .n{{position:relative;display:inline-block;margin-top:6px;font:82px/1.32 Aslam;color:#fff;-webkit-text-stroke:12px #12204a;paint-order:stroke fill;filter:drop-shadow(0 0 24px rgba(255,213,138,.35)) drop-shadow(0 10px 16px rgba(0,0,0,.55));white-space:nowrap}}
+.sy .n small{{position:absolute;right:10px;top:-16px;font:28px/1 Noori;-webkit-text-stroke:6px #12204a;color:#FFD9A8}}
+.sy .e{{margin-top:2px;font:700 20px Cinzel;letter-spacing:6px;color:#FFD9A8;direction:ltr}}
+.gf{{position:absolute;inset:30px;border:2px solid rgba(255,217,168,.55);border-radius:30px}} .gf2{{position:absolute;inset:44px;border:1px solid rgba(255,217,168,.3);border-radius:22px}}"""
+    html=re.sub(r'<div class="kt">.*?</div></div>\n','<div class="gf"></div><div class="gf2"></div><div class="sy"><div class="t">طالبِ دعا</div><br><div class="n"><small>ابوحنظلہ</small>سید فرحان فضیلت شاہ<br>کاظمی مشہدی</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html); html=re.sub(r'<svg class="lan".*?</svg>','',html,flags=re.S)
 IMAM=bool(os.environ.get("IMAM")); WHO=os.environ.get("WHO"); LIGHT=bool(os.environ.get("LIGHT"))
 if WHO:
     en,ur,ln=WHO.split("|"); html=re.sub(r'<div class="kt">.*?</div></div>\n',f'<div class="im"><div class="r"><div class="e">{en}</div><div class="bar"></div><div class="u"><small>منجانب </small>{ur}</div></div><div class="p">{ln}</div></div>\n',html,flags=re.S); html=re.sub(r'<div class="ft">.*?</div>','',html)

@@ -1,0 +1,35 @@
+{
+ "name": "unimec-plus-post",
+ "P": "#1E4FA8",
+ "P2": "#2F6BD0",
+ "PD": "#123579",
+ "A": "#D4203A",
+ "AT": "#FFFFFF",
+ "top": "<b>UNIMEC <i>PLUS</i></b> &nbsp;·&nbsp; HILTON PHARMA",
+ "l1": "<span>دوہری</span> طاقت والا انجکشن",
+ "hero": "یونیمیک پلس",
+ "hero_size": 160,
+ "hero_top": 300,
+ "en": "UNIMEC <i>PLUS</i>",
+ "en_size": 96,
+ "en_top": 560,
+ "bag_top": 730,
+ "bag_h": 760,
+ "c1": [
+  "IVERMECTIN",
+  "+ CLORSULON"
+ ],
+ "c2": [
+  "100 ML",
+  "S/C ONLY"
+ ],
+ "c1x": 10,
+ "c1y": 1400,
+ "c2x": 60,
+ "c2y": 990,
+ "l4": "Ivermectin <i>+ Clorsulon</i> Injection",
+ "l5": "<span>آئیورمیکٹن</span> اور کلورسولون ایک ساتھ",
+ "ft": "100 ML · SUBCUTANEOUS INJECTION · FOR VETERINARY USE ONLY",
+ "src": "Video Edits/Raw/unimec-plus/box2-clean-hd.png",
+ "up": 1
+}

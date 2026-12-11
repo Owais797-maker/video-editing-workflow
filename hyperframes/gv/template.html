@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "CZ"; src: url("assets/fonts/Cinzel-700.ttf"); font-weight: 700; }
+      @font-face { font-family: "M8"; src: url("assets/fonts/Montserrat-800.ttf"); font-weight: 800; }
+      @font-face { font-family: "M5"; src: url("assets/fonts/Montserrat-500.ttf"); font-weight: 500; }
+      @font-face { font-family: "PFI"; src: url("assets/fonts/PlayfairDisplay-800i.ttf"); font-weight: 800; font-style: italic; }
+      @font-face { font-family: "GV"; src: url("assets/fonts/GreatVibes-400.ttf"); }
+      @font-face { font-family: "IT"; src: url("assets/fonts/InterTight-900.ttf"); font-weight: 900; }
+      :root { --go: #f3c86b; --go2: #ffe7a8; --dk: #0d0b09; --gl: rgba(18,15,12,.62); }
+      html, body { margin: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #vw { position: absolute; inset: 0; transform-origin: 46% 32%; }
+      #v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 60% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%), linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 32%); }
+      .leak { position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: screen; opacity: 0; background: radial-gradient(circle at 80% 20%, rgba(255,190,90,.75), rgba(255,120,40,.25) 30%, transparent 55%); }
+      /* captions */
+      #caps { position: absolute; left: 70px; right: 150px; top: 1240px; height: 220px; }
+      .cg { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; opacity: 0; line-height: 1.12; }
+      .cw { display: inline-block; margin: 0 .13em; font-family: "M8"; font-size: 64px; color: #fff; text-transform: uppercase; letter-spacing: .01em; text-shadow: 0 4px 18px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.8); }
+      .cw.hero { font-family: "PFI"; font-style: italic; text-transform: none; font-size: 96px; color: var(--go); text-shadow: 0 0 22px rgba(243,200,107,.55), 0 4px 14px rgba(0,0,0,.8); }
+      /* glass side cards */
+      .card { position: absolute; right: 30px; width: 300px; padding: 26px 28px; border-radius: 30px; background: var(--gl); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1.5px solid rgba(255,231,168,.35); box-shadow: 0 20px 50px rgba(0,0,0,.45); opacity: 0; color: #fff; }
+      .card .lb { font-family: "M5"; font-size: 20px; letter-spacing: .3em; color: var(--go); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+      .card .lb i { width: 12px; height: 12px; border-radius: 50%; background: var(--go); box-shadow: 0 0 12px var(--go); }
+      .card .bg { font-family: "CZ"; font-size: 64px; letter-spacing: .08em; margin-top: 8px; line-height: 1; background: linear-gradient(180deg, #fff, var(--go2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .card .sm { font-family: "M5"; font-size: 24px; color: rgba(255,255,255,.85); margin-top: 10px; line-height: 1.3; }
+      .row { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-family: "M8"; font-size: 30px; opacity: 0; }
+      .row b { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: rgba(243,200,107,.18); border: 1.5px solid var(--go); }
+      #k1 { top: 360px; }
+      #k2 { top: 330px; }
+      #k3 { top: 340px; text-align: center; }
+      #yr { font-family: "IT"; font-size: 120px; line-height: 1; margin-top: 4px; background: linear-gradient(180deg, #fff, var(--go)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      /* reveal */
+      #rv { position: absolute; inset: 0; opacity: 0; display: grid; place-items: center; text-align: center; background: radial-gradient(ellipse at center, rgba(20,14,8,.55), rgba(0,0,0,.88)); }
+      #rv .by { font-family: "M5"; letter-spacing: .5em; color: var(--go); font-size: 28px; }
+      #rv .t { font-family: "CZ"; font-size: 132px; line-height: 1.02; letter-spacing: .06em; margin-top: 18px; position: relative; overflow: hidden; background: linear-gradient(100deg, #c99a45 0%, #fff3cf 45%, #ffffff 50%, #fff3cf 55%, #c99a45 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+      #rv .ln { width: 0; height: 2px; margin: 26px auto 0; background: linear-gradient(90deg, transparent, var(--go), transparent); }
+      #rv .s { font-family: "GV"; font-size: 84px; color: var(--go2); margin-top: 10px; }
+      /* seal */
+      #seal { position: absolute; right: 50px; top: 360px; width: 300px; height: 300px; opacity: 0; }
+      #seal svg { position: absolute; inset: 0; }
+      #seal .in { position: absolute; inset: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff1c4, #e2b057 55%, #a8721f); display: grid; place-items: center; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,.5), inset 0 0 0 4px rgba(255,255,255,.35); color: #2a1a06; }
+      #seal .in b { font-family: "IT"; font-size: 46px; line-height: .95; display: block; }
+      #seal .in small { font-family: "M8"; font-size: 18px; letter-spacing: .2em; display: block; margin-top: 6px; }
+      /* sale chart */
+      #k4 { top: 380px; }
+      #k4 svg { display: block; margin-top: 12px; }
+      .bars { position: absolute; inset: -200px; pointer-events: none; }
+      .bars i { position: absolute; top: 0; bottom: 0; width: 520px; transform: skewX(-14deg) translateX(-1400px); }
+      .bars i:nth-child(1) { background: #c98e2e; left: 0; }
+      .bars i:nth-child(2) { background: #f3c86b; left: 380px; }
+      .bars i:nth-child(3) { background: #15110d; left: 760px; }
+      #hook { position: absolute; left: 60px; right: 60px; top: 880px; text-align: center; }
+      #hook .h1 { font-family: "M8"; font-size: 50px; color: #fff; letter-spacing: .04em; margin-top: 18px; text-shadow: 0 4px 18px rgba(0,0,0,.8); }
+      #hook .h2 { font-family: "PFI"; font-style: italic; font-size: 120px; line-height: 1; color: var(--go); text-shadow: 0 0 26px rgba(243,200,107,.55), 0 6px 18px rgba(0,0,0,.85); }
+      #hook .p { display: inline-block; background: #f3c86b; color: #15110d; font-family: "M8"; font-size: 30px; letter-spacing: .25em; padding: 10px 22px 8px; border-radius: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920" data-fps="30">
+      <div id="vw">
+        <video id="v" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="1" muted src="assets/video/cut.mp4"></video>
+      </div>
+      <div id="ov" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="2" data-layout-allow-overlap data-layout-allow-overflow>
+        <div class="vig"></div>
+        <div class="leak" id="lk"></div>
+        <div id="hook"><span class="p">KUWAIT · 2021</span><div class="h1">IS PERFUME NE</div><div class="h2">Oud ki meaning</div><div class="h1">BADAL DI!</div></div>
+        <div class="card" id="k1"><div class="lb"><i></i>Kuwaiti brand</div><div class="bg">GISSAH</div><div class="sm">Launched in</div><div id="yr">2021</div></div>
+        <div class="card" id="k2"><div class="lb"><i></i>Why oud?</div><div class="bg">OUD</div>
+          <div class="row" id="r0"><b>✕</b>Har koi nahi</div>
+          <div class="row" id="r1"><b>🔥</b>Very hot</div>
+          <div class="row" id="r2"><b>💪</b>Strong</div>
+          <div class="row" id="r3"><b>❄️</b>Winter only</div></div>
+        <div id="seal"><svg viewBox="0 0 300 300"><defs><path id="cp" d="M150,150 m-122,0 a122,122 0 1,1 244,0 a122,122 0 1,1 -244,0" /></defs><text font-family="M8" font-size="24" letter-spacing="10" fill="#f3c86b"><textPath href="#cp">BEST SELLER • SINCE 2021 • ★ •</textPath></text></svg><div class="in"><div><b>BEST<br />SELLER</b><small>SINCE 2021</small></div></div></div>
+        <div class="card" id="k4"><div class="lb"><i></i>Imperial Valley</div><div class="bg" style="font-size:46px">SALE</div><div class="sm">2021 → ab tak</div>
+          <svg width="274" height="120" viewBox="0 0 274 120"><path id="ch" d="M6 110 L60 92 L104 98 L150 64 L196 52 L268 10" fill="none" stroke="#f3c86b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" /><circle id="chd" cx="268" cy="10" r="9" fill="#fff" opacity="0" /></svg></div>
+        <div id="caps">
+        {{CAPS}}
+        </div>
+        <div id="rv"><div><div class="by">GISSAH PRESENTS</div><div class="t">IMPERIAL<br />VALLEY</div><div class="ln"></div><div class="s">the new meaning of oud</div></div></div>
+        <div class="bars" id="bars"><i></i><i></i><i></i></div>
+      </div>
+
+      <audio id="vo" data-start="0" data-duration="{{DUR}}" src="assets/audio/vo.wav" data-volume="1"></audio>
+      <audio id="x0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.14"></audio>
+      <audio id="x1" data-start="1.85" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.16"></audio>
+      <audio id="x2" data-start="3.6" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.1"></audio>
+      <audio id="x3" data-start="7.35" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.16"></audio>
+      <audio id="t0" data-start="9.0" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.26"></audio>
+      <audio id="t1" data-start="10.64" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.26"></audio>
+      <audio id="t2" data-start="12.31" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.26"></audio>
+      <audio id="t3" data-start="14.14" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.26"></audio>
+      <audio id="x4" data-start="15.0" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.18"></audio>
+      <audio id="x5" data-start="17.2" data-duration="1.4" src="assets/audio/riser.wav" data-volume="0.12"></audio>
+      <audio id="x6" data-start="18.6" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.2"></audio>
+      <audio id="x7" data-start="21.15" data-duration="0.3" src="assets/audio/swish.wav" data-volume="0.18"></audio>
+      <audio id="x8" data-start="21.4" data-duration="0.5" src="assets/audio/ching.wav" data-volume="0.1"></audio>
+      <audio id="x9" data-start="24.6" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.16"></audio>
+      <audio id="x10" data-start="27.6" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.12"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const CAPS = {{CAPJS}}, SEGS = {{SEGS}}, DUR = {{DUR}};
+      // jump cuts: alternate framing per segment + slow push
+      SEGS.forEach((t, i) => {
+        const end = i + 1 < SEGS.length ? SEGS[i + 1] : DUR;
+        const s0 = i % 2 ? 1.12 : 1.0;
+        tl.fromTo("#vw", { scale: s0 }, { scale: s0 + 0.03, duration: end - t, ease: "none", immediateRender: i === 0 }, t);
+      });
+      tl.fromTo("#vw", { scale: 1.18 }, { scale: 1.0, duration: 0.35, ease: "power3.out" }, 0); // hook punch-in
+      // captions: group on, words blur in
+      CAPS.forEach(([k, s, e]) => {
+        const g = "#c" + k;
+        tl.set(g, { opacity: 1 }, s); tl.set(g, { opacity: 0 }, e);
+        document.querySelectorAll(g + " .cw").forEach((w) => {
+          const t = parseFloat(w.dataset.t);
+          const h = w.classList.contains("hero");
+          tl.fromTo(w, { opacity: 0, y: 26, filter: "blur(10px)", scale: h ? 1.25 : 1 }, { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: h ? 0.38 : 0.22, ease: h ? "back.out(2)" : "power3.out" }, Math.max(s, t - 0.04));
+        });
+      });
+      const cardIn = (s, t) => tl.fromTo(s, { opacity: 0, x: 80, clipPath: "inset(0 0 0 100% round 30px)" }, { opacity: 1, x: 0, clipPath: "inset(0 0 0 0% round 30px)", duration: 0.5, ease: "power4.out" }, t);
+      const cardOut = (s, t) => tl.to(s, { opacity: 0, x: 60, duration: 0.3, ease: "power2.in" }, t);
+      const wipe = (t) => tl.fromTo("#bars i", { x: -1400 }, { x: 2200, duration: 0.55, ease: "power3.inOut", stagger: 0.05, immediateRender: false }, t - 0.3);
+      const leak = (t) => tl.fromTo("#lk", { opacity: 0, x: -200 }, { opacity: 0.9, x: 100, duration: 0.45, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t);
+      // hook chip (frame 1)
+      tl.fromTo("#hook .p", { scale: 1.1 }, { scale: 1, duration: 0.3 }, 0);
+      tl.to("#hook", { opacity: 0, y: -20, duration: 0.3 }, 1.8);
+      tl.fromTo("#caps", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.85);
+      // brand card
+      cardIn("#k1", 1.89);
+      const yr = { v: 2000 };
+      tl.fromTo(yr, { v: 2000 }, { v: 2021, duration: 0.6, ease: "power2.out", onUpdate: () => (document.getElementById("yr").textContent = Math.round(yr.v)) }, 3.0);
+      cardOut("#k1", 6.6);
+      // oud card + rows
+      cardIn("#k2", 7.41);
+      [["#r0", 9.0], ["#r1", 10.64], ["#r2", 12.31], ["#r3", 14.14]].forEach(([r, t]) => tl.fromTo(r, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease: "back.out(2)" }, t));
+      cardOut("#k2", 15.0);
+      wipe(15.2); leak(15.1);
+      // reveal
+      tl.fromTo("#rv", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 18.55);
+      tl.fromTo("#rv .t", { scale: 1.3, filter: "blur(16px)" }, { scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 18.6);
+      tl.fromTo("#rv .t", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.2, ease: "power2.inOut" }, 18.8);
+      tl.fromTo("#rv .by", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.5 }, 18.65);
+      tl.fromTo("#rv .ln", { width: 0 }, { width: 520, duration: 0.5, ease: "power2.out" }, 18.9);
+      tl.fromTo("#rv .s", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5 }, 19.1);
+      tl.to("#rv", { opacity: 0, duration: 0.35 }, 20.35);
+      leak(20.3);
+      // seal
+      tl.fromTo("#seal", { opacity: 0, scale: 0, rotation: -120 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" }, 21.19);
+      tl.fromTo("#seal svg", { rotation: 0 }, { rotation: 120, duration: 3.2, ease: "none" }, 21.2);
+      tl.to("#seal", { opacity: 0, scale: 0.6, duration: 0.3 }, 24.4);
+      // sale chart
+      cardIn("#k4", 24.78);
+      tl.fromTo("#ch", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut" }, 25.5);
+      tl.fromTo("#chd", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, transformOrigin: "50% 50%", ease: "back.out(3)" }, 26.6);
+      tl.fromTo("#k4", { scale: 1 }, { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 27.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

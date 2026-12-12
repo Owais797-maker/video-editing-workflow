@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Allura"; src: url("assets/fonts/Allura-400.ttf"); }
+      @font-face { font-family: "Corm"; src: url("assets/fonts/CormorantGaramond-300.ttf"); font-weight: 300; }
+      @font-face { font-family: "CormI"; src: url("assets/fonts/CormorantGaramond-300i.ttf"); font-weight: 300; }
+      @font-face { font-family: "CormI5"; src: url("assets/fonts/CormorantGaramond-500i.ttf"); font-weight: 500; }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-500.ttf"); font-weight: 500; }
+      :root { --blush: #f6e3e1; --rose: #c98b8b; --gold: #e9cf9e; }
+      html, body { margin: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .sc { position: absolute; inset: 0; overflow: hidden; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(30,10,12,.55) 100%); }
+      .cap { position: absolute; left: 70px; right: 150px; bottom: 520px; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+      .sm { font: 500 34px/1 Mont; letter-spacing: .55em; text-transform: uppercase; opacity: .92; }
+      .sr { font: 300 112px/1.02 CormI; }
+      .sr b { font: 500 112px/1.02 CormI5; color: var(--gold); }
+      .scr { font: 400 250px/.9 Allura; color: #fff; }
+      .m { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .05em .12em; margin-bottom: -.12em; }
+      .m > span { display: inline-block; }
+      /* title */
+      #t1 { position: absolute; left: 0; right: 0; top: 300px; text-align: center; color: #fff; text-shadow: 0 6px 40px rgba(0,0,0,.45); }
+      #t1 .sm { font-size: 34px; }
+      #t1 .scr { font-size: 300px; margin-top: 10px; }
+      #t1 .ln { width: 0; height: 2px; background: #fff; margin: 26px auto 0; opacity: .8; }
+      #flash { position: absolute; inset: 0; background: #fff5ee; opacity: 0; pointer-events: none; }
+      #leak { position: absolute; inset: 0; background: radial-gradient(circle at 85% 20%, rgba(255,190,150,.65), rgba(255,140,120,0) 55%); mix-blend-mode: screen; opacity: 0; pointer-events: none; }
+      /* end */
+      #end { background: radial-gradient(circle at 50% 40%, #fff8f5, var(--blush) 70%, #ecd0cc); }
+      .pol { position: absolute; width: 330px; background: #fff; padding: 18px 18px 64px; box-shadow: 0 24px 50px rgba(120,60,60,.22); }
+      .pol img { width: 100%; height: 420px; object-fit: cover; display: block; }
+      #pa { left: 70px; top: 330px; } #pb { left: 375px; top: 290px; z-index: 2; } #pc { left: 680px; top: 340px; }
+      #end .tx { position: absolute; left: 0; right: 0; top: 930px; text-align: center; color: #5b3434; }
+      #end .sm { color: #9a6a6a; font-size: 30px; }
+      #end .scr { color: #8c4a4a; font-size: 240px; margin-top: 6px; }
+      #end .sr { font-size: 70px; color: #6b4141; margin-top: 30px; }
+      #end .hrt { font: 300 60px/1 Corm; color: var(--rose); margin-top: 26px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v1" class="vid clip" src="assets/video/c2.mp4" muted data-start="0" data-duration="4.5" data-track-index="0"></video>
+      <video id="v2" class="vid clip" src="assets/video/c3.mp4" muted data-start="4.5" data-duration="1.5" data-track-index="1"></video>
+      <video id="v3" class="vid clip" src="assets/video/c7.mp4" muted data-start="6" data-duration="3" data-track-index="0"></video>
+      <video id="v4" class="vid clip" src="assets/video/c5.mp4" muted data-start="9" data-duration="3" data-track-index="1"></video>
+      <video id="v5" class="vid clip" src="assets/video/c6.mp4" muted data-start="12" data-duration="3" data-track-index="0"></video>
+      <video id="v6" class="vid clip" src="assets/video/c8.mp4" muted data-start="15" data-duration="2.5" data-track-index="1"></video>
+      <video id="v7" class="vid clip" src="assets/video/c4.mp4" muted data-start="17.5" data-duration="2.85" data-track-index="0"></video>
+      <video id="v8" class="vid clip" src="assets/video/c9.mp4" muted data-start="20.35" data-duration="3.15" data-track-index="1"></video>
+      <video id="v9" class="vid clip" src="assets/video/c1.mp4" muted data-start="23.5" data-duration="2.55" data-track-index="0"></video>
+
+      <div id="s1" class="sc clip" data-start="0" data-duration="4.5" data-track-index="2">
+        <div class="shade" style="background:linear-gradient(to bottom, rgba(30,10,12,.45), rgba(0,0,0,0) 45%)"></div>
+        <div id="t1"><div class="sm"><span class="m"><span>it's your special day</span></span></div><div class="scr"><span class="m"><span>Happy</span></span></div><div class="scr" style="margin-top:-60px"><span class="m"><span>Birthday</span></span></div><div class="ln"></div></div>
+      </div>
+      <div id="s3" class="sc clip" data-start="6" data-duration="3" data-track-index="3">
+        <div class="shade"></div>
+        <div class="cap"><div class="sm"><span class="m"><span>another year</span></span></div><div class="sr"><span class="m"><span>of being</span></span> <span class="m"><span><b>you</b></span></span></div></div>
+      </div>
+      <div id="s6" class="sc clip" data-start="15" data-duration="2.5" data-track-index="3">
+        <div class="shade"></div>
+        <div class="cap"><div class="sr"><span class="m"><span>stay classy,</span></span></div><div class="sr"><span class="m"><span>stay <b>happy</b></span></span></div></div>
+      </div>
+      <div id="s8" class="sc clip" data-start="20.35" data-duration="3.15" data-track-index="3">
+        <div class="shade"></div>
+        <div class="cap"><div class="sm"><span class="m"><span>here's to</span></span></div><div class="sr"><span class="m"><span>more smiles</span></span></div><div class="sr"><span class="m"><span>&amp; <b>memories</b></span></span></div></div>
+      </div>
+      <div id="end" class="sc clip" data-start="26.05" data-duration="3.95" data-track-index="4">
+        <div class="pol" id="pa"><img src="assets/p7.jpg" /></div>
+        <div class="pol" id="pb"><img src="assets/p2.jpg" /></div>
+        <div class="pol" id="pc"><img src="assets/p6.jpg" /></div>
+        <div class="tx"><div class="sm"><span class="m"><span>wishing you</span></span></div><div class="scr"><span class="m"><span>Happy Birthday</span></span></div><div class="sr"><span class="m"><span>the best year yet</span></span></div><div class="hrt">♡</div></div>
+      </div>
+      <div id="leak" class="clip" data-start="0" data-duration="30" data-track-index="5"></div>
+      <div id="flash" class="clip" data-start="0" data-duration="30" data-track-index="6"></div>
+
+      <audio id="mu" data-start="0" data-duration="30" src="assets/audio/music.wav" data-volume="0.9"></audio>
+      <audio id="s1a" data-start="0.2" data-duration="0.4" src="assets/audio/swish.wav" data-volume="0.12"></audio>
+      <audio id="s3a" data-start="6.05" data-duration="0.4" src="assets/audio/swish.wav" data-volume="0.1"></audio>
+      <audio id="s6a" data-start="15.05" data-duration="0.4" src="assets/audio/swish.wav" data-volume="0.1"></audio>
+      <audio id="s8a" data-start="20.4" data-duration="0.4" src="assets/audio/swish.wav" data-volume="0.1"></audio>
+      <audio id="dg" data-start="26.1" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const up = (sel, t, st = 0.12) => tl.fromTo(sel + " .m > span", { yPercent: 115 }, { yPercent: 0, duration: 0.7, ease: "expo.out", stagger: st }, t);
+      const out = (sel, t) => tl.to(sel + " .m > span", { yPercent: -115, duration: 0.35, ease: "power2.in", stagger: 0.05 }, t);
+      const kb = (s, t, d, a, b) => tl.fromTo(s, { scale: a }, { scale: b, duration: d, ease: "none" }, t);
+      const fl = (t) => tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false }, t);
+      const lk = (t) => tl.fromTo("#leak", { opacity: 0 }, { opacity: 1, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
+      // title (visible on frame 1: small line starts shown)
+      tl.set("#t1 .sm .m > span", { yPercent: 0 }, 0);
+      tl.fromTo("#t1 .scr .m > span", { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.25 }, 0.05);
+      tl.fromTo("#t1 .ln", { width: 0 }, { width: 260, duration: 0.8, ease: "power3.out" }, 0.6);
+      out("#t1", 4.0);
+      kb("#v1", 0, 4.5, 1.08, 1.0);
+      [["#v2",4.5,1.5],["#v3",6,3],["#v4",9,3],["#v5",12,3],["#v6",15,2.5],["#v7",17.5,2.85],["#v8",20.35,3.15],["#v9",23.5,2.55]].forEach(([s,t,d],i)=>kb(s,t,d,i%2?1.0:1.1,i%2?1.08:1.0));
+      [4.5, 9, 12, 17.5, 23.5].forEach(fl);
+      [6, 15, 20.35].forEach(lk);
+      up("#s3", 6.1); out("#s3", 8.6);
+      up("#s6", 15.1); out("#s6", 17.1);
+      up("#s8", 20.45); out("#s8", 23.1);
+      // end
+      fl(26.05);
+      [["#pa",-8,26.1],["#pb",3,26.25],["#pc",9,26.4]].forEach(([s,r,t]) => tl.fromTo(s, { y: 500, rotation: r*2, opacity: 0 }, { y: 0, rotation: r, opacity: 1, duration: 0.8, ease: "back.out(1.4)" }, t));
+      up("#end .tx", 26.7, 0.2);
+      tl.fromTo("#end .hrt", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(3)" }, 27.6);
+      tl.fromTo("#end .hrt", { scale: 1 }, { scale: 1.15, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 28.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

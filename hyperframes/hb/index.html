@@ -23,6 +23,11 @@
       .scr { font: 400 250px/.9 Allura; color: #fff; }
       .m { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .05em .12em; margin-bottom: -.12em; }
       .m > span { display: inline-block; }
+      .bl { background: radial-gradient(circle at 50% 45%, #fff8f5, var(--blush) 65%, #ecd0cc); }
+      .top { position: absolute; left: 0; right: 0; top: 190px; text-align: center; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.45); }
+      .bot { position: absolute; left: 0; right: 0; top: 1440px; text-align: center; }
+      .dk { color: #7a4242; text-shadow: none; }
+      .dk .sm { color: #9a6a6a; } .dk .sr b { color: #c07a6e; } .dk .scr { color: #8c4a4a; }
       /* title */
       #t1 { position: absolute; left: 0; right: 0; top: 300px; text-align: center; color: #fff; text-shadow: 0 6px 40px rgba(0,0,0,.45); }
       #t1 .sm { font-size: 34px; }
@@ -47,16 +52,38 @@
       <video id="v1" class="vid clip" src="assets/video/c2.mp4" muted data-start="0" data-duration="4.5" data-track-index="0"></video>
       <video id="v2" class="vid clip" src="assets/video/c3.mp4" muted data-start="4.5" data-duration="1.5" data-track-index="1"></video>
       <video id="v3" class="vid clip" src="assets/video/c7.mp4" muted data-start="6" data-duration="3" data-track-index="0"></video>
-      <video id="v4" class="vid clip" src="assets/video/c5.mp4" muted data-start="9" data-duration="3" data-track-index="1"></video>
+      <div id="bg4" class="sc clip bl" data-start="9" data-duration="3" data-track-index="8"></div>
+      <video id="v4" class="vid clip" src="assets/video/c5.mp4" muted data-start="9" data-duration="3" data-track-index="1" style="clip-path: inset(390px 150px 430px 150px round 400px 400px 34px 34px)"></video>
       <video id="v5" class="vid clip" src="assets/video/c6.mp4" muted data-start="12" data-duration="3" data-track-index="0"></video>
       <video id="v6" class="vid clip" src="assets/video/c8.mp4" muted data-start="15" data-duration="2.5" data-track-index="1"></video>
-      <video id="v7" class="vid clip" src="assets/video/c4.mp4" muted data-start="17.5" data-duration="2.85" data-track-index="0"></video>
+      <div id="bg7" class="sc clip bl" data-start="17.5" data-duration="2.85" data-track-index="9"></div>
+      <video id="v7" class="vid clip" src="assets/video/c4.mp4" muted data-start="17.5" data-duration="2.85" data-track-index="0" style="clip-path: inset(360px 110px 560px 110px round 46px)"></video>
       <video id="v8" class="vid clip" src="assets/video/c9.mp4" muted data-start="20.35" data-duration="3.15" data-track-index="1"></video>
       <video id="v9" class="vid clip" src="assets/video/c1.mp4" muted data-start="23.5" data-duration="2.55" data-track-index="0"></video>
 
       <div id="s1" class="sc clip" data-start="0" data-duration="4.5" data-track-index="2">
         <div class="shade" style="background:linear-gradient(to bottom, rgba(30,10,12,.45), rgba(0,0,0,0) 45%)"></div>
         <div id="t1"><div class="sm"><span class="m"><span>it's your special day</span></span></div><div class="scr"><span class="m"><span>Happy</span></span></div><div class="scr" style="margin-top:-60px"><span class="m"><span>Birthday</span></span></div><div class="ln"></div></div>
+      </div>
+      <div id="s2" class="sc clip" data-start="4.5" data-duration="1.5" data-track-index="3">
+        <div class="shade"></div>
+        <div class="cap"><div class="sm"><span class="m"><span>made of</span></span></div><div class="scr" style="font-size:210px"><span class="m"><span>sunshine</span></span></div></div>
+      </div>
+      <div id="s4" class="sc clip" data-start="9" data-duration="3" data-track-index="3">
+        <div class="top dk"><div class="sm"><span class="m"><span>moments</span></span></div><div class="sr"><span class="m"><span>like <b>these</b></span></span></div></div>
+        <div class="bot dk" style="top:1505px"><div class="scr" style="font-size:170px"><span class="m"><span>forever</span></span></div></div>
+      </div>
+      <div id="s5" class="sc clip" data-start="12" data-duration="3" data-track-index="3">
+        <div class="shade" style="background:linear-gradient(to bottom, rgba(0,0,0,.45), rgba(0,0,0,0) 40%)"></div>
+        <div class="top"><div class="sm"><span class="m"><span>a little bit of</span></span></div><div class="scr" style="font-size:210px"><span class="m"><span>magic</span></span></div></div>
+      </div>
+      <div id="s7" class="sc clip" data-start="17.5" data-duration="2.85" data-track-index="3">
+        <div class="top dk"><div class="sm"><span class="m"><span>pretty in</span></span></div></div>
+        <div class="bot dk" style="top:1395px"><div class="scr" style="font-size:230px"><span class="m"><span>pink</span></span></div></div>
+      </div>
+      <div id="s9" class="sc clip" data-start="23.5" data-duration="2.55" data-track-index="3">
+        <div class="shade"></div>
+        <div class="cap"><div class="sm"><span class="m"><span>cheers to</span></span></div><div class="scr" style="font-size:230px"><span class="m"><span>you</span></span> <span class="m"><span style="font:300 150px/1 Corm">♡</span></span></div></div>
       </div>
       <div id="s3" class="sc clip" data-start="6" data-duration="3" data-track-index="3">
         <div class="shade"></div>
@@ -99,9 +126,22 @@
       tl.fromTo("#t1 .ln", { width: 0 }, { width: 260, duration: 0.8, ease: "power3.out" }, 0.6);
       out("#t1", 4.0);
       kb("#v1", 0, 4.5, 1.08, 1.0);
-      [["#v2",4.5,1.5],["#v3",6,3],["#v4",9,3],["#v5",12,3],["#v6",15,2.5],["#v7",17.5,2.85],["#v8",20.35,3.15],["#v9",23.5,2.55]].forEach(([s,t,d],i)=>kb(s,t,d,i%2?1.0:1.1,i%2?1.08:1.0));
+      [["#v2",4.5,1.5],["#v3",6,3],["#v5",12,3],["#v6",15,2.5],["#v8",20.35,3.15],["#v9",23.5,2.55]].forEach(([s,t,d],i)=>kb(s,t,d,i%2?1.0:1.1,i%2?1.08:1.0));
       [4.5, 9, 12, 17.5, 23.5].forEach(fl);
       [6, 15, 20.35].forEach(lk);
+      // masked reveals
+      const mk = (s, t, from, to, d = 0.7) => tl.fromTo(s, { clipPath: from }, { clipPath: to, duration: d, ease: "expo.out" }, t);
+      mk("#v2", 4.5, "circle(0% at 50% 45%)", "circle(80% at 50% 45%)");
+      mk("#v3", 6, "inset(100% 0% 0% 0% round 0px)", "inset(0% 0% 0% 0% round 0px)");
+      mk("#v4", 9, "inset(1490px 150px 430px 150px round 400px 400px 34px 34px)", "inset(390px 150px 430px 150px round 400px 400px 34px 34px)", 0.9);
+      mk("#v5", 12, "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)", "polygon(0% 0%, 130% 0%, 100% 100%, 0% 100%)");
+      mk("#v6", 15, "inset(48% 48% 48% 48% round 60px)", "inset(0% 0% 0% 0% round 0px)");
+      mk("#v7", 17.5, "inset(960px 540px 960px 540px round 46px)", "inset(360px 110px 560px 110px round 46px)", 0.8);
+      mk("#v8", 20.35, "circle(0% at 15% 85%)", "circle(150% at 15% 85%)");
+      mk("#v9", 23.5, "inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)");
+      tl.fromTo("#v7", { rotation: -3 }, { rotation: -1, duration: 2.85, ease: "none" }, 17.5);
+      up("#s2", 4.55); up("#s4", 9.3, 0.15); out("#s4", 11.6); up("#s5", 12.2); out("#s5", 14.6);
+      up("#s7", 17.8, 0.2); out("#s7", 19.95); up("#s9", 23.6, 0.2); out("#s9", 25.7);
       up("#s3", 6.1); out("#s3", 8.6);
       up("#s6", 15.1); out("#s6", 17.1);
       up("#s8", 20.45); out("#s8", 23.1);

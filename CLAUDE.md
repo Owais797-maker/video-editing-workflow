@@ -101,6 +101,10 @@ ranking-list, storytelling, shape-shift, picture-stack, scene-switch, visual-not
 HyperFrames). Setup per session: `bash vendor/claude-editing-skills/kit/setup.sh`. They want GROQ_API_KEY for transcripts;
 without it use our local `tools/transcribe.py` words instead.
 
+**OWN EDITING SKILLS (2026-12-13, like the "10 Claude video skills" reel):** `.claude/skills/kt-*`: kt-rough-cut
+(`tools/rough_cut.py`: stumbles, fillers, retakes, pauses), kt-silence-cut, kt-clean-audio, kt-color-grade, kt-sound-fx,
+kt-bg-music, kt-broll, kt-punch-zoom, kt-urdu-captions, kt-final-check (`tools/fx.sh` clean/grade/sdr/duck/loud). Use them.
+
 **Owner's working rules (learned the hard way):**
 - Confirm caption WORDING with the owner first (Caption Review page), then do the rest.
   Never guess unclear words; mark them `_` with a note and ask.

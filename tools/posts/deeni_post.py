@@ -66,7 +66,7 @@ body{{width:1080px;height:1350px;direction:rtl;background:#f4f3ef;overflow:hidde
 .bn{{font-family:MB;font-size:118px;line-height:1;direction:ltr;padding-bottom:8px}}
 .bl{{font-family:Aslam;font-size:52px;line-height:1.2;text-align:right;white-space:nowrap}}
 .tt{{position:absolute;top:300px;left:0;right:0;text-align:center}}
-.pre{{font-family:Aslam;font-size:44px;color:#1c2f45;opacity:.9}}
+.pre{{font-family:Noori;font-size:54px;color:#1c2f45;opacity:.9}}
 .title{{font-family:Aslam;font-size:170px;line-height:1.05;color:#1c2f45;text-shadow:0 6px 0 #fff,0 14px 30px rgba(28,47,69,.25);white-space:nowrap}}
 .tsub{{font-family:Aslam;font-size:62px;vertical-align:top;margin:0 6px;color:#1c2f45}}
 .honor{{font-family:Amiri;font-size:40px;color:#1c2f45;margin-top:-6px}}

@@ -95,6 +95,12 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 (word mask reveals, wipe-in highlight box, colour-bar transitions, numbered chips, tick rows) into the owner's videos
 too, keeping URDU as the main text: `styles/kinetic-pro/style.md`, master hyperframes/if.
 
+**EDITING SKILLS (owner 2026-12-13, "install all skills"):** artemnovitckii/claude-editing-skills (MIT) is in
+`vendor/claude-editing-skills` and linked in .claude/skills: trial-reels, behind-the-person, explainer, split-screen,
+ranking-list, storytelling, shape-shift, picture-stack, scene-switch, visual-notes, orbit-reel (talking-head reel styles,
+HyperFrames). Setup per session: `bash vendor/claude-editing-skills/kit/setup.sh`. They want GROQ_API_KEY for transcripts;
+without it use our local `tools/transcribe.py` words instead.
+
 **Owner's working rules (learned the hard way):**
 - Confirm caption WORDING with the owner first (Caption Review page), then do the rest.
   Never guess unclear words; mark them `_` with a note and ask.

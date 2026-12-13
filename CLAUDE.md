@@ -88,6 +88,10 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **SHARP POSTS (owner 2026-11-27: "zoom karo to pixel phatte hain"):** AI-upscale small product photos/cutouts first with `python3 tools/upscale.py <img>` (Real-ESRGAN x4 -> `-hd.png`), then render posts at scale 3 (`POST_SCALE=3`).
 
+**DEENI POSTS (owner 2026-12-13):** religious posts follow `styles/deeni-posts/style.md` (Bazm-e-Raza mizaaj: off-white +
+faint calligraphy, olive-gold ribbon, navy Aslam title, olive-gold Noori body, faded dome art, black English KT strip footer):
+`python3 tools/posts/deeni_post.py tools/posts/deeni/<name>.json out.jpg`.
+
 **CUSTOMER STICKERS (owner 2026-11-22):** customer photo -> comic sticker + big bubbly text + name, `styles/customer-sticker/style.md`
 (`tools/posts/customer_sticker.py`, card for posts + transparent sticker PNG for video overlays).
 

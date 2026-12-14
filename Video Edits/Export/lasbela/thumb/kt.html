@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(aslam.ttf)}@font-face{font-family:N;src:url(jnn.ttf)}@font-face{font-family:M;src:url(mont.ttf);font-weight:900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#r{position:relative;width:1080px;height:1920px;overflow:hidden;direction:rtl}
+.bg{position:absolute;inset:-40px;background:url(bg.jpg) center/cover;transform:scale(1.05)}
+.dark{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 64%,rgba(255,190,110,.32),rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,.25) 55%,rgba(0,0,0,.92) 100%)}
+.beam{position:absolute;left:290px;top:-200px;width:500px;height:1500px;background:linear-gradient(180deg,rgba(255,230,180,.22),rgba(255,230,180,0));transform:skewX(-8deg);filter:blur(30px)}
+.floor{position:absolute;left:-100px;right:-100px;top:1480px;height:440px;background:radial-gradient(ellipse 55% 40% at 50% 20%,rgba(0,0,0,.75),rgba(0,0,0,0) 70%)}
+.bag{position:absolute;filter:drop-shadow(0 40px 40px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(255,200,120,.15))}
+.refl{position:absolute;transform:scaleY(-1);opacity:.18;-webkit-mask:linear-gradient(0deg,rgba(0,0,0,.9),transparent 30%);}
+.cen{position:absolute;left:0;right:0;text-align:center}
+.plate{display:inline-block;background:#e32626;color:#fff;border-radius:26px;padding:22px 54px 6px;font-family:A;font-size:150px;line-height:1.2;white-space:nowrap;box-shadow:0 12px 0 #8e1212,0 26px 60px rgba(0,0,0,.6);transform:rotate(-2deg)}
+.sub{font-family:A;font-size:84px;color:#fff;line-height:1.25;text-shadow:0 6px 0 rgba(0,0,0,.5),0 12px 40px rgba(0,0,0,.8);white-space:nowrap}
+.sub b{font-weight:normal;color:#ffd34d}
+.pin{display:inline-flex;align-items:center;gap:16px;background:rgba(255,255,255,.95);border-radius:60px;padding:10px 36px 2px 18px;font-family:N;font-size:56px;color:#151515;line-height:1.4;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.pin i{width:54px;height:54px;border-radius:50%;background:#e32626;display:inline-block;margin-bottom:8px;position:relative}
+.pin i:after{content:"";position:absolute;left:17px;top:17px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tag{position:absolute;font-family:M;font-size:40px;letter-spacing:.1em;color:#fff;background:#e32626;border-radius:12px;padding:10px 18px;transform:rotate(-8deg);box-shadow:0 10px 24px rgba(0,0,0,.5);direction:ltr}
+.qty{position:absolute;font-family:M;font-size:96px;color:#151515;background:#ffd34d;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 8px #fff,0 18px 40px rgba(0,0,0,.6);direction:ltr}
+.kt{position:absolute;left:0;right:0;bottom:0;height:120px;background:#000;display:flex;align-items:center;justify-content:center}
+.kt img{height:84px}
+</style></head><body><div id="r">
+<div class="bg"></div><div class="beam"></div><div class="dark"></div><div class="floor"></div>
+<div class="cen" style="top:150px"><div class="pin"><i></i>کراچی کا مشہور علاقہ</div></div>
+<div class="cen" style="top:290px"><div class="plate">لسبیلہ سے آرڈر!</div></div>
+<div class="cen" style="top:540px"><div class="sub">عثمان صاحب نے منگوایا</div></div>
+<img class="bag" src="mv.png" style="left:20px;top:820px;width:430px;transform:rotate(-7deg)">
+<img class="bag" src="mv.png" style="left:205px;top:770px;width:470px;transform:rotate(2deg)">
+<img class="bag" src="bm.png" style="left:560px;top:850px;width:500px;transform:rotate(6deg)">
+<div class="tag" style="left:70px;top:760px">TURKEY</div>
+<div class="qty" style="left:390px;top:1430px">2×</div>
+<div class="qty" style="left:830px;top:1430px">1×</div>
+<div class="cen" style="top:1600px"><div class="sub" style="font-size:78px"><b>میگا وی مکس</b> + بٹری ملک</div></div>
+<div class="kt"><img src="kt.png"></div>
+</div></body></html>

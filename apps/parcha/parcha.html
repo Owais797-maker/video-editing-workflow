@@ -1,0 +1,163 @@
+<title>Order parcha</title>
+<meta name="claude:search" content="An order slip maker for a livestock feed and veterinary store. Type to search products, tap to add them with a quantity, add delivery charges, and get a clean bill with a total. Rates are editable and remembered on the device. Also called a bill maker, invoice, receipt or parchi app.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Geist:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f0ec,#121212);--card:light-dark(#fff,#1d1d1d);--ink:light-dark(#141414,#f2f2f2);--mut:light-dark(#6b6b6b,#a3a3a3);--ln:light-dark(#e3e0da,#2e2e2e);--rd:#d4202c;--gn:#1f7a3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Naskh Arabic","Geist",system-ui,sans-serif;direction:rtl;overflow-x:clip;
+ padding:16px max(4vw,16px,env(safe-area-inset-right,0px)) 40px max(4vw,16px,env(safe-area-inset-left,0px))}
+.w{max-width:620px;margin:0 auto}
+h1{font-size:30px;line-height:1.2;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;min-height:46px;border:2px solid var(--ln);background:var(--card);color:var(--ink);border-radius:14px;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:10px 14px;width:100%;min-height:48px}
+input:focus,button:focus-visible{outline:3px solid var(--rd);outline-offset:1px}
+.box{background:var(--card);border-radius:18px;padding:14px;margin-bottom:14px;border:1px solid var(--ln)}
+.res{display:grid;gap:6px;margin-top:8px}
+.res button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;text-align:right;cursor:pointer}
+.res button b{font-weight:700}
+.res small,.mut{color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border:0}
+.qty{display:flex;align-items:center;gap:6px;direction:ltr}
+.qty button{width:44px;height:44px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);font:700 22px Geist,sans-serif;cursor:pointer}
+.qty input{width:64px;text-align:center;padding:6px;min-height:44px}
+.x{border:0;background:none;color:var(--rd);font:inherit;font-size:14px;cursor:pointer;padding:4px 0}
+.lbl{display:block;font-weight:700;margin:4px 0 6px}
+.slip{background:#fff;color:#111;border-radius:6px;padding:22px 20px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:16px;position:relative}
+.slip::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:12px;background:linear-gradient(-45deg,transparent 6px,#fff 6px) 0 0/12px 12px,linear-gradient(45deg,transparent 6px,#fff 6px) 0 0/12px 12px}
+.slip h2{margin:0;font-size:26px;text-align:center;line-height:1.3}
+.slip .ph{text-align:center;font:600 14px Geist,sans-serif;color:#444;direction:ltr}
+.slip .meta{display:flex;justify-content:space-between;font-size:14px;color:#444;margin:10px 0;border-bottom:2px dashed #bbb;padding-bottom:8px;gap:8px;flex-wrap:wrap}
+.slip table{width:100%;border-collapse:collapse}
+.slip th{font-size:13px;color:#555;text-align:right;border-bottom:1px solid #ccc;padding:4px 2px;font-weight:700}
+.slip td{padding:7px 2px;border-bottom:1px solid #eee;vertical-align:top}
+.slip .n{direction:ltr;text-align:left;font-family:Geist,sans-serif;white-space:nowrap}
+.slip .tot td{border:0;font-weight:700}
+.slip .grand td{font-size:20px;border-top:2px solid #111;padding-top:10px}
+.slip .thx{text-align:center;color:#555;font-size:14px;margin-top:12px}
+.act{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.act button{flex:1;min-height:48px;border-radius:14px;border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--gn);color:#fff}
+.act button.k{background:var(--card);color:var(--ink);border:2px solid var(--ln)}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.rate input{direction:ltr;text-align:left;font-family:Geist,sans-serif}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.empty{color:var(--mut);text-align:center;padding:18px 0}
+</style>
+
+<div class="w">
+  <h1>آرڈر پرچہ</h1>
+  <p class="sub">آئٹم سرچ کریں، تعداد لکھیں، ڈی سی ڈالیں، پرچہ تیار۔</p>
+  <div class="tabs"><button id="t1" class="on">پرچہ بنائیں</button><button id="t2">ریٹ لسٹ</button></div>
+
+  <section id="vOrder">
+    <div class="box">
+      <input id="q" type="search" placeholder="آئٹم لکھیں… (مثلاً ہیپٹا، گرائپ، hepta)" autocomplete="off">
+      <div class="res" id="res"></div>
+    </div>
+    <div class="box">
+      <span class="lbl">آرڈر</span>
+      <div id="list"></div>
+    </div>
+    <div class="box">
+      <label class="lbl" for="cust">کسٹمر کا نام / شہر</label>
+      <input id="cust" placeholder="مثلاً عثمان صاحب، لسبیلہ">
+      <label class="lbl" for="dc" style="margin-top:12px">ڈی سی (ڈلیوری چارجز)</label>
+      <input id="dc" type="number" inputmode="numeric" placeholder="0" style="direction:ltr;text-align:left">
+    </div>
+    <div class="slip" id="slip"></div>
+    <div class="act"><button id="copy">پرچہ کاپی کریں (واٹس ایپ کے لیے)</button><button id="clr" class="k">نیا پرچہ</button></div>
+    <p class="note" id="msg">پرچے کا اسکرین شاٹ لے کر بھی بھیج سکتے ہیں۔</p>
+  </section>
+
+  <section id="vRates" hidden>
+    <div class="box">
+      <span class="lbl">ریٹ (روپے)</span>
+      <div id="rates"></div>
+      <p class="note">ریٹ بدلتے ہی محفوظ ہو جاتا ہے، اسی فون پر یاد رہے گا۔</p>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const P=[
+ {id:"hs300",n:"ہیپٹا سیف 300 ml",k:"hepta sef heptasef 300 ہیپٹا ہیپٹاسیف"},
+ {id:"hs1",n:"ہیپٹا سیف 1 لیٹر",k:"hepta sef heptasef 1 litre liter ہیپٹا ہیپٹاسیف"},
+ {id:"hs5",n:"ہیپٹا سیف 5 لیٹر",k:"hepta sef heptasef 5 litre liter ہیپٹا ہیپٹاسیف"},
+ {id:"gw1",n:"گرائپ واٹر 1 لیٹر",k:"gripe water 1 litre گرائپ"},
+ {id:"gw5",n:"گرائپ واٹر 5 لیٹر",k:"gripe water 5 litre گرائپ"},
+ {id:"hg",n:"ہیوی گولڈ (بیگ)",k:"heavy gold bag ہیوی گولڈ"},
+ {id:"mv",n:"میگا وی مکس (بیگ)",k:"mega vmix v-mix vimix megavimix bag میگا وی مکس ویمکس"},
+ {id:"ls",n:"لیکٹو سول (بیگ)",k:"lacto sol lactosol bag لیکٹو لیکٹوسول"},
+ {id:"cd",n:"کیلسول ڈی",k:"calsol d calsold calcium کیلسول کینسل"}
+];
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let R=ld("kt_rates",{}), O=ld("kt_order",[]);
+const fmt=n=>Math.round(n).toLocaleString("en-PK");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()};
+const name=id=>P.find(p=>p.id===id).n;
+
+function search(){
+  const t=$("#q").value.trim().toLowerCase();
+  const hits=t?P.filter(p=>(p.n+" "+p.k).toLowerCase().includes(t)):[];
+  $("#res").innerHTML=hits.map(p=>`<button data-id="${p.id}"><b>${p.n}</b><small>${R[p.id]?"Rs "+fmt(R[p.id]):"ریٹ نہیں"}</small></button>`).join("")||(t?'<div class="empty">کوئی آئٹم نہیں ملا</div>':"");
+}
+function add(id){const o=O.find(x=>x.id===id);o?o.q++:O.push({id,q:1});$("#q").value="";search();save();$("#q").focus()}
+function save(){sv("kt_order",O);drawList();drawSlip()}
+function drawList(){
+  $("#list").innerHTML=O.length?O.map((o,i)=>`<div class="row"><div><div>${name(o.id)}</div><button class="x" data-del="${i}">ہٹائیں</button></div>
+  <div class="qty"><button data-m="${i}" aria-label="کم">−</button><input id="q_${o.id}" type="number" inputmode="numeric" value="${o.q}" data-i="${i}"><button data-p="${i}" aria-label="زیادہ">+</button></div></div>`).join(""):'<div class="empty">ابھی کوئی آئٹم نہیں۔ اوپر سرچ کریں۔</div>';
+}
+function totals(){
+  let sub=0,miss=false;
+  const rows=O.map(o=>{const r=+R[o.id]||0;if(!r)miss=true;const a=r*o.q;sub+=a;return{...o,r,a}});
+  const dc=+$("#dc").value||0;return{rows,sub,dc,tot:sub+dc,miss};
+}
+function drawSlip(){
+  const t=totals(),c=$("#cust").value.trim();
+  $("#slip").innerHTML=`<h2>خیبر ٹریڈرز</h2><div class="ph">Denso Hall, Karachi · 0310-2999262</div>
+  <div class="meta"><span>${c?esc(c):"کسٹمر: —"}</span><span style="direction:ltr">${today()}</span></div>
+  <table><thead><tr><th>آئٹم</th><th>تعداد</th><th>ریٹ</th><th style="text-align:left">رقم</th></tr></thead><tbody>
+  ${t.rows.map(r=>`<tr><td>${name(r.id)}</td><td class="n" style="text-align:right">${r.q}</td><td class="n" style="text-align:right">${r.r?fmt(r.r):"—"}</td><td class="n">${r.r?fmt(r.a):"—"}</td></tr>`).join("")||'<tr><td colspan="4" style="color:#888;text-align:center">کوئی آئٹم نہیں</td></tr>'}
+  <tr class="tot"><td colspan="3">ٹوٹل</td><td class="n">${fmt(t.sub)}</td></tr>
+  <tr class="tot"><td colspan="3">ڈی سی</td><td class="n">${fmt(t.dc)}</td></tr>
+  <tr class="tot grand"><td colspan="3">کل رقم</td><td class="n">Rs ${fmt(t.tot)}</td></tr></tbody></table>
+  <div class="thx">شکریہ!</div>`;
+  $("#msg").textContent=t.miss?"کچھ آئٹمز کا ریٹ نہیں لکھا، \"ریٹ لسٹ\" میں جا کر لکھ دیں۔":"پرچے کا اسکرین شاٹ لے کر بھی بھیج سکتے ہیں۔";
+}
+function drawRates(){
+  $("#rates").innerHTML=P.map(p=>`<div class="rate"><label for="r_${p.id}">${p.n}</label><input id="r_${p.id}" type="number" inputmode="numeric" placeholder="ریٹ" value="${R[p.id]??""}" data-r="${p.id}"></div>`).join("");
+}
+function text(){
+  const t=totals(),c=$("#cust").value.trim();
+  return ["*خیبر ٹریڈرز* — آرڈر پرچہ",c?("کسٹمر: "+c):"",today(),"",
+   ...t.rows.map(r=>`${name(r.id)} × ${r.q}`+(r.r?` = Rs ${fmt(r.a)}`:"")),"",
+   "ٹوٹل: Rs "+fmt(t.sub),"ڈی سی: Rs "+fmt(t.dc),"*کل رقم: Rs "+fmt(t.tot)+"*"].filter((l,i)=>l!==""||i>2).join("\n");
+}
+$("#q").addEventListener("input",search);
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const b=$("#res button");if(b)add(b.dataset.id)}});
+$("#res").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)add(b.dataset.id)});
+$("#list").addEventListener("click",e=>{const d=e.target.dataset;
+  if(d.del!=null)O.splice(+d.del,1);else if(d.p!=null)O[+d.p].q++;else if(d.m!=null)O[+d.m].q=Math.max(1,O[+d.m].q-1);else return;save()});
+$("#list").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!=null){O[+i].q=Math.max(1,parseInt(e.target.value)||1);save()}});
+$("#dc").addEventListener("input",()=>{sv("kt_dc",$("#dc").value);drawSlip()});
+$("#cust").addEventListener("input",()=>{sv("kt_cust",$("#cust").value);drawSlip()});
+$("#rates").addEventListener("input",e=>{const id=e.target.dataset.r;if(!id)return;const v=parseFloat(e.target.value);if(v>0)R[id]=v;else delete R[id];sv("kt_rates",R);drawSlip()});
+$("#copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text());$("#msg").textContent="پرچہ کاپی ہو گیا، اب واٹس ایپ میں پیسٹ کریں۔"}catch(e){$("#msg").textContent="کاپی نہیں ہو سکا، اسکرین شاٹ لے لیں۔"}});
+$("#clr").addEventListener("click",()=>{if($("#clr").dataset.s){O=[];$("#dc").value="";$("#cust").value="";sv("kt_dc","");sv("kt_cust","");delete $("#clr").dataset.s;$("#clr").textContent="نیا پرچہ";save()}else{$("#clr").dataset.s=1;$("#clr").textContent="پکا؟ دوبارہ دبائیں"}});
+const tab=r=>{$("#vOrder").hidden=r;$("#vRates").hidden=!r;$("#t1").classList.toggle("on",!r);$("#t2").classList.toggle("on",r);if(r)drawRates();else{search();drawSlip()}};
+$("#t1").addEventListener("click",()=>tab(false));$("#t2").addEventListener("click",()=>tab(true));
+$("#dc").value=ld("kt_dc","");$("#cust").value=ld("kt_cust","");
+drawList();drawSlip();
+}
+</script>

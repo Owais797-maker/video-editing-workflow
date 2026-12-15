@@ -1,0 +1,148 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noori"; src: url("assets/fonts/jnn.ttf"); }
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "MBK"; src: url("assets/fonts/mbk.ttf"); font-weight: 900; }
+      :root { --rd: #d7232e; --yl: #ffd21f; --bl: #1e3fa0; --pu: #6b2a8f; }
+      html, body { margin: 0; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+      .vid { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .cen { position: absolute; left: 0; right: 0; text-align: center; }
+      .sc { position: absolute; inset: 0; }
+      #cine { position: absolute; inset: 0; pointer-events: none; }
+      #cine .tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,165,70,.17), rgba(30,63,160,.12)); mix-blend-mode: soft-light; }
+      #cine .mask { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.2) 17%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 56%, rgba(0,0,0,.45) 72%, rgba(0,0,0,.85) 100%); }
+      #cine .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+      .ew { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .08em .28em; margin-bottom: -.28em; }
+      .ew > span { display: inline-block; }
+      .wl { display: inline-block; background: #fff; color: #151515; border-radius: 18px; padding: 12px 36px 2px; font-family: "Aslam"; font-size: 76px; line-height: 1.2; white-space: nowrap; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+      .plate { display: inline-block; background: var(--rd); color: #fff; border-radius: 22px; padding: 18px 54px 6px; font-family: "Aslam"; font-size: 150px; line-height: 1.2; white-space: nowrap; box-shadow: 0 10px 0 #7d0f17, 0 22px 50px rgba(0,0,0,.5); }
+      .cap { font-family: "Aslam"; font-size: 86px; line-height: 1.3; color: #fff; text-shadow: 0 5px 0 rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.8); white-space: nowrap; }
+      .cap b { font-weight: normal; color: var(--yl); }
+      .star { display: inline-block; font-family: "Noori"; font-size: 52px; line-height: 1.4; color: #fff; background: rgba(0,0,0,.5); border: 2px solid rgba(255,210,31,.7); border-radius: 40px; padding: 8px 30px 0; white-space: nowrap; }
+      .star b { font-weight: normal; color: var(--yl); }
+      .nt { position: absolute; right: 70px; top: 1150px; display: flex; align-items: stretch; direction: rtl; opacity: 0; }
+      .nt .bar { width: 12px; background: var(--yl); border-radius: 6px; }
+      .nt .tx { padding: 6px 22px 0 0; }
+      .nt .n { font-family: "Aslam"; font-size: 84px; color: #fff; line-height: 1.2; text-shadow: 0 4px 20px rgba(0,0,0,.7); white-space: nowrap; }
+      .nt .r { font-family: "Noori"; font-size: 48px; color: var(--yl); line-height: 1.3; text-shadow: 0 4px 20px rgba(0,0,0,.8); white-space: nowrap; }
+      .chip { display: inline-flex; align-items: center; gap: 18px; direction: rtl; background: rgba(255,255,255,.97); border-radius: 30px; padding: 12px 36px 4px 30px; box-shadow: 0 16px 40px rgba(0,0,0,.45); white-space: nowrap; }
+      .chip i { width: 26px; height: 26px; border-radius: 50%; margin-bottom: 10px; flex: none; }
+      .chip .p { font-family: "Aslam"; font-size: 80px; color: #151515; line-height: 1.2; }
+      .chip .s { font-family: "Noori"; font-size: 50px; color: #666; line-height: 1.3; padding-bottom: 4px; }
+      .stk { display: inline-block; background: var(--yl); color: #2a1a00; border-radius: 22px; padding: 14px 40px 4px; font-family: "Aslam"; font-size: 84px; line-height: 1.2; white-space: nowrap; box-shadow: 0 10px 0 #b38f00, 0 22px 44px rgba(0,0,0,.45); }
+      .fun { display: inline-block; background: #fff; color: var(--rd); border-radius: 26px; padding: 16px 44px 6px; font-family: "Aslam"; font-size: 104px; line-height: 1.2; white-space: nowrap; box-shadow: 0 10px 0 var(--rd), 0 24px 50px rgba(0,0,0,.45); }
+      .pin { display: inline-block; background: rgba(0,0,0,.6); color: #fff; border-radius: 40px; padding: 10px 34px 2px; font-family: "Aslam"; font-size: 66px; line-height: 1.25; white-space: nowrap; border: 3px solid rgba(255,255,255,.7); }
+      .thx { font-family: "Aslam"; font-size: 150px; line-height: 1.2; color: #fff; white-space: nowrap; text-shadow: 0 8px 0 rgba(0,0,0,.45), 0 14px 40px rgba(0,0,0,.8); }
+      .thx b { font-weight: normal; color: var(--yl); }
+      .tr { display: inline-block; background: rgba(255,255,255,.95); color: #151515; border-radius: 26px; padding: 14px 40px 6px; font-family: "Noori"; font-size: 58px; line-height: 1.5; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+      .tr b { font-weight: normal; color: var(--rd); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.6" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v1" class="vid clip" src="assets/video/h1.mp4" muted data-start="0" data-duration="1.8" data-track-index="0"></video>
+      <video id="v2" class="vid clip" src="assets/video/h2.mp4" muted data-start="1.8" data-duration="2.55" data-track-index="1"></video>
+      <video id="v3" class="vid clip" src="assets/video/dk.mp4" muted data-start="4.35" data-duration="2.62" data-track-index="0"></video>
+      <video id="v4" class="vid clip" src="assets/video/bt.mp4" muted data-start="6.97" data-duration="2.62" data-track-index="1"></video>
+      <video id="v5" class="vid clip" src="assets/video/hg.mp4" muted data-start="9.59" data-duration="4.01" data-track-index="0"></video>
+      <video id="v6" class="vid clip" src="assets/video/of.mp4" muted data-start="13.6" data-duration="5.33" data-track-index="1"></video>
+      <video id="v7" class="vid clip" src="assets/video/en.mp4" muted data-start="18.93" data-duration="5.67" data-track-index="0"></video>
+
+      <div id="cine" class="clip" data-start="0" data-duration="24.6" data-track-index="2"><div class="tint"></div><div class="mask"></div><div class="vig"></div></div>
+
+      <div id="s1" class="sc clip" data-start="0" data-duration="4.35" data-track-index="3">
+        <div class="cen" style="top:300px"><div class="wl" id="h0">دہلی کالونی کے</div></div>
+        <div class="cen" style="top:430px"><div class="plate" id="h1">ماموں!</div></div>
+        <div class="cen" style="top:1460px" id="h2"><div class="star">⭐ پورا علاقہ <b>عزت</b> کرتا ہے</div></div>
+      </div>
+
+      <div id="s2" class="sc clip" data-start="4.35" data-duration="2.62" data-track-index="3">
+        <div class="nt" id="nt"><div class="bar"></div><div class="tx"><div class="n">ماموں</div><div class="r">استاد، دہلی کالونی</div></div></div>
+        <div class="cen" style="top:1450px" id="q1"><div class="cap">آج <b>خود</b> دکان پر آئے!</div></div>
+      </div>
+
+      <div id="s3" class="sc clip" data-start="6.97" data-duration="2.62" data-track-index="3">
+        <div class="cen" style="top:1250px" id="c1"><div class="chip"><i style="background:#7b2d8e"></i><span class="p">ہیپٹا سیف</span><span class="s">· لیٹر</span></div></div>
+        <div class="cen" style="top:1410px" id="c2"><div class="chip"><i style="background:#e0218a"></i><span class="p">گرائپ واٹر</span><span class="s">· لیٹر</span></div></div>
+      </div>
+
+      <div id="s4" class="sc clip" data-start="9.59" data-duration="4.01" data-track-index="3">
+        <div class="cen" style="top:1270px" id="c3"><div class="chip"><i style="background:var(--bl)"></i><span class="p">ہیوی گولڈ</span><span class="s">· 5 اِن 1</span></div></div>
+        <div class="cen" style="top:1440px" id="c4"><div class="stk">کم سے کم 8 کلو!</div></div>
+      </div>
+
+      <div id="s5" class="sc clip" data-start="13.6" data-duration="5.33" data-track-index="3">
+        <div class="cen" style="top:380px" id="f1"><div class="fun">اتفاق دیکھیں! 😄</div></div>
+        <div class="cen" style="top:1270px" id="f2"><div class="pin">📍 ماموں کا آفس</div></div>
+        <div class="cen" style="top:1430px" id="f3"><div class="cap">یہاں بھی <b>مسکراتے</b> ملے!</div></div>
+      </div>
+
+      <div id="s6" class="sc clip" data-start="18.93" data-duration="5.67" data-track-index="3">
+        <div class="cen" style="top:1180px"><div class="thx"><span class="ew"><span>شکریہ <b>ماموں!</b></span></span></div></div>
+        <div class="cen" style="top:1400px" id="t1"><div class="tr">آپ جیسوں کا <b>بھروسہ</b> ہی<br>ہماری اصل کمائی ہے</div></div>
+      </div>
+
+      <div id="flash" class="clip" data-start="0" data-duration="24.6" data-track-index="8"></div>
+
+      <audio id="vo1" data-start="0.1" data-duration="4.19" src="assets/audio/vo1.wav" data-volume="1"></audio>
+      <audio id="vo2" data-start="4.35" data-duration="19.68" src="assets/audio/vo2.wav" data-volume="1"></audio>
+      <audio id="x0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.2"></audio>
+      <audio id="x1" data-start="2.6" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.1"></audio>
+      <audio id="x2" data-start="4.27" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.13"></audio>
+      <audio id="x3" data-start="6.89" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.13"></audio>
+      <audio id="x4" data-start="7.62" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.14"></audio>
+      <audio id="x5" data-start="8.9" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.14"></audio>
+      <audio id="x6" data-start="9.51" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.13"></audio>
+      <audio id="x7" data-start="10.5" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.14"></audio>
+      <audio id="x8" data-start="11.45" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.12"></audio>
+      <audio id="x9" data-start="13.52" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.16"></audio>
+      <audio id="x10" data-start="13.83" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.15"></audio>
+      <audio id="x11" data-start="15.8" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.22"></audio>
+      <audio id="x12" data-start="18.85" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.13"></audio>
+      <audio id="x13" data-start="20.17" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.13"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const cut = (s, t) => { tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t); tl.fromTo(s, { scale: 1.16, filter: "blur(8px)" }, { scale: 1.05, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, t); };
+      const drift = (s, t, d) => tl.to(s, { scale: 1.0, duration: d, ease: "none" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2.4)" }, t);
+      // hook: punch-in, plate on frame 1
+      tl.fromTo("#v1", { scale: 1.28 }, { scale: 1.08, duration: 0.45, ease: "power3.out" }, 0); drift("#v1", 0.45, 1.35);
+      tl.fromTo("#h1", { scale: 1.15 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
+      tl.to("#h1", { rotation: -2, duration: 0.2 }, 1.0);
+      cut("#v2", 1.8); drift("#v2", 2.12, 2.2);
+      pop("#h2", 2.6);
+      // ustad
+      cut("#v3", 4.35); drift("#v3", 4.67, 2.3);
+      tl.fromTo("#nt", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.4);
+      tl.fromTo("#q1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25 }, 5.7);
+      // products
+      cut("#v4", 6.97); drift("#v4", 7.29, 2.3);
+      pop("#c1", 7.62); pop("#c2", 8.9);
+      cut("#v5", 9.59); drift("#v5", 9.91, 3.7);
+      pop("#c3", 10.5);
+      tl.fromTo("#c4", { opacity: 0, scale: 2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.3, ease: "power4.in" }, 11.45);
+      // ittefaq: whip pan
+      tl.fromTo("#v6", { xPercent: -100, filter: "blur(14px)" }, { xPercent: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 13.6);
+      tl.fromTo("#v6", { scale: 1.05 }, { scale: 1.0, duration: 5.0, ease: "none" }, 13.95);
+      tl.fromTo("#f1", { opacity: 0, scale: 0.3, rotation: 8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2.6)" }, 13.83);
+      tl.to("#f1", { rotation: 3, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, 14.3);
+      tl.to("#f1", { opacity: 0, y: -40, duration: 0.25 }, 15.6);
+      pop("#f2", 15.8);
+      tl.to("#f2", { opacity: 0, duration: 0.2 }, 18.1);
+      tl.fromTo("#f3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 18.2);
+      // thanks
+      cut("#v7", 18.93); drift("#v7", 19.25, 5.3);
+      tl.fromTo("#s6 .ew > span", { yPercent: 120 }, { yPercent: 0, duration: 0.42, ease: "power4.out" }, 19.3);
+      pop("#t1", 21.7);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

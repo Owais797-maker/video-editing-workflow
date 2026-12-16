@@ -90,12 +90,10 @@
       </div>
       <!-- contact card -->
       <div id="s8" class="sc clip" data-start="28.4" data-duration="8.2" data-track-index="4">
-        <div class="card" id="cc" style="top:1060px;text-align:center">
-          <div class="en" style="font-size:28px;color:#F2B634">CONTACT</div>
-          <div class="asl" style="font-size:96px;margin-top:4px">دانش استاد</div>
-          <div class="rule" id="cr" style="width:300px;margin:8px auto 14px"></div>
-          <div class="phone" id="ph">+92 345 3200446</div>
-          <div class="plate" id="vn" style="display:inline-block;font-size:60px;margin-top:22px">🎙️ صرف وائس نوٹ بھیجیں</div>
+        <div class="card" id="cc" style="top:1175px;text-align:center;padding:22px 40px 22px">
+          <div class="asl" style="font-size:72px;text-shadow:none">دانش استاد <span class="en" style="font-size:24px;color:#F2B634;vertical-align:middle">CONTACT</span></div>
+          <div class="phone" id="ph" style="font-size:70px;margin-top:2px">+92 345 3200446</div>
+          <div class="plate" id="vn" style="display:inline-block;font-size:46px;margin-top:12px;padding:12px 30px 4px">🎙️ صرف وائس نوٹ بھیجیں</div>
         </div>
       </div>
       <div id="fl" class="flash clip" data-start="0" data-duration="36.6" data-track-index="5"></div>
@@ -150,8 +148,7 @@
         tl.to(["#fc"], { opacity: 0, duration: 0.25 }, 27.3);
         // contact
         tl.from("#cc", { y: 90, opacity: 0, duration: 0.5, ease: E }, 28.4);
-        tl.from("#cr", { scaleX: 0, duration: 0.5, ease: E }, 28.8);
-        tl.from("#ph", { opacity: 0, y: 20, duration: 0.4, ease: E }, 29.0);
+                tl.from("#ph", { opacity: 0, y: 20, duration: 0.4, ease: E }, 29.0);
         tl.from("#vn", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 33.5);
         window.__timelines = window.__timelines || {};
         window.__timelines["main"] = tl;

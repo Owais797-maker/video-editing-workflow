@@ -105,6 +105,11 @@ ranking-list, storytelling, shape-shift, picture-stack, scene-switch, visual-not
 HyperFrames). Setup per session: `bash vendor/claude-editing-skills/kit/setup.sh`. They want GROQ_API_KEY for transcripts;
 without it use our local `tools/transcribe.py` words instead.
 
+**LEMO-OPUSCAR (owner 2026-12-16, "install this skill"):** `.claude/skills/lemo-opuscar` (github lemomo-ai/lemo-opuscar;
+code MIT, docs CC BY-NC 4.0 + permission to use them for our own films incl. commercial; films we make are ours, no credit
+needed). 99 code-made film styles (oil painting, ukiyo-e, blueprint, satellite briefing, product teardown ...). Per session:
+`sh .claude/skills/lemo-opuscar/scripts/setup.sh` (library -> ~/lemo-opuscar) then `... setup.sh deps`. Never commit the library.
+
 **OWN EDITING SKILLS (2026-12-13, like the "10 Claude video skills" reel):** `.claude/skills/kt-*`: kt-rough-cut
 (`tools/rough_cut.py`: stumbles, fillers, retakes, pauses), kt-silence-cut, kt-clean-audio, kt-color-grade, kt-sound-fx,
 kt-bg-music, kt-broll, kt-punch-zoom, kt-urdu-captions, kt-final-check (`tools/fx.sh` clean/grade/sdr/duck/loud). Use them.

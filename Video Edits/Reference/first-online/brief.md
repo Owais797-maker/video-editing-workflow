@@ -40,4 +40,4 @@
 - آخری تاریخ:
 
 ## Brief (2026-12-16)
-Dispatch to Ahmed Raza bhai (First Online): 4 bags Buttery Milk + 28 cans Life Gripe Water 5 L, in a loader. Owner wants a STRONG hook (last 4-5 hooks were weak). Buttery Milk = fast weight gain; gripe water in water = digestion tight. Footage a.mp4 is low-res WhatsApp (474x850); Buttery Milk bag shows price Rs.55000 -> hide it. Script given (Achird), waiting for VO wav.
+Dispatch to Ahmed Raza bhai (First Online): 4 bags Buttery Milk + 28 cans Life Gripe Water 5 L, in a loader. Owner wants a STRONG hook (last 4-5 hooks were weak). Buttery Milk = fast weight gain; gripe water in water = digestion tight. Footage a.mp4 is low-res WhatsApp (474x850); Buttery Milk bag shows price Rs.55000: owner says NO need to hide it (2026-12-16). Script given (Achird), waiting for VO wav.

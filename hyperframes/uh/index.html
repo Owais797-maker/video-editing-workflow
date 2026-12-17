@@ -38,8 +38,7 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="21.2" data-width="1080" data-height="1920" data-fps="30">
-      <video id="v0" class="vid clip" src="assets/video/g2.mp4" muted data-start="0" data-duration="2.63" data-track-index="0"></video>
-      <video id="v1" class="vid clip" src="assets/video/c4.mp4" muted data-start="2.63" data-duration="2.97" data-track-index="1"></video>
+      <video id="v1" class="vid clip" src="assets/video/c4s.mp4" muted data-start="0" data-duration="5.6" data-track-index="1"></video>
       <video id="v2" class="vid clip" src="assets/video/c2.mp4" muted data-start="5.6" data-duration="3.63" data-track-index="0"></video>
       <video id="v3" class="vid clip" src="assets/video/c1.mp4" muted data-start="9.23" data-duration="2.73" data-track-index="1"></video>
       <video id="v4" class="vid clip" src="assets/video/c3.mp4" muted data-start="11.96" data-duration="4.17" data-track-index="0"></video>
@@ -47,9 +46,8 @@
 
       <!-- hook -->
       <div id="s1" class="sc clip" data-start="0" data-duration="2.63" data-track-index="3">
-        <div class="cen" style="top:960px"><div class="plate" id="hp">برنس روڈ کی مشہور شخصیت!</div></div>
-        <div class="cen" style="top:1150px"><div class="np gd" id="hs" style="font-size:62px">صرف کھانے نہیں… 😎</div></div>
-        <div class="cen" style="top:1320px"><div class="credit">🎥 فیروز شاکر گوٹ فارم (روف ٹاپ)</div></div>
+        <div class="cen" style="top:1130px"><div class="plate" id="hp">برنس روڈ کی مشہور شخصیت!</div></div>
+        <div class="cen" style="top:1320px"><div class="np gd" id="hs" style="font-size:62px">صرف کھانے نہیں… 😎</div></div>
       </div>
       <!-- name reveal -->
       <div id="s2" class="sc clip" data-start="2.63" data-duration="2.97" data-track-index="3">
@@ -112,13 +110,12 @@
       <script>
         window.__timelines = window.__timelines || {};
         const tl = gsap.timeline({ paused: true });
-        tl.fromTo("#v0", { scale: 1.22 }, { scale: 1.06, duration: 0.45, ease: "power4.out" }, 0);
-        tl.to("#v0", { scale: 1.12, duration: 2.2, ease: "none" }, 0.45);
-        tl.fromTo("#v1", { scale: 1.0 }, { scale: 1.12, duration: 2.97, ease: "none" }, 2.63);
+        tl.fromTo("#v1", { scale: 1.2 }, { scale: 1.04, duration: 0.45, ease: "power4.out" }, 0);
+        tl.to("#v1", { scale: 1.14, duration: 5.15, ease: "none" }, 0.45);
         tl.fromTo("#v2", { scale: 1.1 }, { scale: 1.0, duration: 3.63, ease: "none" }, 5.6);
         tl.fromTo("#v3", { scale: 1.0 }, { scale: 1.1, duration: 2.73, ease: "none" }, 9.23);
         tl.fromTo("#v4", { scale: 1.08 }, { scale: 1.0, duration: 4.17, ease: "none" }, 11.96);
-        [2.63, 5.6, 9.23, 11.96].forEach((t) => tl.fromTo("#fl", { opacity: 0.7 }, { opacity: 0, duration: 0.2, immediateRender: false }, t));
+        [5.6, 9.23, 11.96].forEach((t) => tl.fromTo("#fl", { opacity: 0.7 }, { opacity: 0, duration: 0.2, immediateRender: false }, t));
         // hook
         tl.fromTo("#hp", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0);
         tl.from("#hs", { y: 30, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 1.9);

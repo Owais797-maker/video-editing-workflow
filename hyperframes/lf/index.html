@@ -35,7 +35,8 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="23.4" data-width="1080" data-height="1920" data-fps="30">
-      <video id="v1" class="vid clip" src="assets/video/g1.mp4" muted data-start="0" data-duration="2.8" data-track-index="0"></video>
+      <video id="v1" class="vid clip" src="assets/video/p2.mp4" muted data-start="0" data-duration="1.5" data-track-index="0"></video>
+      <video id="v0" class="vid clip" src="assets/video/p1.mp4" muted data-start="1.5" data-duration="1.3" data-track-index="1"></video>
       <div id="sg" class="sc clip" data-start="2.8" data-duration="4.4" data-track-index="1">
         <img class="bgimg" src="assets/img/gymbg.jpg" alt="" />
         <img class="sign" id="sgi" src="assets/img/gym.jpg" alt="" />
@@ -50,7 +51,6 @@
       <!-- hook -->
       <div id="s1" class="sc clip" data-start="0" data-duration="2.8" data-track-index="3">
         <div class="cen" style="top:1080px"><div class="plate" id="hp">جم والے بھائی کے جانور بھی فِٹ! 💪</div></div>
-        <div class="cen" style="top:1250px"><div class="credit">🎥 فیروز شاکر گوٹ فارم (روف ٹاپ)</div></div>
       </div>
       <!-- gym sign -->
       <div id="s2" class="sc clip" data-start="2.8" data-duration="4.4" data-track-index="3">
@@ -108,13 +108,14 @@
         window.__timelines = window.__timelines || {};
         const tl = gsap.timeline({ paused: true });
         tl.fromTo("#v1", { scale: 1.2 }, { scale: 1.05, duration: 0.45, ease: "power4.out" }, 0);
-        tl.to("#v1", { scale: 1.1, duration: 2.35, ease: "none" }, 0.45);
+        tl.to("#v1", { scale: 1.1, duration: 1.05, ease: "none" }, 0.45);
+        tl.fromTo("#v0", { scale: 1.12 }, { scale: 1.02, duration: 1.3, ease: "none" }, 1.5);
         tl.fromTo("#sgi", { scale: 1.0 }, { scale: 1.1, duration: 4.4, ease: "none" }, 2.8);
         tl.fromTo("#v2", { scale: 1.0 }, { scale: 1.1, duration: 1.75, ease: "none" }, 7.2);
         tl.fromTo("#v3", { scale: 1.1 }, { scale: 1.0, duration: 1.45, ease: "none" }, 8.95);
         tl.fromTo("#v4", { scale: 1.0 }, { scale: 1.08, duration: 2.45, ease: "none" }, 10.4);
         tl.fromTo("#v5", { scale: 1.0 }, { scale: 1.08, duration: 6.3, ease: "none" }, 12.85);
-        [2.8, 7.2, 8.95, 10.4, 12.85].forEach((t) => tl.fromTo("#fl", { opacity: 0.7 }, { opacity: 0, duration: 0.2, immediateRender: false }, t));
+        [1.5, 2.8, 7.2, 8.95, 10.4, 12.85].forEach((t) => tl.fromTo("#fl", { opacity: 0.7 }, { opacity: 0, duration: 0.2, immediateRender: false }, t));
         // hook (visible on frame 1)
         tl.fromTo("#hp", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0);
         tl.from("#n1", { scale: 0.5, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 2.95);

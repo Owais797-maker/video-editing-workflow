@@ -1,0 +1,194 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Noori"; src: url("assets/fonts/jnn.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+      .vid { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .sc { position: absolute; inset: 0; }
+      .cine { position: absolute; inset: 0; pointer-events: none; }
+      .cine .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 50%, rgba(0,0,0,.5) 100%); }
+      .cine .grad { position: absolute; left: 0; right: 0; bottom: 0; height: 1000px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.65)); }
+      .cen { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; }
+      .plate { font-family: "Noori"; color: #fff; background: #D7262E; border-radius: 24px; padding: 20px 40px 8px; line-height: 1.3; font-size: 90px; box-shadow: 0 16px 40px rgba(0,0,0,.35); white-space: nowrap; }
+      .np { font-family: "Noori"; color: #fff; border-radius: 22px; padding: 16px 36px 6px; line-height: 1.3; font-size: 66px; box-shadow: 0 14px 34px rgba(0,0,0,.35); white-space: nowrap; }
+      .bl { background: #1E3FA0; } .gd { background: #C9A227; color: #1a1a1a; } .wh { background: #fff; color: #1a1a1a; } .gn { background: #1E8E4E; }
+      .soft { font-family: "Noori"; color: #fff; font-size: 70px; line-height: 1.4; text-align: center; text-shadow: 0 4px 16px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.8); white-space: nowrap; }
+      .soft b { font-weight: normal; color: #ff5a5a; }
+      .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+      .pbg { position: absolute; inset: 0; background: #F6F3EA; }
+      .pbg:after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(30,63,160,.1) 2px, transparent 2px); background-size: 34px 34px; }
+      .cut { position: absolute; object-fit: contain; filter: drop-shadow(0 34px 36px rgba(10,20,60,.35)); }
+      .ink { font-family: "Aslam"; color: #1E3FA0; line-height: 1.15; text-align: center; text-shadow: 0 5px 0 rgba(201,162,39,.45); }
+      .row { font-family: "Noori"; color: #fff; background: rgba(16,24,56,.86); border-right: 12px solid #C9A227; border-radius: 18px; padding: 12px 32px 2px; line-height: 1.3; font-size: 60px; white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+      .row i { font-style: normal; color: #5BE38B; }
+      .chip { font-family: "Noori"; color: #1a1a1a; background: #fff; border-radius: 999px; padding: 12px 34px 2px; line-height: 1.3; font-size: 62px; white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+      .endbg { position: absolute; inset: 0; background: linear-gradient(170deg, #1E3FA0 0%, #14286b 100%); }
+      .endbg:after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(201,162,39,.18) 2px, transparent 2px); background-size: 34px 34px; }
+      .halo { position: absolute; left: 190px; top: 260px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,39,.55) 0%, rgba(201,162,39,0) 70%); }
+      .bar { position: absolute; left: 0; width: 1080px; height: 640px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v0" class="vid clip" src="assets/video/h.mp4" muted data-start="0" data-duration="3.2" data-track-index="0"></video>
+      <video id="v1" class="vid clip" src="assets/video/e1.mp4" muted data-start="3.2" data-duration="3.0" data-track-index="1"></video>
+      <video id="v2" class="vid clip" src="assets/video/e2.mp4" muted data-start="6.2" data-duration="2.2" data-track-index="0"></video>
+      <video id="v3" class="vid clip" src="assets/video/e3.mp4" muted data-start="8.4" data-duration="2.4" data-track-index="1"></video>
+      <video id="v4" class="vid clip" src="assets/video/e4.mp4" muted data-start="10.8" data-duration="2.8" data-track-index="0"></video>
+      <video id="v5" class="vid clip" src="assets/video/b1.mp4" muted data-start="13.6" data-duration="2.7" data-track-index="1"></video>
+      <video id="v6" class="vid clip" src="assets/video/c3.mp4" muted data-start="20.6" data-duration="5.8" data-track-index="0"></video>
+      <video id="v7" class="vid clip" src="assets/video/rc.mp4" muted data-start="26.4" data-duration="3.23" data-track-index="1"></video>
+      <video id="v8" class="vid clip" src="assets/video/c5.mp4" muted data-start="29.63" data-duration="3.3" data-track-index="0"></video>
+      <video id="v9" class="vid clip" src="assets/video/c1.mp4" muted data-start="32.93" data-duration="3.97" data-track-index="1"></video>
+      <div id="k1" class="cine clip" data-start="0" data-duration="16.3" data-track-index="2"><div class="grad"></div><div class="vig"></div></div>
+      <div id="k2" class="cine clip" data-start="20.6" data-duration="16.3" data-track-index="2"><div class="grad"></div><div class="vig"></div></div>
+
+      <!-- hook -->
+      <div id="s0" class="cen clip" style="top:1260px" data-start="0" data-duration="3.2" data-track-index="3"><div class="plate" id="hp">دودھ میں خون؟ تھن میں گلٹی؟ 😢</div></div>
+      <!-- emotional -->
+      <div id="s1" class="cen clip" style="top:1250px" data-start="3.25" data-duration="2.95" data-track-index="3"><div class="soft" id="t1">جس جانور کے دودھ سے پورا گھر چلتا ہے…</div></div>
+      <div id="s2" class="cen clip" style="top:1250px" data-start="6.3" data-duration="2.1" data-track-index="3"><div class="soft" id="t2">اسی کے تھن میں <b>گلٹی</b>…</div></div>
+      <div id="s3" class="cen clip" style="top:1250px" data-start="8.75" data-duration="2.05" data-track-index="3"><div class="soft" id="t3">دودھ میں <b>خون</b>…</div></div>
+      <div id="s4" class="cen clip" style="top:1250px" data-start="10.9" data-duration="2.7" data-track-index="3"><div class="soft" id="t4">تو پالنے والے کا دل بیٹھ جاتا ہے 💔</div></div>
+      <!-- turn -->
+      <div id="s5" class="cen clip" style="top:1250px" data-start="13.6" data-duration="2.7" data-track-index="3"><div class="plate" id="b1">لیکن اب پریشانی نہیں! ✋</div></div>
+
+      <!-- product -->
+      <div id="s6" class="sc clip" data-start="16.3" data-duration="4.3" data-track-index="3">
+        <div class="pbg"></div>
+        <div class="cen" style="top:300px"><div class="ink" id="p0" style="font-size:150px">فائبرو کیئر</div></div>
+        <img class="cut" id="p1" src="assets/img/box.png" alt="" style="left:110px;top:470px;width:470px;height:960px" />
+        <div style="position:absolute;right:70px;top:760px;display:flex;flex-direction:column;gap:30px;align-items:flex-end">
+          <div class="np gn" id="p2">🌿 قدرتی جڑی بوٹیاں</div>
+          <div class="np bl" id="p3">خاص فارمولا ✓</div>
+          <div class="np gd" id="p4">تھنوں کے لیے</div>
+        </div>
+      </div>
+
+      <!-- symptoms -->
+      <div id="s7" class="sc clip" data-start="20.6" data-duration="5.8" data-track-index="3">
+        <div style="position:absolute;right:70px;top:1000px;display:flex;flex-direction:column;gap:18px;align-items:flex-end">
+          <div class="row" id="r1"><i>✓</i> تھنوں میں ناڑ</div>
+          <div class="row" id="r2"><i>✓</i> گلٹی</div>
+          <div class="row" id="r3"><i>✓</i> سوجن</div>
+          <div class="row" id="r4"><i>✓</i> دودھ میں خون / پھٹکڑیاں</div>
+        </div>
+      </div>
+      <!-- animals -->
+      <div id="s8" class="sc clip" data-start="26.4" data-duration="3.23" data-track-index="3">
+        <div class="cen" style="top:960px;gap:24px"><div class="chip" id="a1">🐄 گائے</div><div class="chip" id="a2">🐃 بھینس</div></div>
+        <div class="cen" style="top:1100px;gap:24px"><div class="chip" id="a3">🐐 بکری</div><div class="chip" id="a4">🐑 بھیڑ</div></div>
+        <div class="cen" style="top:1270px"><div class="plate" id="a5">سب کے لیے! ✓</div></div>
+      </div>
+      <!-- trust -->
+      <div id="s9" class="sc clip" data-start="29.63" data-duration="3.3" data-track-index="3">
+        <div class="cen" style="top:1110px"><div class="np wh" id="u1">اور بھروسہ دیکھیں 👇</div></div>
+        <div class="cen" style="top:1270px"><div class="plate" id="u2" style="font-size:84px">لوگ نام سے مانگتے ہیں! 🗣️</div></div>
+      </div>
+      <div id="s10" class="sc clip" data-start="32.93" data-duration="3.97" data-track-index="3">
+        <div class="cen" style="top:1130px"><div class="plate" id="y1">یاسر بھائی</div></div>
+        <div class="cen" style="top:1300px"><div class="np gd" id="y2">📦 ایک ساتھ <span id="cnt">250</span> سے 400 بوتلیں!</div></div>
+      </div>
+
+      <!-- end -->
+      <div id="s11" class="sc clip" data-start="36.9" data-duration="4.1" data-track-index="3">
+        <div class="endbg"></div>
+        <div class="halo"></div>
+        <img class="cut" id="e1" src="assets/img/box.png" alt="" style="left:325px;top:250px;width:430px;height:880px" />
+        <div class="cen" style="top:1190px"><div class="ink" id="e2" style="font-size:130px;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.35)">فائبرو کیئر</div></div>
+        <div class="cen" style="top:1350px;gap:22px"><div class="np gd" id="e3">صحت مند تھن ✓</div><div class="np wh" id="e4">صاف دودھ ✓</div></div>
+      </div>
+      <div class="sc clip" id="bars" data-start="36.6" data-duration="0.85" data-track-index="5">
+        <div class="bar" id="br1" style="top:0;background:#1E3FA0"></div>
+        <div class="bar" id="br2" style="top:640px;background:#C9A227"></div>
+        <div class="bar" id="br3" style="top:1280px;background:#D7262E"></div>
+      </div>
+
+      <div id="fl" class="flash clip" data-start="0" data-duration="41" data-track-index="6"></div>
+
+      <audio id="voh" data-start="0.05" data-duration="3.01" src="assets/audio/vo-h.wav" data-volume="1"></audio>
+      <audio id="voe" data-start="3.25" data-duration="10.26" src="assets/audio/vo-e.wav" data-volume="1"></audio>
+      <audio id="vob" data-start="13.75" data-duration="26.13" src="assets/audio/vo-b.wav" data-volume="1"></audio>
+      <audio id="x0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.2"></audio>
+      <audio id="x1" data-start="13.55" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.16"></audio>
+      <audio id="x2" data-start="16.25" data-duration="0.4" src="assets/audio/whoosh.wav" data-volume="0.12"></audio>
+      <audio id="x3" data-start="16.5" data-duration="0.6" src="assets/audio/ding.wav" data-volume="0.12"></audio>
+      <audio id="x4" data-start="20.55" data-duration="0.4" src="assets/audio/whoosh_fast.wav" data-volume="0.11"></audio>
+      <audio id="k1a" data-start="20.95" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
+      <audio id="k2a" data-start="21.9" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
+      <audio id="k3a" data-start="22.65" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
+      <audio id="k4a" data-start="23.57" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
+      <audio id="x5" data-start="26.37" data-duration="0.4" src="assets/audio/whoosh_fast.wav" data-volume="0.11"></audio>
+      <audio id="p1a" data-start="26.6" data-duration="0.3" src="assets/audio/pop.wav" data-volume="0.12"></audio>
+      <audio id="p2a" data-start="27.41" data-duration="0.3" src="assets/audio/pop.wav" data-volume="0.12"></audio>
+      <audio id="p3a" data-start="28.13" data-duration="0.3" src="assets/audio/pop.wav" data-volume="0.12"></audio>
+      <audio id="p4a" data-start="28.81" data-duration="0.3" src="assets/audio/pop.wav" data-volume="0.12"></audio>
+      <audio id="x6" data-start="29.6" data-duration="0.4" src="assets/audio/whoosh_fast.wav" data-volume="0.11"></audio>
+      <audio id="x7" data-start="32.9" data-duration="0.4" src="assets/audio/whoosh_fast.wav" data-volume="0.11"></audio>
+      <audio id="c1a" data-start="34.2" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.18"></audio>
+      <audio id="c2a" data-start="34.4" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.18"></audio>
+      <audio id="c3a" data-start="34.6" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.18"></audio>
+      <audio id="c4a" data-start="34.8" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.18"></audio>
+      <audio id="x8" data-start="36.6" data-duration="0.4" src="assets/audio/whoosh.wav" data-volume="0.13"></audio>
+      <audio id="x9" data-start="38.95" data-duration="0.6" src="assets/audio/ding.wav" data-volume="0.13"></audio>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#v0", { scale: 1.2 }, { scale: 1.05, duration: 0.45, ease: "power4.out" }, 0);
+        tl.to("#v0", { scale: 1.1, duration: 2.75, ease: "none" }, 0.45);
+        // slow, heavy pushes in the emotional part
+        [["#v1", 3.2, 3.0], ["#v2", 6.2, 2.2], ["#v3", 8.4, 2.4], ["#v4", 10.8, 2.8]].forEach(([v, s, d]) => tl.fromTo(v, { scale: 1.0 }, { scale: 1.07, duration: d, ease: "none" }, s));
+        tl.fromTo("#v5", { scale: 1.15 }, { scale: 1.02, duration: 2.7, ease: "power2.out" }, 13.6);
+        tl.fromTo("#v6", { scale: 1.0 }, { scale: 1.06, duration: 5.8, ease: "none" }, 20.6);
+        tl.fromTo("#v7", { scale: 1.0 }, { scale: 1.1, duration: 3.23, ease: "none" }, 26.4);
+        tl.fromTo("#v8", { scale: 1.08 }, { scale: 1.0, duration: 3.3, ease: "none" }, 29.63);
+        tl.fromTo("#v9", { scale: 1.0 }, { scale: 1.06, duration: 3.97, ease: "none" }, 32.93);
+        [3.2, 13.6, 20.6, 26.4, 29.63, 32.93].forEach((t) => tl.fromTo("#fl", { opacity: t === 3.2 ? 0.35 : 0.75 }, { opacity: 0, duration: t === 3.2 ? 0.5 : 0.2, immediateRender: false }, t));
+        // hook visible on frame 1
+        tl.fromTo("#hp", { scale: 1.12 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 0);
+        // emotional lines fade softly
+        ["#t1", "#t2", "#t3", "#t4"].forEach((id, i) => tl.from(id, { opacity: 0, y: 20, duration: 0.6, ease: "power2.out" }, [3.25, 6.3, 8.75, 10.9][i]));
+        tl.from("#b1", { scale: 0.4, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 13.65);
+        // product
+        tl.from("#p1", { y: 260, scale: 0.7, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 16.3);
+        tl.from("#p0", { scale: 0.5, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 16.45);
+        tl.from("#p2", { x: -260, opacity: 0, duration: 0.35, ease: "power3.out" }, 18.15);
+        tl.from("#p3", { x: -260, opacity: 0, duration: 0.35, ease: "power3.out" }, 19.5);
+        tl.from("#p4", { x: -260, opacity: 0, duration: 0.35, ease: "power3.out" }, 20.0);
+        tl.to("#p1", { y: -14, duration: 2.0, ease: "sine.inOut" }, 17.0);
+        // symptom ticks
+        [["#r1", 20.95], ["#r2", 21.9], ["#r3", 22.65], ["#r4", 23.57]].forEach(([r, s]) => tl.from(r, { x: 320, opacity: 0, duration: 0.3, ease: "power3.out" }, s));
+        // animals
+        [["#a1", 26.6], ["#a2", 27.41], ["#a3", 28.13], ["#a4", 28.81]].forEach(([a, s]) => tl.from(a, { scale: 0, duration: 0.3, ease: "back.out(2.4)" }, s));
+        tl.from("#a5", { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 29.15);
+        // trust
+        tl.from("#u1", { y: 30, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 30.2);
+        tl.from("#u2", { scale: 0.4, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 31.25);
+        tl.from("#y1", { scale: 0.4, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 33.0);
+        tl.from("#y2", { y: 40, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 34.0);
+        const c = { n: 250 };
+        tl.fromTo(c, { n: 0 }, { n: 250, duration: 0.8, ease: "power2.out", onUpdate: () => { document.getElementById("cnt").textContent = Math.round(c.n); } }, 34.1);
+        // colour bars
+        ["#br1", "#br2", "#br3"].forEach((b, i) => {
+          tl.fromTo(b, { xPercent: i % 2 ? -100 : 100 }, { xPercent: 0, duration: 0.3, ease: "power3.in" }, 36.6 + i * 0.04);
+          tl.to(b, { xPercent: i % 2 ? 100 : -100, duration: 0.35, ease: "power3.out" }, 37.0 + i * 0.04);
+        });
+        // end
+        tl.from("#e1", { y: 300, scale: 0.7, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 37.0);
+        tl.from("#e2", { scale: 0.5, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 37.2);
+        tl.from("#e3", { scale: 0, duration: 0.3, ease: "back.out(2)" }, 37.95);
+        tl.from("#e4", { scale: 0, duration: 0.3, ease: "back.out(2)" }, 38.95);
+        tl.to("#e1", { y: -16, duration: 2.5, ease: "sine.inOut" }, 37.6);
+        window.__timelines["main"] = tl;
+      </script>
+    </div>
+  </body>
+</html>

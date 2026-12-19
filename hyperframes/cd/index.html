@@ -7,6 +7,7 @@
       @font-face { font-family: "Noori"; src: url("assets/fonts/jnn.ttf"); }
       @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
       @font-face { font-family: "Anton"; src: url("assets/fonts/anton.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont.ttf"); font-weight: 900; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
@@ -26,20 +27,41 @@
       .row .t { font-family: "Noori"; font-size: 44px; line-height: 1.35; color: #fff; padding-top: 8px; }
       .note { font-family: "Noori"; font-size: 38px; line-height: 1.35; color: #fff; background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 18px 2px; }
       .note b { font-weight: normal; color: #FFD400; }
+
+      .bgb { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .vn { position: absolute; left: 90px; right: 90px; top: 640px; border-radius: 40px; background: #1F2C24; border: 2px solid rgba(255,255,255,.14); box-shadow: 0 30px 70px rgba(0,0,0,.55); padding: 30px 34px 26px; direction: ltr; }
+      .vn .top { display: flex; align-items: center; gap: 22px; direction: rtl; }
+      .av { width: 110px; height: 110px; border-radius: 50%; background: linear-gradient(135deg, #25D366, #128C7E); display: flex; align-items: center; justify-content: center; font-family: "Aslam"; font-size: 64px; color: #fff; padding-top: 10px; flex: none; position: relative; }
+      .av:after { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 4px solid rgba(37,211,102,.6); }
+      .nm { font-family: "Aslam"; font-size: 56px; line-height: 1.25; color: #fff; padding-top: 8px; }
+      .sub { font-family: "Noori"; font-size: 34px; line-height: 1.3; color: #9FE8B8; }
+      .wave { display: flex; align-items: center; gap: 8px; height: 140px; margin-top: 20px; position: relative; }
+      .play { width: 74px; height: 74px; border-radius: 50%; background: #25D366; flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; margin-right: 10px; }
+      .play i { width: 10px; height: 30px; background: #fff; border-radius: 3px; }
+      .bars { display: flex; align-items: center; gap: 7px; flex: 1; height: 120px; position: relative; }
+      .bars s { flex: 1; background: rgba(255,255,255,.35); border-radius: 4px; text-decoration: none; transform-origin: 50% 50%; }
+      .prog s { background: #25D366 !important; }
+      .prog { position: absolute; left: 0; top: 0; bottom: 0; right: 0; transform-origin: 0 50%; display: flex; align-items: center; gap: 7px; overflow: hidden; }
+      .meta { display: flex; justify-content: space-between; font-family: "Mont"; font-weight: 900; font-size: 26px; color: rgba(255,255,255,.6); margin-top: 10px; padding-left: 94px; }
+      .tag { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; }
+      .tag div { font-family: "Aslam"; font-size: 64px; line-height: 1.3; padding: 18px 40px 6px; background: #fff; color: #161616; border-radius: 22px; box-shadow: 0 14px 34px rgba(0,0,0,.4); white-space: nowrap; }
+      .tag b { font-weight: normal; color: #8E1F7E; }
+      .big { position: absolute; left: 0; right: 0; top: 1120px; display: flex; justify-content: center; }
+      .big div { font-family: "Aslam"; font-size: 96px; line-height: 1.3; padding: 18px 46px 6px; background: #FFD400; color: #2a1030; border-radius: 26px; box-shadow: 0 16px 40px rgba(0,0,0,.45); white-space: nowrap; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="9.8" data-width="1080" data-height="1920" data-fps="30">
-      <video id="v0" class="vid clip" src="assets/video/clip.mp4" muted data-start="0" data-duration="9.8" data-track-index="0"></video>
-      <div id="sh" class="shade clip" data-start="0" data-duration="9.8" data-track-index="1"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19.8" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v0" class="vid clip" src="assets/video/clip.mp4" muted data-start="0" data-duration="8.9" data-track-index="0"></video>
+      <div id="sh" class="shade clip" data-start="0" data-duration="8.4" data-track-index="1"></div>
 
       <div id="c1" class="cap clip" data-start="0" data-duration="1.34" data-track-index="2"><div>تو بھائی، ہمارے <b>احمد بھائی</b> کو</div></div>
       <div id="c2" class="cap clip" data-start="1.34" data-duration="1.42" data-track-index="2"><div>یہ بارہ بوتل <b>کیلسول ڈی</b> جا رہی ہیں</div></div>
       <div id="c3" class="cap clip" data-start="2.76" data-duration="2.44" data-track-index="2"><div>اور <b>پاور وی مکس</b> وغیرہ دوسری چیزیں</div></div>
       <div id="c4" class="cap clip" data-start="5.2" data-duration="1.98" data-track-index="2"><div>کیا کہہ رہے ہیں <b>احمد بھائی</b>؟</div></div>
-      <div id="c5" class="cap clip" data-start="7.18" data-duration="2.62" data-track-index="2"><div>سنتے ہیں اس کلپ میں، <b>آ جائیں!</b></div></div>
+      <div id="c5" class="cap clip" data-start="7.18" data-duration="1.22" data-track-index="2"><div>سنتے ہیں اس کلپ میں، <b>آ جائیں!</b></div></div>
 
-      <div id="card" class="card clip" data-start="1.6" data-duration="8.2" data-track-index="3">
+      <div id="card" class="card clip" data-start="1.6" data-duration="6.8" data-track-index="3">
         <div class="hd"><span>کیلسول ڈی کی خوراک</span><i>CALSOL-D</i></div>
         <div class="bd">
           <div class="row" id="r1"><div class="n">200<small>ML</small></div><div class="t">گائے کو صبح اور شام</div></div>
@@ -48,7 +70,26 @@
         </div>
       </div>
 
-      <audio id="vo" data-start="0" data-duration="9.8" src="assets/audio/voice.wav" data-volume="1"></audio>
+
+      <img id="bgb" class="bgb clip" src="assets/img/bgblur.jpg" alt="" data-start="8.00" data-duration="11.80" data-track-index="4" />
+      <div id="tg" class="tag clip" data-start="8.40" data-duration="11.40" data-track-index="5"><div>سنیں <b>احمد بھائی</b> کیا کہہ رہے ہیں 🎙️</div></div>
+      <div id="vn" class="vn clip" data-start="8.40" data-duration="11.40" data-track-index="6">
+        <div class="top"><div class="av">ا</div><div><div class="nm">احمد بھائی</div><div class="sub">وائس میسج</div></div></div>
+        <div class="wave"><div class="play"><i></i><i></i></div><div class="bars" id="bars"><s style="height:38px"></s><s style="height:62px"></s><s style="height:90px"></s><s style="height:54px"></s><s style="height:110px"></s><s style="height:76px"></s><s style="height:44px"></s><s style="height:98px"></s><s style="height:120px"></s><s style="height:66px"></s><s style="height:84px"></s><s style="height:52px"></s><s style="height:104px"></s><s style="height:70px"></s><s style="height:40px"></s><s style="height:92px"></s><s style="height:116px"></s><s style="height:60px"></s><s style="height:80px"></s><s style="height:48px"></s><s style="height:100px"></s><s style="height:72px"></s><s style="height:58px"></s><s style="height:112px"></s><s style="height:86px"></s><s style="height:46px"></s><s style="height:94px"></s><s style="height:64px"></s><s style="height:108px"></s><s style="height:50px"></s><s style="height:78px"></s><s style="height:96px"></s><s style="height:42px"></s><s style="height:88px"></s><s style="height:68px"></s><s style="height:118px"></s><s style="height:56px"></s><s style="height:82px"></s><s style="height:102px"></s><s style="height:62px"></s><div class="prog" id="prog"><s style="height:38px"></s><s style="height:62px"></s><s style="height:90px"></s><s style="height:54px"></s><s style="height:110px"></s><s style="height:76px"></s><s style="height:44px"></s><s style="height:98px"></s><s style="height:120px"></s><s style="height:66px"></s><s style="height:84px"></s><s style="height:52px"></s><s style="height:104px"></s><s style="height:70px"></s><s style="height:40px"></s><s style="height:92px"></s><s style="height:116px"></s><s style="height:60px"></s><s style="height:80px"></s><s style="height:48px"></s><s style="height:100px"></s><s style="height:72px"></s><s style="height:58px"></s><s style="height:112px"></s><s style="height:86px"></s><s style="height:46px"></s><s style="height:94px"></s><s style="height:64px"></s><s style="height:108px"></s><s style="height:50px"></s><s style="height:78px"></s><s style="height:96px"></s><s style="height:42px"></s><s style="height:88px"></s><s style="height:68px"></s><s style="height:118px"></s><s style="height:56px"></s><s style="height:82px"></s><s style="height:102px"></s><s style="height:62px"></s></div></div></div>
+        <div class="meta" style="position:relative;height:34px"><span id="tm0" class="clip" data-start="8.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:00</span><span id="tm1" class="clip" data-start="9.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:01</span><span id="tm2" class="clip" data-start="10.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:02</span><span id="tm3" class="clip" data-start="11.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:03</span><span id="tm4" class="clip" data-start="12.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:04</span><span id="tm5" class="clip" data-start="13.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:05</span><span id="tm6" class="clip" data-start="14.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:06</span><span id="tm7" class="clip" data-start="15.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:07</span><span id="tm8" class="clip" data-start="16.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:08</span><span id="tm9" class="clip" data-start="17.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:09</span><span id="tm10" class="clip" data-start="18.40" data-duration="1.00" data-track-index="7" style="position:absolute;left:94px">0:10</span><span id="tm11" class="clip" data-start="19.40" data-duration="0.40" data-track-index="7" style="position:absolute;left:94px">0:11</span><span style="position:absolute;right:0">0:11</span></div>
+      </div>
+      <div id="bg1" class="big clip" data-start="15.48" data-duration="2.3" data-track-index="8"><div>بہت زیادہ رزلٹ ہے! 🔥</div></div>
+<div id="q0" class="cap clip" data-start="8.40" data-duration="1.36" data-track-index="2" style="top:1330px"><div><b>السلام علیکم</b></div></div>
+<div id="q1" class="cap clip" data-start="9.76" data-duration="0.96" data-track-index="2" style="top:1330px"><div>کیسے ہیں <b>بھائی</b>؟</div></div>
+<div id="q2" class="cap clip" data-start="10.72" data-duration="1.80" data-track-index="2" style="top:1330px"><div>اس دن بھی آپ نے بارہ <b>کیلسول ڈی</b> دی تھی</div></div>
+<div id="q3" class="cap clip" data-start="12.52" data-duration="1.62" data-track-index="2" style="top:1330px"><div>آج پھر وہ <b>ضرورت</b> پڑ گئی</div></div>
+<div id="q4" class="cap clip" data-start="14.14" data-duration="1.34" data-track-index="2" style="top:1330px"><div>میں کیا بتاؤں آپ کو</div></div>
+<div id="q5" class="cap clip" data-start="17.80" data-duration="2.00" data-track-index="2" style="top:1330px"><div>آج پھر وہ بارہ <b>کیلسول ڈی</b> دیجیے</div></div>
+
+      <audio id="rv" data-start="8.40" data-duration="11.4" src="assets/audio/result.wav" data-volume="1"></audio>
+      <audio id="w1" data-start="8.05" data-duration="0.4" src="assets/audio/whoosh_fast.wav" data-volume="0.12"></audio>
+      <audio id="p1" data-start="15.50" data-duration="0.3" src="assets/audio/pop.wav" data-volume="0.12"></audio>
+      <audio id="vo" data-start="0" data-duration="8.4" src="assets/audio/voice.wav" data-volume="1"></audio>
       <audio id="s1" data-start="1.6" data-duration="0.4" src="assets/audio/whoosh_fast.wav" data-volume="0.1"></audio>
       <audio id="s2" data-start="2.2" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.15"></audio>
       <audio id="s3" data-start="2.6" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.15"></audio>
@@ -64,6 +105,16 @@
         tl.from("#r1", { opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }, 2.1);
         tl.from("#r2", { opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }, 2.5);
         tl.from("#r3", { opacity: 0, scale: 0.9, duration: 0.35, ease: "back.out(2)" }, 3.0);
+
+        tl.fromTo("#bgb", { opacity: 0, scale: 1.0 }, { opacity: 1, scale: 1.06, duration: 0.5, ease: "power2.out" }, 8.00);
+        tl.to("#bgb", { scale: 1.14, duration: 11.40, ease: "none" }, 8.50);
+        tl.from("#tg div", { y: -40, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 8.50);
+        tl.from("#vn", { y: 160, opacity: 0, scale: 0.9, duration: 0.55, ease: "back.out(1.6)" }, 8.40);
+        tl.fromTo("#prog", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 11.2, ease: "none" }, 8.40);
+        document.querySelectorAll("#bars > s").forEach((b, i) => tl.fromTo(b, { scaleY: 0.45 }, { scaleY: 1, duration: 0.18 + (i % 5) * 0.03, yoyo: true, repeat: Math.floor(11.2 / (0.18 + (i % 5) * 0.03)) - 1, ease: "sine.inOut" }, 8.40));
+        tl.fromTo(".av", { scale: 1 }, { scale: 1.06, duration: 0.4, yoyo: true, repeat: 27, ease: "sine.inOut" }, 8.40);
+        tl.from("#bg1 div", { scale: 0.5, opacity: 0, duration: 0.4, ease: "back.out(2.2)" }, 15.48);
+        ["#q0","#q1","#q2","#q3","#q4","#q5"].forEach((c, i) => tl.from(c + " div", { y: 24, opacity: 0, scale: 0.94, duration: 0.25, ease: "back.out(2)" }, 8.40 + [0,1.36,2.32,4.12,5.74,9.4][i]));
         window.__timelines["main"] = tl;
       </script>
     </div>

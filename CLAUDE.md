@@ -119,6 +119,11 @@ binary + RIFE ncnn on CPU Vulkan). Clean any customer/shop/naat voice first with
 (then studio EQ/comp/reverb); slowed clips get real in-between frames with `bash tools/smooth_slowmo.sh <in> <out> 2 <ss> <dur>`
 (~6 s per 1080p frame, so short shots only) instead of plain setpts slow-down.
 
+**NAAT AUDIO REFERENCE (owner 2026-12-20, "next audio isi tarah ho"):** his studio-grade "Mere Aqa" export is the
+target sound: warm/dark, near-mono, one soft 500 ms mono echo, LRA ~3, -13.5 LUFS. Raw naat vocals ->
+`bash tools/naat_match.sh <in> <out-base>`. If he sends an already studio-graded audio, use it UNTOUCHED.
+(Ping-pong / Lexis 728 ms only when he asks: tools/naat_studio.sh.)
+
 **Owner's working rules (learned the hard way):**
 - Confirm caption WORDING with the owner first (Caption Review page), then do the rest.
   Never guess unclear words; mark them `_` with a note and ask.

@@ -6,298 +6,66 @@
     <style>
       @font-face { font-family: "Noori"; src: url("assets/fonts/jnn.ttf"); }
       @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
-      @font-face { font-family: "MB"; src: url("assets/fonts/mont.ttf"); font-weight: 900; }
-      @font-face { font-family: "MBK"; src: url("assets/fonts/mbk.ttf"); font-weight: 900; }
       @font-face { font-family: "Anton"; src: url("assets/fonts/anton.ttf"); }
-      :root { --pu: #8e1f6e; --pd: #5a0f45; --rd: #d4203a; --gd: #ffd400; --cr: #f8f1ea; }
-      html, body { margin: 0; background: #000; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
       .vid { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      .cen { position: absolute; left: 0; right: 0; text-align: center; }
-      .sc { position: absolute; inset: 0; }
-      #cine { position: absolute; inset: 0; pointer-events: none; }
-      #cine .tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,160,70,.16), rgba(90,15,69,.16)); mix-blend-mode: soft-light; }
-      #cine .mask { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.25) 18%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 60%, rgba(0,0,0,.45) 76%, rgba(0,0,0,.85) 100%); }
-      #cine .vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); }
-      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
-      .plate { display: inline-block; background: var(--rd); color: #fff; border-radius: 22px; padding: 18px 46px 6px; font-family: "Aslam"; font-size: 120px; line-height: 1.2; white-space: nowrap; box-shadow: 0 10px 0 #7d0f1e, 0 22px 50px rgba(0,0,0,.5); }
-      .wl { display: inline-block; background: #fff; color: #151515; border-radius: 18px; padding: 12px 34px 2px; font-family: "Aslam"; font-size: 78px; line-height: 1.2; white-space: nowrap; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
-      .cap { font-family: "Aslam"; font-size: 84px; line-height: 1.3; color: #fff; text-shadow: 0 5px 0 rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.8); white-space: nowrap; }
-      .cap b { font-weight: normal; color: var(--gd); }
-      .ew { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 .06em .25em; margin-bottom: -.25em; }
-      .ew > span { display: inline-block; }
-      /* product canvas */
-      #pc { background: radial-gradient(circle at 50% 42%, #b3348f 0%, var(--pu) 45%, var(--pd) 100%); }
-      #pc .rays { position: absolute; left: 540px; top: 860px; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; background: repeating-conic-gradient(rgba(255,255,255,.07) 0 8deg, rgba(255,255,255,0) 8deg 16deg); border-radius: 50%; }
-      #pc .disc { position: absolute; left: 290px; top: 1290px; width: 500px; height: 110px; border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,.45), rgba(0,0,0,0) 70%); }
-      #bot { position: absolute; left: 405px; top: 600px; height: 740px; }
-      #pt { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
-      .pill { position: absolute; display: inline-block; background: #fff; border-radius: 26px; padding: 10px 30px 0; font-family: "Aslam"; font-size: 66px; line-height: 1.25; color: var(--pu); white-space: nowrap; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
-      .pill i { font-style: normal; display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--rd); margin-left: 14px; vertical-align: middle; position: relative; top: -6px; }
-      #pb { position: absolute; left: 0; right: 0; top: 1470px; text-align: center; }
-      #pb .wl { background: var(--gd); color: var(--pd); font-size: 84px; }
-      /* dose card */
-      .card { position: absolute; left: 70px; right: 70px; top: 335px; background: rgba(255,255,255,.97); border-radius: 44px; box-shadow: 0 34px 80px rgba(0,0,0,.5); padding: 36px 40px 34px; opacity: 0; }
-      .card .top { display: flex; align-items: center; justify-content: space-between; direction: rtl; }
-      .card .an { background: var(--pu); color: #fff; border-radius: 24px; padding: 14px 34px 2px; font-family: "Aslam"; font-size: 82px; line-height: 1.2; white-space: nowrap; }
-      .card .ml { direction: ltr; font: 900 118px/1 "MB"; color: var(--pu); white-space: nowrap; letter-spacing: -3px; }
-      .card .ml small { font-size: 56px; letter-spacing: 0; color: var(--rd); margin-left: 6px; }
-      .card .ss { margin-top: 26px; text-align: center; }
-      .card .ss span { display: inline-block; background: #fff4c2; border: 4px solid var(--gd); border-radius: 22px; padding: 10px 30px 0; font-family: "Aslam"; font-size: 66px; line-height: 1.25; color: #3a2a00; }
-      .tlw { margin-top: 34px; position: relative; }
-      .tl { display: flex; align-items: center; justify-content: center; gap: 14px; direction: rtl; }
-      .dot { width: 58px; height: 58px; border-radius: 50%; border: 5px solid #d9c6d3; box-sizing: border-box; position: relative; }
-      .dot .f { position: absolute; inset: -5px; border-radius: 50%; background: var(--pu); transform: scale(0); }
-      .dot .f::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font: 900 30px "MB"; }
-      .bir { background: var(--rd); color: #fff; border-radius: 20px; padding: 8px 18px 0; font-family: "Aslam"; font-size: 50px; line-height: 1.25; white-space: nowrap; margin: 0 8px; }
-      .lb { display: flex; justify-content: space-between; direction: rtl; margin-top: 18px; padding: 0 8px; }
-      .lb span { font-family: "Noori"; font-size: 52px; line-height: 1.4; color: #333; opacity: 0; }
-      .lb span b { font-weight: normal; color: var(--pu); }
-      .cr { position: absolute; left: 0; right: 0; top: 1520px; text-align: center; }
-      .cr .p2 { display: inline-block; font-family: "Noori"; font-size: 40px; line-height: 1.4; color: #fff; background: rgba(0,0,0,.55); border-radius: 30px; padding: 8px 26px 0; }
-      /* gaabhan canvas */
-      #gc { background: var(--cr); }
-      #gc .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(142,31,110,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(142,31,110,.07) 2px, transparent 2px); background-size: 72px 72px; }
-      #gc .q { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: "Aslam"; font-size: 104px; line-height: 1.3; color: var(--pd); white-space: nowrap; }
-      #gc .q b { font-weight: normal; color: var(--rd); }
-      #gc .bw { position: absolute; left: 0; right: 0; top: 640px; text-align: center; }
-      #gc .big { display: inline-flex; align-items: center; gap: 26px; direction: ltr; background: var(--pu); border-radius: 40px; padding: 26px 50px; box-shadow: 0 24px 60px rgba(90,15,69,.35); }
-      #gc .big .ml { direction: ltr; font: 900 130px/1 "MB"; color: #fff; letter-spacing: -3px; }
-      #gc .big .ml small { font-size: 60px; color: var(--gd); letter-spacing: 0; }
-      #gc .big .x { direction: ltr; font: 400 130px/1 "Anton"; color: var(--gd); }
-      #gc .dz { position: absolute; left: 0; right: 0; top: 920px; text-align: center; font-family: "Aslam"; font-size: 96px; line-height: 1.3; color: var(--pd); }
-      #gc .vials { position: absolute; left: 0; right: 0; top: 1110px; display: flex; justify-content: center; gap: 30px; direction: rtl; }
-      #gc .vl { width: 110px; height: 150px; border-radius: 22px 22px 34px 34px; border: 6px solid var(--pu); box-sizing: border-box; position: relative; overflow: hidden; background: #fff; }
-      #gc .vl .lq { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: linear-gradient(180deg, #c94aa6, var(--pu)); transform: scaleY(0); transform-origin: 50% 100%; }
-      #gc .vl.o5 { border-style: dashed; }
-      #gc .gb { position: absolute; left: 0; right: 0; top: 1360px; text-align: center; }
-      #gc .gb span { display: inline-block; background: var(--rd); color: #fff; border-radius: 22px; padding: 14px 44px 2px; font-family: "Aslam"; font-size: 92px; line-height: 1.2; box-shadow: 0 10px 0 #7d0f1e; white-space: nowrap; }
-      #gc .bs { position: absolute; left: 60px; top: 1500px; height: 360px; transform: rotate(-8deg); }
-      /* end */
-      #e1 { position: absolute; left: 0; right: 0; top: 1225px; text-align: center; font-size: 140px; }
-      #wm { position: absolute; left: 0; right: 0; top: 1010px; text-align: center; opacity: .2; pointer-events: none; }
-      #wm .e { direction: ltr; font: 900 74px/1 "MB"; color: #fff; letter-spacing: 10px; text-shadow: 0 0 2px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.6); }
-      #wm .u { font-family: "Aslam"; font-size: 64px; line-height: 1.3; color: #fff; text-shadow: 0 0 2px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.6); }
-      #qr { position: absolute; right: 40px; top: 70px; width: 176px; background: #fff; border-radius: 22px; padding: 10px 10px 4px; box-shadow: 0 10px 30px rgba(0,0,0,.4); text-align: center; direction: ltr; }
-      #qr img { width: 156px; height: 156px; display: block; image-rendering: pixelated; }
-      #qr .t { font: 900 17px/1 "MB"; color: #128c4a; margin-top: 6px; letter-spacing: .5px; }
-      #qr .n { font: 900 19px/1.3 "MB"; color: #111; }
-      #kt { background: radial-gradient(circle at 50% 30%, #2a1030 0%, #12060f 100%); }
-      #kt .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,212,0,.05) 2px, transparent 2px), linear-gradient(90deg, rgba(255,212,0,.05) 2px, transparent 2px); background-size: 72px 72px; }
-      #kq { position: absolute; left: 0; right: 0; top: 360px; text-align: center; }
-      #kq .a { font-family: "Aslam"; font-size: 116px; line-height: 1.3; color: #fff; white-space: nowrap; text-shadow: 0 8px 30px rgba(0,0,0,.6); }
-      #kq .a b { font-weight: normal; color: var(--gd); }
-      #kp { position: absolute; left: 0; right: 0; top: 780px; text-align: center; }
-      #kp .pl { display: inline-block; background: #fff; border-radius: 34px; padding: 24px 60px 10px; box-shadow: 0 14px 0 var(--gd), 0 30px 70px rgba(0,0,0,.6); }
-      #kp .n { font-family: "Aslam"; font-size: 150px; line-height: 1.15; color: var(--pd); white-space: nowrap; }
-      #kp .s { font-family: "Noori"; font-size: 52px; line-height: 1.4; color: #555; }
-      #stamp { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; }
-      #stamp span { display: inline-block; border: 8px solid #2fbf5f; color: #2fbf5f; border-radius: 26px; padding: 16px 40px 4px; font-family: "Aslam"; font-size: 84px; line-height: 1.2; background: rgba(47,191,95,.1); white-space: nowrap; }
-      #km2 { position: absolute; left: 230px; top: 640px; width: 620px; opacity: 0; }
-      #km2 .mc { background: rgba(247,244,236,.97); border-radius: 34px; box-shadow: 0 30px 70px rgba(0,0,0,.55); padding: 20px; }
-      #km2 .ml { font: 400 40px "Noori"; fill: #5a0f45; paint-order: stroke; stroke: #f7f4ec; stroke-width: 6px; }
-      #kd { position: absolute; left: 0; right: 0; top: 1330px; text-align: center; opacity: 0; }
-      .brand { direction: ltr; font: 900 160px/1.05 "MBK"; letter-spacing: -6px; color: #fff; white-space: nowrap; text-shadow: 0 2px 0 #e9dcef, 0 4px 0 #c9a9d6, 0 6px 0 #a34a8a, 0 8px 0 #8e1f6e, 0 10px 0 #7a1a5f, 0 12px 0 #5a0f45, 0 26px 34px rgba(0,0,0,.5); }
-      .brand .d { color: var(--gd); }
-      .brand .ew { padding: 0 .1em .3em; }
-      #km2 .mc { position: relative; }
-      .fm { position: absolute; left: 20px; top: 20px; font-size: 36px; line-height: 1; opacity: 0; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 100%); }
+      .cap { position: absolute; left: 0; right: 0; top: 1300px; display: flex; justify-content: center; }
+      .cap div { font-family: "Noori"; font-size: 62px; line-height: 1.3; padding: 16px 34px 8px; background: #fff; color: #161616; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.35); white-space: nowrap; }
+      .cap b { font-weight: normal; color: #fff; background: #8E1F7E; border-radius: 12px; padding: 0 12px; }
+      .card { position: absolute; right: 70px; top: 250px; width: 600px; border-radius: 30px; overflow: hidden; background: rgba(40,10,44,.82); border: 2px solid rgba(255,255,255,.25); box-shadow: 0 20px 44px rgba(0,0,0,.45); }
+      .card .hd { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px 6px; background: linear-gradient(90deg, #B0218F, #6B1E6E); }
+      .card .hd span { font-family: "Aslam"; font-size: 46px; white-space: nowrap; line-height: 1.3; color: #fff; }
+      .card .hd i { font-family: "Anton"; font-style: normal; font-size: 34px; white-space: nowrap; color: #FFD6F2; letter-spacing: 1px; direction: ltr; }
+      .card .bd { padding: 18px 28px 20px; display: flex; flex-direction: column; gap: 10px; }
+      .row { display: flex; align-items: center; gap: 18px; }
+      .row .n { font-family: "Anton"; font-size: 84px; line-height: 1; color: #FFD400; direction: ltr; }
+      .row .n small { font-size: 38px; color: #fff; margin-left: 6px; }
+      .row .t { font-family: "Noori"; font-size: 44px; line-height: 1.35; color: #fff; padding-top: 8px; }
+      .note { font-family: "Noori"; font-size: 38px; line-height: 1.35; color: #fff; background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 18px 2px; }
+      .note b { font-weight: normal; color: #FFD400; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="29.3" data-width="1080" data-height="1920" data-fps="30">
-      <video id="v1" class="vid clip" src="assets/video/m1.mp4" muted data-start="0" data-duration="1.9" data-track-index="0"></video>
-      <video id="v2" class="vid clip" src="assets/video/m2.mp4" muted data-start="12.98" data-duration="4.64" data-track-index="0"></video>
-      <video id="v3" class="vid clip" src="assets/video/g2.mp4" muted data-start="17.62" data-duration="4.34" data-track-index="1"></video>
-      <video id="v4" class="vid clip" src="assets/video/gb.mp4" muted data-start="26.58" data-duration="2.72" data-track-index="0"></video>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9.8" data-width="1080" data-height="1920" data-fps="30">
+      <video id="v0" class="vid clip" src="assets/video/clip.mp4" muted data-start="0" data-duration="9.8" data-track-index="0"></video>
+      <div id="sh" class="shade clip" data-start="0" data-duration="9.8" data-track-index="1"></div>
 
-      <div id="cine" class="clip" data-start="0" data-duration="29.3" data-track-index="2"><div class="tint"></div><div class="mask"></div><div class="vig"></div></div>
+      <div id="c1" class="cap clip" data-start="0" data-duration="1.34" data-track-index="2"><div>تو بھائی، ہمارے <b>احمد بھائی</b> کو</div></div>
+      <div id="c2" class="cap clip" data-start="1.34" data-duration="1.42" data-track-index="2"><div>یہ بارہ بوتل <b>کیلسول ڈی</b> جا رہی ہیں</div></div>
+      <div id="c3" class="cap clip" data-start="2.76" data-duration="2.44" data-track-index="2"><div>اور <b>پاور وی مکس</b> وغیرہ دوسری چیزیں</div></div>
+      <div id="c4" class="cap clip" data-start="5.2" data-duration="1.98" data-track-index="2"><div>کیا کہہ رہے ہیں <b>احمد بھائی</b>؟</div></div>
+      <div id="c5" class="cap clip" data-start="7.18" data-duration="2.62" data-track-index="2"><div>سنتے ہیں اس کلپ میں، <b>آ جائیں!</b></div></div>
 
-      <div id="s1" class="sc clip" data-start="0" data-duration="1.9" data-track-index="3">
-        <div class="cen" style="top:330px"><div class="wl" id="h0">بیانے کے بعد</div></div>
-        <div class="cen" style="top:470px"><div class="plate" id="h1">ملک فیور کا ڈر؟</div></div>
-      </div>
-
-      <div id="pc" class="sc clip" data-start="1.9" data-duration="3.58" data-track-index="4">
-        <div class="rays" id="rays"></div>
-        <div class="disc"></div>
-        <img id="bot" src="assets/img/b.png">
-        <div id="pt" class="brand"><span class="ew"><span>Calsol<span class="d">-D</span></span></span></div>
-        <div class="pill" id="c1" style="right:60px; top:700px"><i></i>کیلشیم</div>
-        <div class="pill" id="c2" style="left:60px; top:930px"><i></i>وٹامنز</div>
-        <div id="pb"><div class="wl" id="pf">پرفیکٹ کمبینیشن!</div></div>
-      </div>
-
-      <div id="kt" class="sc clip" data-start="5.48" data-duration="7.5" data-track-index="4">
-        <div class="grid"></div>
-        <div id="ka">
-          <div id="kq"><div class="a"><span class="ew"><span><b>اصلی</b> اور <b>مستند</b></span></span></div><div class="c brand" id="kc" style="font-size:110px">Calsol<span class="d">-D</span> ?</div></div>
-          <div id="kp"><div class="pl"><div class="n">خیبر ٹریڈرز</div><div class="s">ڈینسو ہال، کراچی</div></div></div>
-          <div id="stamp"><span>✓ کمپنی کا اوریجنل اسٹاک</span></div>
-        </div>
-        <div class="cen" style="top:400px" id="kh"><div class="cap" style="font-size:96px"><span class="ew"><span>لوگ <b>دور دور</b> سے آتے ہیں!</span></span></div></div>
-        <div id="km2"><div class="mc"><svg viewBox="0 0 520 520" width="580" height="580"><path d="M424.2 69.8 L453.5 104.8 L472.7 140.0 L398.2 137.3 L394.4 174.3 L427.0 207.4 L403.3 243.9 L358.1 301.1 L295.7 328.6 L283.0 370.9 L302.1 407.1 L245.5 431.3 L205.9 443.0 L175.6 401.1 L77.5 407.0 L48.3 378.1 L86.8 350.4 L72.4 320.9 L34.0 291.4 L67.4 291.0 L112.6 290.3 L138.1 286.6 L175.8 250.8 L212.7 234.8 L237.4 223.2 L258.9 217.9 L269.4 183.8 L276.3 157.9 L311.0 148.6 L323.9 125.9 L313.9 99.8 L360.9 81.5 L407.7 73.0 Z" fill="#e8dcc0" stroke="#5a0f45" stroke-width="3" stroke-linejoin="round"/><path class="rl" d="M160 260 L193.6 417.1" fill="none" stroke="#d4203a" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="cp" cx="160" cy="260" r="10" fill="#8e1f6e" stroke="#fff" stroke-width="3" opacity="0"/><path class="rl" d="M330 135 L193.6 417.1" fill="none" stroke="#d4203a" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="cp" cx="330" cy="135" r="10" fill="#8e1f6e" stroke="#fff" stroke-width="3" opacity="0"/><path class="rl" d="M365 150 L193.6 417.1" fill="none" stroke="#d4203a" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="cp" cx="365" cy="150" r="10" fill="#8e1f6e" stroke="#fff" stroke-width="3" opacity="0"/><path class="rl" d="M410 222 L193.6 417.1" fill="none" stroke="#d4203a" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="cp" cx="410" cy="222" r="10" fill="#8e1f6e" stroke="#fff" stroke-width="3" opacity="0"/><path class="rl" d="M397 210 L193.6 417.1" fill="none" stroke="#d4203a" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="cp" cx="397" cy="210" r="10" fill="#8e1f6e" stroke="#fff" stroke-width="3" opacity="0"/><path class="rl" d="M330 255 L193.6 417.1" fill="none" stroke="#d4203a" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="cp" cx="330" cy="255" r="10" fill="#8e1f6e" stroke="#fff" stroke-width="3" opacity="0"/><path class="rl" d="M245 330 L193.6 417.1" fill="none" stroke="#d4203a" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="cp" cx="245" cy="330" r="10" fill="#8e1f6e" stroke="#fff" stroke-width="3" opacity="0"/><path class="rl" d="M225 400 L193.6 417.1" fill="none" stroke="#d4203a" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><circle class="cp" cx="225" cy="400" r="10" fill="#8e1f6e" stroke="#fff" stroke-width="3" opacity="0"/><circle id="kpin" cx="193.6" cy="417.1" r="14" fill="#d4203a" stroke="#fff" stroke-width="4"/><text x="209.6" y="465" class="ml" text-anchor="start">خیبر ٹریڈرز، کراچی</text></svg><div class="fm" id="fm0">🧑‍🌾</div><div class="fm" id="fm1">🛻</div><div class="fm" id="fm2">🧑‍🌾</div><div class="fm" id="fm3">🚚</div><div class="fm" id="fm4">🧑‍🌾</div><div class="fm" id="fm5">🛻</div><div class="fm" id="fm6">🧑‍🌾</div><div class="fm" id="fm7">🚚</div></div></div>
-      </div>
-
-      <div id="s3" class="sc clip" data-start="12.98" data-duration="4.64" data-track-index="3">
-        <div class="card" id="k1">
-          <div class="top"><div class="an">گائے / بھینس</div><div class="ml" id="ml1">200<small>ml</small></div></div>
-          <div class="ss" id="ss1"><span>☀️ صبح &nbsp;+&nbsp; شام 🌙</span></div>
-          <div class="tlw"><div class="tl">
-            <div class="dot a1"><div class="f"></div></div><div class="dot a1"><div class="f"></div></div><div class="dot a1"><div class="f"></div></div><div class="dot a1"><div class="f"></div></div>
-            <div class="bir" id="br1">بیانا</div>
-            <div class="dot b1"><div class="f"></div></div><div class="dot b1"><div class="f"></div></div><div class="dot b1"><div class="f"></div></div><div class="dot b1"><div class="f"></div></div>
-          </div>
-          <div class="lb"><span id="la1"><b>4 دن</b> پہلے سے</span><span id="lb1"><b>4 دن</b> بعد تک</span></div></div>
+      <div id="card" class="card clip" data-start="1.6" data-duration="8.2" data-track-index="3">
+        <div class="hd"><span>کیلسول ڈی کی خوراک</span><i>CALSOL-D</i></div>
+        <div class="bd">
+          <div class="row" id="r1"><div class="n">200<small>ML</small></div><div class="t">گائے کو صبح اور شام</div></div>
+          <div class="row" id="r2"><div class="n">3</div><div class="t">دن تک</div></div>
+          <div class="note" id="r3"><b>✓</b> گابھن کرانے سے پہلے بھی دے سکتے ہیں</div>
         </div>
       </div>
 
-      <div id="s4" class="sc clip" data-start="17.62" data-duration="4.34" data-track-index="3">
-        <div class="card" id="k2">
-          <div class="top"><div class="an">بکری</div><div class="ml" id="ml2">60-70<small>ml</small></div></div>
-          <div class="ss" id="ss2"><span>☀️ صبح &nbsp;+&nbsp; شام 🌙</span></div>
-          <div class="tlw"><div class="tl">
-            <div class="dot a2"><div class="f"></div></div><div class="dot a2"><div class="f"></div></div><div class="dot a2"><div class="f"></div></div>
-            <div class="bir" id="br2">بیانا</div>
-            <div class="dot b2"><div class="f"></div></div><div class="dot b2"><div class="f"></div></div><div class="dot b2"><div class="f"></div></div>
-          </div>
-          <div class="lb"><span id="la2"><b>3 دن</b> پہلے سے</span><span id="lb2"><b>3 دن</b> بعد تک</span></div></div>
-        </div>
-      </div>
-
-      <div id="gc" class="sc clip" data-start="21.96" data-duration="4.62" data-track-index="4">
-        <div class="grid"></div>
-        <div class="q"><span class="ew"><span>گائے کو <b>گابھن</b> کرانا ہو؟</span></span></div>
-        <div class="bw" id="g1"><div class="big"><span class="ml">200<small>ml</small></span><span class="x">×</span><span class="ml" style="color:var(--gd)">4-5</span></div></div>
-        <div class="dz" id="g2">ڈوزیں پہلے دیں</div>
-        <div class="vials"><div class="vl"><div class="lq"></div></div><div class="vl"><div class="lq"></div></div><div class="vl"><div class="lq"></div></div><div class="vl"><div class="lq"></div></div><div class="vl o5"><div class="lq"></div></div></div>
-        <div class="gb" id="g3"><span>پھر گابھن کرائیں!</span></div>
-        <img class="bs" id="g4" src="assets/img/b.png">
-      </div>
-
-      <div id="s6" class="sc clip" data-start="26.58" data-duration="2.72" data-track-index="3">
-        <div id="e1" class="brand"><span class="ew"><span>Calsol<span class="d">-D</span></span></span></div>
-        <div class="cen" style="top:1405px"><div class="plate" id="e2" style="font-size:96px">صحیح ڈوز، صحیح ٹائم!</div></div>
-      </div>
-
-      <div id="flash" class="clip" data-start="0" data-duration="29.3" data-track-index="8"></div>
-
-      <div id="wm" class="clip" data-start="0" data-duration="29.3" data-track-index="9"><div class="e">KHYBER TRADERS</div><div class="u">خیبر ٹریڈرز</div></div>
-      <div id="qr" class="clip" data-start="0" data-duration="29.3" data-track-index="10"><img src="assets/img/qr.png"><div class="t">WhatsApp</div><div class="n">0310-2999262</div></div>
-
-      <audio id="vo1" data-start="0.1" data-duration="1.62" src="assets/audio/vo1.wav" data-volume="1"></audio>
-      <audio id="vo2" data-start="1.9" data-duration="3.55" src="assets/audio/vo2a.wav" data-volume="1"></audio>
-      <audio id="vokt" data-start="5.55" data-duration="7.39" src="assets/audio/vokt.wav" data-volume="1"></audio>
-      <audio id="vo3" data-start="12.95" data-duration="15.75" src="assets/audio/vo2b.wav" data-volume="1"></audio>
-      <audio id="x0" data-start="0" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.2"></audio>
-      <audio id="x1" data-start="1.82" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.14"></audio>
-      <audio id="x2" data-start="2.76" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.14"></audio>
-      <audio id="x3" data-start="3.6" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.14"></audio>
-      <audio id="x4" data-start="12.9" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.14"></audio>
-      <audio id="x5" data-start="17.54" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.14"></audio>
-      <audio id="x6" data-start="21.88" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.14"></audio>
-      <audio id="x7" data-start="24.22" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.14"></audio>
-      <audio id="x8" data-start="26.5" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.14"></audio>
-      <audio id="x9" data-start="27.6" data-duration="0.36" src="assets/audio/ding.wav" data-volume="0.13"></audio>
-      <audio id="y1" data-start="5.4" data-duration="0.3" src="assets/audio/whoosh_fast.wav" data-volume="0.14"></audio>
-      <audio id="y2" data-start="7.92" data-duration="0.6" src="assets/audio/impact.wav" data-volume="0.16"></audio>
-      <audio id="y3" data-start="10.1" data-duration="0.17" src="assets/audio/pop.wav" data-volume="0.15"></audio>
-      <audio id="yt0" data-start="11.3" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="yt1" data-start="11.42" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="yt2" data-start="11.54" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="yt3" data-start="11.66" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="yt4" data-start="11.78" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="yt5" data-start="11.9" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="yt6" data-start="12.02" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="yt7" data-start="12.14" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <!-- ticks -->
-      <audio id="t1" data-start="15.8" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t2" data-start="15.92" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t3" data-start="16.04" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t4" data-start="16.16" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t5" data-start="16.76" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t6" data-start="16.88" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t7" data-start="17.0" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t8" data-start="17.12" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t9" data-start="20.06" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t10" data-start="20.18" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t11" data-start="20.3" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t12" data-start="21.04" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t13" data-start="21.16" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t14" data-start="21.28" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t15" data-start="25.0" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t16" data-start="25.16" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t17" data-start="25.32" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t18" data-start="25.48" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
-      <audio id="t19" data-start="25.64" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.2"></audio>
+      <audio id="vo" data-start="0" data-duration="9.8" src="assets/audio/voice.wav" data-volume="1"></audio>
+      <audio id="s1" data-start="1.6" data-duration="0.4" src="assets/audio/whoosh_fast.wav" data-volume="0.1"></audio>
+      <audio id="s2" data-start="2.2" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.15"></audio>
+      <audio id="s3" data-start="2.6" data-duration="0.05" src="assets/audio/tick.wav" data-volume="0.15"></audio>
+      <audio id="s4" data-start="3.1" data-duration="0.3" src="assets/audio/pop.wav" data-volume="0.1"></audio>
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+        ["#c1", "#c2", "#c3", "#c4", "#c5"].forEach((c, i) => {
+          const t = [0, 1.34, 2.76, 5.2, 7.18][i];
+          tl.from(c + " div", { y: 24, opacity: i ? 0 : 1, scale: 0.94, duration: 0.25, ease: "back.out(2)" }, t);
+        });
+        tl.from("#card", { x: 120, opacity: 0, duration: 0.45, ease: "power3.out" }, 1.6);
+        tl.from("#r1", { opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }, 2.1);
+        tl.from("#r2", { opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }, 2.5);
+        tl.from("#r3", { opacity: 0, scale: 0.9, duration: 0.35, ease: "back.out(2)" }, 3.0);
+        window.__timelines["main"] = tl;
+      </script>
     </div>
-    <script>
-      const tl = gsap.timeline({ paused: true });
-      const cut = (s, t) => { tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t); tl.fromTo(s, { scale: 1.18, filter: "blur(8px)" }, { scale: 1.05, filter: "blur(0px)", duration: 0.32, ease: "power3.out", immediateRender: false }, t); };
-      const drift = (s, t, d) => tl.to(s, { scale: 1.0, duration: d, ease: "none" }, t);
-      const up = (s, t) => tl.fromTo(s + " .ew > span", { yPercent: 120 }, { yPercent: 0, duration: 0.42, ease: "power4.out" }, t);
-      const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2.4)" }, t);
-      const fill = (sel, t, step) => document.querySelectorAll(sel).forEach((d, i) => tl.fromTo(d.querySelector(".f"), { scale: 0 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, t + i * step));
-      // hook
-      tl.fromTo("#v1", { scale: 1.25 }, { scale: 1.06, duration: 0.45, ease: "power3.out" }, 0); drift("#v1", 0.45, 1.45);
-      tl.fromTo("#h1", { scale: 1.12 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0);
-      // product canvas
-      tl.fromTo("#pc", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", duration: 0.4, ease: "power3.out" }, 1.9);
-      tl.fromTo("#rays", { rotation: 0 }, { rotation: 40, duration: 3.58, ease: "none" }, 1.9);
-      tl.fromTo("#bot", { y: 500, rotation: 8 }, { y: 0, rotation: 0, duration: 0.6, ease: "back.out(1.5)" }, 1.95);
-      tl.to("#bot", { y: -20, duration: 2.8, ease: "sine.inOut" }, 2.6);
-      up("#pc", 2.05);
-      pop("#c1", 2.76); pop("#c2", 3.6);
-      tl.fromTo("#pf", { opacity: 0, scale: 0.4, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, 4.36);
-      // KT scene
-      tl.fromTo("#kt", { clipPath: "circle(0% at 50% 50%)" }, { clipPath: "circle(80% at 50% 50%)", duration: 0.4, ease: "power3.out" }, 5.48);
-      tl.set("#wm", { opacity: 0 }, 5.48); tl.set("#wm", { opacity: 0.2 }, 12.98);
-      up("#ka", 5.55);
-      pop("#kc", 6.71);
-      tl.fromTo("#kp", { opacity: 0, scale: 0.5, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2)" }, 7.92);
-      tl.fromTo("#stamp", { opacity: 0, scale: 2.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "power4.in" }, 9.8);
-      tl.to("#ka", { opacity: 0, y: -60, duration: 0.25 }, 10.95);
-      up("#kh", 11.05);
-      tl.fromTo("#km2", { opacity: 0, y: 60, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 11.05);
-      document.querySelectorAll("#km2 .cp").forEach((c, i) => { tl.to(c, { opacity: 1, duration: 0.1 }, 11.3 + i * 0.12); });
-      document.querySelectorAll("#km2 .rl").forEach((c, i) => { tl.to(c, { strokeDashoffset: 0, duration: 0.4, ease: "power1.in" }, 11.3 + i * 0.12); });
-      tl.fromTo("#kpin", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.6, duration: 0.2, yoyo: true, repeat: 1 }, 12.5);
-      { const k = 580 / 520, K = [193.6, 417.1], C = [[160, 260], [330, 135], [365, 150], [410, 222], [397, 210], [330, 255], [245, 330], [225, 400]];
-        C.forEach((c, i) => { const o = { t: 0 }, el = document.getElementById("fm" + i), t0 = 11.55 + i * 0.07;
-          tl.set(el, { xPercent: -50, yPercent: -50, x: c[0] * k, y: c[1] * k }, 0);
-          tl.to(el, { opacity: 1, duration: 0.12 }, t0);
-          tl.to(o, { t: 1, duration: 1.15, ease: "power1.inOut", onUpdate: () => gsap.set(el, { x: (c[0] + (K[0] - c[0]) * o.t) * k, y: (c[1] + (K[1] - c[1]) * o.t) * k }) }, t0);
-          tl.to(el, { opacity: 0, scale: 0.4, duration: 0.15 }, t0 + 1.05); }); }
-      // cow card
-      cut("#v2", 12.98); drift("#v2", 13.3, 4.3);
-      tl.fromTo("#k1", { opacity: 0, y: 80, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 13.0);
-      tl.fromTo("#ml1", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.5)" }, 13.8);
-      pop("#ss1", 14.6);
-      tl.fromTo("#br1", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 15.22);
-      fill(".a1", 15.8, 0.12); tl.to("#la1", { opacity: 1, duration: 0.2 }, 15.9);
-      fill(".b1", 16.76, 0.12); tl.to("#lb1", { opacity: 1, duration: 0.2 }, 16.86);
-      // goat card
-      cut("#v3", 17.62); drift("#v3", 17.94, 4.0);
-      tl.fromTo("#k2", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 17.64);
-      tl.fromTo("#ml2", { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.5)" }, 18.26);
-      pop("#ss2", 19.42);
-      tl.fromTo("#br2", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 19.8);
-      fill(".a2", 20.06, 0.12); tl.to("#la2", { opacity: 1, duration: 0.2 }, 20.1);
-      fill(".b2", 21.04, 0.12); tl.to("#lb2", { opacity: 1, duration: 0.2 }, 21.1);
-      // gaabhan canvas
-      tl.fromTo("#gc", { clipPath: "inset(0 0 0 100%)" }, { clipPath: "inset(0 0 0 0%)", duration: 0.4, ease: "power3.inOut" }, 21.96);
-      up("#gc", 22.3);
-      pop("#g1", 24.22);
-      tl.fromTo("#g2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, 24.9);
-      document.querySelectorAll("#gc .lq").forEach((d, i) => tl.fromTo(d, { scaleY: 0 }, { scaleY: i === 4 ? 0.85 : 1, duration: 0.2, ease: "power2.out" }, 25.0 + i * 0.16));
-      tl.fromTo("#g3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 26.1);
-      tl.fromTo("#g4", { x: -300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 23.1);
-      // end
-      cut("#v4", 26.58); drift("#v4", 26.9, 2.4);
-      up("#s6", 26.68);
-      tl.fromTo("#e2", { opacity: 0, scale: 0.4, rotation: -5 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.4, ease: "back.out(2.6)" }, 27.5);
-      window.__timelines = window.__timelines || {};
-      window.__timelines["main"] = tl;
-    </script>
   </body>
 </html>

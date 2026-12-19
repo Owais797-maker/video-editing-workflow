@@ -114,6 +114,11 @@ needed). 99 code-made film styles (oil painting, ukiyo-e, blueprint, satellite b
 (`tools/rough_cut.py`: stumbles, fillers, retakes, pauses), kt-silence-cut, kt-clean-audio, kt-color-grade, kt-sound-fx,
 kt-bg-music, kt-broll, kt-punch-zoom, kt-urdu-captions, kt-final-check (`tools/fx.sh` clean/grade/sdr/duck/loud). Use them.
 
+**AI VOICE CLEAN + SMOOTH SLOW-MO (owner 2026-12-19):** per session `bash tools/setup_extras.sh` (DeepFilterNet
+binary + RIFE ncnn on CPU Vulkan). Clean any customer/shop/naat voice first with `bash tools/voice_clean.sh <in> <out.wav>`
+(then studio EQ/comp/reverb); slowed clips get real in-between frames with `bash tools/smooth_slowmo.sh <in> <out> 2 <ss> <dur>`
+(~6 s per 1080p frame, so short shots only) instead of plain setpts slow-down.
+
 **Owner's working rules (learned the hard way):**
 - Confirm caption WORDING with the owner first (Caption Review page), then do the rest.
   Never guess unclear words; mark them `_` with a note and ask.

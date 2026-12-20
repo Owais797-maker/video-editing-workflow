@@ -124,6 +124,11 @@ target sound: warm/dark, near-mono, one soft 500 ms mono echo, LRA ~3, -13.5 LUF
 `bash tools/naat_match.sh <in> <out-base>`. If he sends an already studio-graded audio, use it UNTOUCHED.
 (Ping-pong / Lexis 728 ms only when he asks: tools/naat_studio.sh.)
 
+**CRISP NAAT VOCAL = DEFAULT (owner 2026-12-20, "is setting ko yaad rakhna"):** for his own naat/sher recordings use
+`bash tools/naat_crisp.sh <in> <out-base> [delay_ms] [level] [feedback]` (DeepFilterNet, soft-warm EQ, 3-stage bold
+compression, his Lexis echo 14% / 762 ms / 60% as EVEN L/R ping-pong, light hall, -13 LUFS). Talking clips: add `... 1 0`
+style 6th arg `0` = voice only, no echo. If he sends new Lexis numbers, pass them as args.
+
 **Owner's working rules (learned the hard way):**
 - Confirm caption WORDING with the owner first (Caption Review page), then do the rest.
   Never guess unclear words; mark them `_` with a note and ask.

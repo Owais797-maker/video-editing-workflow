@@ -129,6 +129,11 @@ target sound: warm/dark, near-mono, one soft 500 ms mono echo, LRA ~3, -13.5 LUF
 compression, his Lexis echo 14% / 762 ms / 60% as EVEN L/R ping-pong, light hall, -13 LUFS). Talking clips: add `... 1 0`
 style 6th arg `0` = voice only, no echo. If he sends new Lexis numbers, pass them as args.
 
+**NAAT VOCAL, CONFIRMED BEST (owner 2026-12-20, "yeh confirm hai"):** for his phone naat recordings start with
+`bash tools/naat_rawpunch.sh <in> <out-base>`: natural voice (no AI denoise, he felt that sounded like a "mehfil"),
+crisp EQ + punchy compression + his Lexis ping-pong (14%/762ms/60%, even L/R), tiny room, -12.5 LUFS. naat_crisp.sh
+(denoised, softer) only if the recording is noisy.
+
 **Owner's working rules (learned the hard way):**
 - Confirm caption WORDING with the owner first (Caption Review page), then do the rest.
   Never guess unclear words; mark them `_` with a note and ask.

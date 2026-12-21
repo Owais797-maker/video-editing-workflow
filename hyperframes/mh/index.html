@@ -22,36 +22,38 @@
       .cap { position: absolute; left: 70px; right: 150px; top: 1250px; display: flex; flex-direction: row; direction: rtl; flex-wrap: wrap; justify-content: center; gap: 0 20px; font-family: "Aslam"; font-size: 84px; line-height: 1.25; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 10px 26px rgba(0,0,0,.8); }
       .cap span { display: inline-block; }
       .cap .g { color: var(--gold); }
+      .bv { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 37%, #000 47%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, transparent 37%, #000 47%, #000 100%); }
+      .tint { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,25,18,0) 38%, rgba(5,25,18,.5) 50%, rgba(5,25,18,.62) 100%); }
       /* map scene */
-      .mapsc { background: var(--cream); }
-      .mapsc .mt { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font-family: "Aslam"; font-size: 96px; line-height: 1.2; color: var(--green); direction: rtl; }
-      .mapsc .mt b { color: var(--red); font-weight: normal; }
-      #map { position: absolute; left: 90px; top: 420px; width: 900px; height: 727px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.25)); }
+      .mapsc { }
+      .mapsc .mt { position: absolute; left: 0; right: 0; top: 870px; text-shadow: 0 6px 20px rgba(0,0,0,.6); text-align: center; font-family: "Aslam"; font-size: 76px; line-height: 1.2; color: #fff; direction: rtl; }
+      .mapsc .mt b { color: var(--gold); font-weight: normal; }
+      #map { position: absolute; left: 40px; top: 985px; width: 540px; height: 436px; border-radius: 22px; overflow: hidden; filter: drop-shadow(0 24px 40px rgba(0,0,0,.25)); }
       #map .ml { font: 400 46px "Noori"; fill: #0f3d2e; paint-order: stroke; stroke: #f7f2e6; stroke-width: 6px; }
       #map .ms { font: 400 34px "Noori"; fill: #1b5a44; paint-order: stroke; stroke: #f7f2e6; stroke-width: 5px; }
       #truck { position: absolute; left: 0; top: 0; width: 70px; height: 44px; }
-      #km { position: absolute; right: 26px; bottom: 24px; font: 400 34px/1 "Mont"; color: #fff; background: var(--green); border-radius: 26px; padding: 14px 22px 12px; letter-spacing: 2px; direction: ltr; }
-      #km b { font: 400 56px/1 "Anton"; color: var(--gold); letter-spacing: 1px; font-weight: normal; }
-      .drv { position: absolute; left: 0; right: 0; top: 1200px; display: flex; justify-content: center; }
-      .drv div { font-family: "Noori"; font-size: 50px; line-height: 1.3; padding: 16px 40px 6px; border-radius: 22px; background: var(--green); color: #fff; direction: rtl; }
+      #km { position: absolute; right: 14px; bottom: 14px; font: 400 26px/1 "Mont"; color: #fff; background: var(--green); border-radius: 26px; padding: 14px 22px 12px; letter-spacing: 2px; direction: ltr; }
+      #km b { font: 400 42px/1 "Anton"; color: var(--gold); letter-spacing: 1px; font-weight: normal; }
+      .drv { position: absolute; left: 610px; right: 40px; top: 1080px; display: flex; justify-content: center; }
+      .drv div { font-family: "Noori"; font-size: 44px; line-height: 1.45; padding: 20px 28px 10px; border-radius: 22px; background: var(--green); border: 3px solid var(--gold); color: #fff; direction: rtl; text-align: center; box-shadow: 0 16px 36px rgba(0,0,0,.4); }
       .drv b { color: var(--gold); font-weight: normal; }
       /* order */
-      .order { background: var(--cream); }
-      .order .ot { position: absolute; left: 0; right: 0; top: 225px; text-align: center; font-family: "Aslam"; font-size: 88px; line-height: 1.2; color: var(--green); direction: rtl; }
+      .order { }
+      .order .ot { position: absolute; left: 0; right: 0; top: 868px; text-shadow: 0 6px 20px rgba(0,0,0,.6); text-align: center; font-family: "Aslam"; font-size: 76px; line-height: 1.2; color: #fff; direction: rtl; }
       .win { position: absolute; left: 150px; top: 370px; width: 780px; height: 520px; border-radius: 30px; overflow: hidden; border: 5px solid var(--gold); box-shadow: 0 24px 50px rgba(0,0,0,.3); }
-      .jwin { position: absolute; left: 150px; top: 370px; width: 780px; height: 520px; object-fit: cover; border-radius: 30px; border: 5px solid var(--gold); box-shadow: 0 24px 50px rgba(0,0,0,.3); z-index: 6; }
-      .cred { position: absolute; left: 0; right: 0; top: 900px; text-align: center; direction: rtl; }
-      .cred .c1 { font-family: "Noori"; font-size: 40px; line-height: 1.35; color: var(--green); }
-      .cred .c2 { font-family: "Mehr"; font-size: 46px; line-height: 1.35; color: var(--red); }
-      .disc { position: absolute; left: 290px; top: 380px; width: 500px; height: 600px; display: flex; align-items: flex-end; justify-content: center; opacity: 0; }
-      .disc::before { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 460px; border-radius: 50%; background: radial-gradient(circle, #f3d98a 0%, #E8B83A 60%, rgba(232,184,58,0) 72%); }
-      .disc img { position: relative; max-height: 580px; max-width: 460px; object-fit: contain; filter: drop-shadow(0 20px 24px rgba(0,0,0,.35)); }
-      .list { position: absolute; left: 130px; right: 170px; top: 1050px; display: flex; flex-direction: column; gap: 14px; }
-      .li { display: flex; flex-direction: row; direction: rtl; align-items: center; gap: 22px; }
-      .li svg { width: 64px; height: 64px; flex: none; }
-      .li svg circle { fill: var(--green); }
-      .li svg path { fill: none; stroke: var(--gold); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-      .li span { font-family: "Noori"; font-size: 54px; line-height: 1.35; color: var(--green); padding-top: 8px; }
+      .jwin { position: absolute; left: 50px; top: 985px; width: 400px; height: 300px; object-fit: cover; border-radius: 24px; border: 5px solid var(--gold); box-shadow: 0 24px 50px rgba(0,0,0,.3); z-index: 6; }
+      .cred { position: absolute; left: 30px; width: 440px; top: 1292px; text-align: center; direction: rtl; }
+      .cred .c1 { font-family: "Noori"; font-size: 32px; line-height: 1.35; color: #fff; }
+      .cred .c2 { font-family: "Mehr"; font-size: 36px; line-height: 1.35; color: #FF5A5F; }
+      .disc { position: absolute; left: 50px; top: 985px; width: 400px; height: 430px; display: flex; align-items: flex-end; justify-content: center; opacity: 0; }
+      .disc::before { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 300px; border-radius: 50%; background: radial-gradient(circle, #f3d98a 0%, #E8B83A 60%, rgba(232,184,58,0) 72%); }
+      .disc img { position: relative; max-height: 420px; max-width: 360px; object-fit: contain; filter: drop-shadow(0 20px 24px rgba(0,0,0,.35)); }
+      .list { position: absolute; left: 480px; right: 40px; top: 1000px; display: flex; flex-direction: column; gap: 12px; }
+      .li { display: flex; flex-direction: row; direction: rtl; align-items: center; gap: 16px; }
+      .li svg { width: 54px; height: 54px; flex: none; }
+      .li svg circle { fill: var(--gold); }
+      .li svg path { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .li span { font-family: "Noori"; font-size: 42px; line-height: 1.35; color: #fff; padding-top: 8px; text-shadow: 0 4px 14px rgba(0,0,0,.5); white-space: nowrap; }
       /* wasi */
       .ws .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
       .ws .pl { position: absolute; left: 0; right: 0; top: 1150px; display: flex; flex-direction: column; align-items: center; }
@@ -72,6 +74,10 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="33.2" data-width="1080" data-height="1920" data-fps="30">
       <video id="base" class="v clip" src="assets/v/base.mp4" muted playsinline data-start="0" data-duration="30.7" data-track-index="0"></video>
+      <video id="bv1" class="v bv clip" src="assets/v/base_blur.mp4" muted playsinline data-start="2.3" data-duration="6.8" data-media-start="2.3" data-track-index="2"></video>
+      <div id="tn1" class="tint clip" data-start="2.3" data-duration="6.8" data-track-index="3"></div>
+      <video id="bv2" class="v bv clip" src="assets/v/base_blur.mp4" muted playsinline data-start="14.18" data-duration="2.4" data-media-start="14.18" data-track-index="2"></video>
+      <div id="tn2" class="tint clip" data-start="14.18" data-duration="2.4" data-track-index="3"></div>
       <div id="vg" class="vig clip" data-start="0" data-duration="30.7" data-track-index="1"></div>
       <div id="hook" class="hook clip" data-start="0" data-duration="2.3" data-track-index="3">
         <div class="pill">ناصر بھائی کا مال روانہ</div>
@@ -79,7 +85,7 @@
       </div>
       <div id="mapsc" class="sc mapsc clip" data-start="2.3" data-duration="1.95" data-track-index="4">
         <div class="mt">کراچی <b>←</b> مہراب پور</div>
-        <div id="map"><svg viewBox="0 0 520 420" width="900" height="727">
+        <div id="map"><svg viewBox="0 0 520 420" width="540" height="436">
   <defs><clipPath id="mclip"><rect width="900" height="727" rx="30"/></clipPath>
   <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#0f3d2e" opacity=".18"/></pattern></defs>
   <g clip-path="url(#mclip)">
@@ -102,7 +108,7 @@
           <svg id="truck" viewBox="0 0 70 44"><rect x="2" y="6" width="40" height="26" rx="4" fill="#D62839"/><path d="M42 14 H58 L67 24 V32 H42 Z" fill="#0F3D2E"/><circle cx="14" cy="36" r="6" fill="#222"/><circle cx="54" cy="36" r="6" fill="#222"/></svg>
           <div id="km"><b id="kmn">0</b> km</div>
         </div>
-        <div class="drv" id="drv"><div>لے کر جا رہے ہیں: <b>عبدالغفور بھائی</b></div></div>
+        <div class="drv" id="drv"><div>لے کر جا رہے ہیں<br><b>عبدالغفور بھائی</b></div></div>
       </div>
       <div id="wsc" class="sc ws clip" data-start="27.57" data-duration="1.5" data-track-index="4">
         <img class="bg" id="wbg" src="assets/img/wasi.jpg" alt="" />
@@ -159,9 +165,16 @@
       tl.fromTo("#hpl", { scale: 1.15 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 0);
       tl.to("#hook", { opacity: 0, y: -30, duration: 0.2 }, 2.1);
       // map
-      tl.from("#mapsc", { xPercent: 100, duration: 0.3, ease: "power3.out" }, 2.3);
+      tl.fromTo(["#bv1","#tn1"], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.out" }, 2.3);
+      tl.from(".mapsc .mt", { y: 30, opacity: 0, duration: 0.3 }, 2.45);
+      tl.from("#map", { y: 60, opacity: 0, duration: 0.35, ease: "power3.out" }, 2.5);
+      tl.to("#mapsc", { opacity: 0, duration: 0.2 }, 4.05);
+      tl.to(["#bv1","#tn1"], { clipPath: "inset(100% 0% 0% 0%)", duration: 0.3, ease: "power2.in" }, 8.8);
+      tl.to("#o1", { opacity: 0, duration: 0.2 }, 8.85);
+      tl.fromTo(["#bv2","#tn2"], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "power3.out" }, 14.18);
+      tl.to(["#bv2","#tn2","#o2"], { opacity: 0, duration: 0.2 }, 16.36);
       tl.to("#mroute", { strokeDashoffset: 0, duration: 1.2, ease: "power1.inOut" }, 2.6);
-      { const rp = document.getElementById("mroute"), L = rp.getTotalLength(), tk = document.getElementById("truck"), o = { t: 0 }, sc = 900 / 520;
+      { const rp = document.getElementById("mroute"), L = rp.getTotalLength(), tk = document.getElementById("truck"), o = { t: 0 }, sc = 540 / 520;
         const put = () => { const p = rp.getPointAtLength(L * o.t); gsap.set(tk, { x: p.x * sc - 35, y: p.y * sc - 30 }); };
         put(); tl.to(o, { t: 1, duration: 1.2, ease: "power1.inOut", onUpdate: put }, 2.6); }
       const kmo = { v: 0 };
@@ -197,8 +210,8 @@ tl.set("#o1r3",{opacity:.25},4.25);
 tl.set("#o2r3",{opacity:1},14.18);
 tl.from("#o2r3",{x:80,opacity:0,duration:.3,ease:"power3.out"},14.2);
 tl.to("#o2t3",{strokeDashoffset:0,duration:.25},14.4);
-tl.from("#o1",{yPercent:100,duration:.4,ease:"power3.out"},4.25);
-tl.from("#o2",{yPercent:100,duration:.35,ease:"power3.out"},14.18);
+tl.from("#o1 .ot",{y:30,opacity:0,duration:.3},4.25);
+tl.from("#o2 .ot, #o2 .list",{y:30,opacity:0,duration:.3},14.2);
 tl.from("#jw",{scale:.85,opacity:0,duration:.4,ease:"back.out(1.6)"},4.35);
 tl.from("#jcr",{y:20,opacity:0,duration:.35},4.6);
 tl.to(["#jw","#jcr"],{opacity:0,scale:.9,duration:.2},6.8);

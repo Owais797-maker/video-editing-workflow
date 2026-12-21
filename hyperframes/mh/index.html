@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Noori"; src: url("assets/fonts/jnn.ttf"); }
+      @font-face { font-family: "Mehr"; src: url("assets/fonts/mehr.ttf"); }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/mont.ttf"); font-weight: 900; }
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.ttf"); }
+      :root { --cream: #F7F2E6; --green: #0F3D2E; --gold: #E8B83A; --red: #D62839; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .v { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .sc { position: absolute; inset: 0; }
+      .vig { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,.7) 78%, rgba(0,0,0,.78) 100%); }
+      .hook { position: absolute; left: 0; right: 0; top: 235px; display: flex; flex-direction: column; align-items: center; }
+      .pill { font-family: "Noori"; font-size: 42px; line-height: 1.3; padding: 12px 34px 4px; border-radius: 40px; background: var(--gold); color: #1d1404; direction: rtl; }
+      .plate { margin-top: 18px; background: var(--red); padding: 24px 46px 10px; border-radius: 18px; font-family: "Aslam"; font-size: 92px; line-height: 1.15; color: #fff; direction: rtl; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+      .cap { position: absolute; left: 70px; right: 150px; top: 1250px; display: flex; flex-direction: row; direction: rtl; flex-wrap: wrap; justify-content: center; gap: 0 20px; font-family: "Aslam"; font-size: 84px; line-height: 1.25; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.55), 0 10px 26px rgba(0,0,0,.8); }
+      .cap span { display: inline-block; }
+      .cap .g { color: var(--gold); }
+      /* map scene */
+      .mapsc { background: var(--cream); }
+      .mapsc .mt { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font-family: "Aslam"; font-size: 96px; line-height: 1.2; color: var(--green); direction: rtl; }
+      .mapsc .mt b { color: var(--red); font-weight: normal; }
+      #map { position: absolute; left: 90px; top: 420px; width: 900px; height: 727px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.25)); }
+      #map .ml { font: 400 46px "Noori"; fill: #0f3d2e; paint-order: stroke; stroke: #f7f2e6; stroke-width: 6px; }
+      #map .ms { font: 400 34px "Noori"; fill: #1b5a44; paint-order: stroke; stroke: #f7f2e6; stroke-width: 5px; }
+      #truck { position: absolute; left: 0; top: 0; width: 70px; height: 44px; }
+      #km { position: absolute; right: 26px; bottom: 24px; font: 400 34px/1 "Mont"; color: #fff; background: var(--green); border-radius: 26px; padding: 14px 22px 12px; letter-spacing: 2px; direction: ltr; }
+      #km b { font: 400 56px/1 "Anton"; color: var(--gold); letter-spacing: 1px; font-weight: normal; }
+      .drv { position: absolute; left: 0; right: 0; top: 1200px; display: flex; justify-content: center; }
+      .drv div { font-family: "Noori"; font-size: 50px; line-height: 1.3; padding: 16px 40px 6px; border-radius: 22px; background: var(--green); color: #fff; direction: rtl; }
+      .drv b { color: var(--gold); font-weight: normal; }
+      /* order */
+      .order { background: var(--cream); }
+      .order .ot { position: absolute; left: 0; right: 0; top: 225px; text-align: center; font-family: "Aslam"; font-size: 88px; line-height: 1.2; color: var(--green); direction: rtl; }
+      .win { position: absolute; left: 150px; top: 370px; width: 780px; height: 520px; border-radius: 30px; overflow: hidden; border: 5px solid var(--gold); box-shadow: 0 24px 50px rgba(0,0,0,.3); }
+      .jwin { position: absolute; left: 150px; top: 370px; width: 780px; height: 520px; object-fit: cover; border-radius: 30px; border: 5px solid var(--gold); box-shadow: 0 24px 50px rgba(0,0,0,.3); z-index: 6; }
+      .cred { position: absolute; left: 0; right: 0; top: 900px; text-align: center; direction: rtl; }
+      .cred .c1 { font-family: "Noori"; font-size: 40px; line-height: 1.35; color: var(--green); }
+      .cred .c2 { font-family: "Mehr"; font-size: 46px; line-height: 1.35; color: var(--red); }
+      .disc { position: absolute; left: 290px; top: 380px; width: 500px; height: 600px; display: flex; align-items: flex-end; justify-content: center; opacity: 0; }
+      .disc::before { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 460px; border-radius: 50%; background: radial-gradient(circle, #f3d98a 0%, #E8B83A 60%, rgba(232,184,58,0) 72%); }
+      .disc img { position: relative; max-height: 580px; max-width: 460px; object-fit: contain; filter: drop-shadow(0 20px 24px rgba(0,0,0,.35)); }
+      .list { position: absolute; left: 130px; right: 170px; top: 1050px; display: flex; flex-direction: column; gap: 14px; }
+      .li { display: flex; flex-direction: row; direction: rtl; align-items: center; gap: 22px; }
+      .li svg { width: 64px; height: 64px; flex: none; }
+      .li svg circle { fill: var(--green); }
+      .li svg path { fill: none; stroke: var(--gold); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .li span { font-family: "Noori"; font-size: 54px; line-height: 1.35; color: var(--green); padding-top: 8px; }
+      /* wasi */
+      .ws .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .ws .pl { position: absolute; left: 0; right: 0; top: 1150px; display: flex; flex-direction: column; align-items: center; }
+      .ws .p1 { font-family: "Noori"; font-size: 48px; line-height: 1.3; padding: 12px 34px 4px; border-radius: 30px; background: var(--gold); color: #1d1404; direction: rtl; }
+      .ws .p2 { margin-top: 14px; font-family: "Aslam"; font-size: 104px; line-height: 1.15; padding: 22px 50px 8px; border-radius: 20px; background: var(--green); color: #fff; direction: rtl; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+      .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+      /* end */
+      .end .bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .end .tk { position: absolute; left: 470px; top: 600px; width: 140px; height: 140px; }
+      .end .tk circle { fill: var(--gold); }
+      .end .tk path { fill: none; stroke: var(--green); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+      .end .e1 { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-family: "Aslam"; font-size: 120px; line-height: 1.2; color: #fff; direction: rtl; text-shadow: 0 8px 26px rgba(0,0,0,.8); }
+      .end .e1 b { color: var(--gold); font-weight: normal; }
+      .end .e2 { position: absolute; left: 0; right: 0; top: 940px; text-align: center; font-family: "Aslam"; font-size: 76px; line-height: 1.3; color: var(--gold); direction: rtl; }
+      .end .e3 { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; font-family: "Noori"; font-size: 40px; line-height: 1.4; color: rgba(255,255,255,.85); direction: rtl; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.2" data-width="1080" data-height="1920" data-fps="30">
+      <video id="base" class="v clip" src="assets/v/base.mp4" muted playsinline data-start="0" data-duration="30.7" data-track-index="0"></video>
+      <div id="vg" class="vig clip" data-start="0" data-duration="30.7" data-track-index="1"></div>
+      <div id="hook" class="hook clip" data-start="0" data-duration="2.3" data-track-index="3">
+        <div class="pill">ناصر بھائی کا مال روانہ</div>
+        <div class="plate" id="hpl">کراچی سے مہراب پور!</div>
+      </div>
+      <div id="mapsc" class="sc mapsc clip" data-start="2.3" data-duration="1.95" data-track-index="4">
+        <div class="mt">کراچی <b>←</b> مہراب پور</div>
+        <div id="map"><svg viewBox="0 0 520 420" width="900" height="727">
+  <defs><clipPath id="mclip"><rect width="900" height="727" rx="30"/></clipPath>
+  <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#0f3d2e" opacity=".18"/></pattern></defs>
+  <g clip-path="url(#mclip)">
+    <rect width="900" height="727" fill="#bfe0ea"/>
+    <path d="M1279.5 -1100.5 L1386.2 -1046.1 L1429.0 -956.5 L1666.5 -909.3 L1527.0 -811.2 L1366.0 -793.9 L1146.9 -822.4 L1076.1 -772.1 L1127.3 -669.8 L1177.4 -590.9 L1294.0 -533.3 L1170.9 -465.8 L1173.1 -382.6 L1032.9 -265.6 L942.3 -147.2 L791.2 -24.9 L623.5 -33.7 L464.3 88.6 L558.8 140.9 L575.3 230.7 L656.5 289.9 L685.1 390.1 L367.3 389.8 L271.1 467.6 L165.2 438.1 L122.1 354.2 L10.5 265.4 L-255.6 287.3 L-490.3 289.5 L-693.7 305.9 L-639.3 170.3 L-430.9 110.1 L-442.9 56.3 L-512.0 37.5 L-516.0 -65.3 L-654.1 -116.6 L-712.2 -187.0 L-783.7 -248.4 L-541.7 -188.8 L-397.2 -206.3 L-310.8 -191.4 L-281.6 -217.0 L-181.0 -206.8 L6.7 -255.3 L11.8 -354.5 L92.3 -420.6 L199.8 -420.4 L215.6 -453.0 L326.0 -468.2 L379.4 -457.4 L435.9 -490.2 L427.9 -560.2 L489.3 -630.6 L581.2 -660.2 L524.4 -737.3 L661.8 -733.7 L701.5 -775.7 L695.5 -820.5 L767.4 -869.5 L750.9 -927.6 L716.8 -977.0 L801.1 -1027.8 L956.2 -1052.3 L1122.0 -1065.9 L1195.4 -1087.4 L1279.5 -1100.5Z" fill="#f7f2e6" stroke="#c9a35a" stroke-width="2"/>
+    <path d="M1279.5 -1100.5 L1386.2 -1046.1 L1429.0 -956.5 L1666.5 -909.3 L1527.0 -811.2 L1366.0 -793.9 L1146.9 -822.4 L1076.1 -772.1 L1127.3 -669.8 L1177.4 -590.9 L1294.0 -533.3 L1170.9 -465.8 L1173.1 -382.6 L1032.9 -265.6 L942.3 -147.2 L791.2 -24.9 L623.5 -33.7 L464.3 88.6 L558.8 140.9 L575.3 230.7 L656.5 289.9 L685.1 390.1 L367.3 389.8 L271.1 467.6 L165.2 438.1 L122.1 354.2 L10.5 265.4 L-255.6 287.3 L-490.3 289.5 L-693.7 305.9 L-639.3 170.3 L-430.9 110.1 L-442.9 56.3 L-512.0 37.5 L-516.0 -65.3 L-654.1 -116.6 L-712.2 -187.0 L-783.7 -248.4 L-541.7 -188.8 L-397.2 -206.3 L-310.8 -191.4 L-281.6 -217.0 L-181.0 -206.8 L6.7 -255.3 L11.8 -354.5 L92.3 -420.6 L199.8 -420.4 L215.6 -453.0 L326.0 -468.2 L379.4 -457.4 L435.9 -490.2 L427.9 -560.2 L489.3 -630.6 L581.2 -660.2 L524.4 -737.3 L661.8 -733.7 L701.5 -775.7 L695.5 -820.5 L767.4 -869.5 L750.9 -927.6 L716.8 -977.0 L801.1 -1027.8 L956.2 -1052.3 L1122.0 -1065.9 L1195.4 -1087.4 L1279.5 -1100.5Z" fill="url(#dots)"/>
+    <path id="mroute0" d="M102.6 331.3 L299.0 268.3 L306.2 220.5 L284.6 182.0 L245.6 121.3 L275.9 74.7 L306.0 69.0" fill="none" stroke="#0f3d2e" stroke-opacity=".18" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="mroute" d="M102.6 331.3 L299.0 268.3 L306.2 220.5 L284.6 182.0 L245.6 121.3 L275.9 74.7 L306.0 69.0" fill="none" stroke="#c9a35a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <circle cx="299" cy="268" r="6" fill="#0f3d2e" class="mdot"/>
+    <circle cx="103" cy="331" r="11" fill="#0f3d2e" stroke="#fff" stroke-width="3"/>
+    <circle id="kpulse" cx="306" cy="69" r="12" fill="none" stroke="#e0452e" stroke-width="4" opacity="0"/>
+    <circle id="kpin" cx="306" cy="69" r="12" fill="#e0452e" stroke="#fff" stroke-width="3" opacity="0"/>
+    <text x="121" y="375" class="ml">کراچی</text>
+    <text x="313" y="298" class="ms">حیدرآباد</text>
+    <text id="kname" x="292" y="48" class="ml" text-anchor="end" opacity="0">مہراب پور</text>
+    <text x="40" y="70" class="ms" text-anchor="start" opacity=".6">سندھ</text>
+  </g>
+  <rect x="1.5" y="1.5" width="517" height="417" rx="29" fill="none" stroke="#c9a35a" stroke-width="3"/>
+</svg>
+          <svg id="truck" viewBox="0 0 70 44"><rect x="2" y="6" width="40" height="26" rx="4" fill="#D62839"/><path d="M42 14 H58 L67 24 V32 H42 Z" fill="#0F3D2E"/><circle cx="14" cy="36" r="6" fill="#222"/><circle cx="54" cy="36" r="6" fill="#222"/></svg>
+          <div id="km"><b id="kmn">0</b> km</div>
+        </div>
+        <div class="drv" id="drv"><div>لے کر جا رہے ہیں: <b>عبدالغفور بھائی</b></div></div>
+      </div>
+      <div id="wsc" class="sc ws clip" data-start="27.57" data-duration="1.5" data-track-index="4">
+        <img class="bg" id="wbg" src="assets/img/wasi.jpg" alt="" />
+        <div class="pl"><div class="p1" id="wp1">بوری بند کرنے کے ماہر</div><div class="p2" id="wp2">وسی بھائی</div></div>
+      </div>
+      <div id="endsc" class="sc end clip" data-start="30.7" data-duration="2.5" data-track-index="4">
+        <img class="bg" id="ebg" src="assets/img/endbg.jpg" alt="" />
+        <svg class="tk" id="etk" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28"/><path id="etp" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+        <div class="e1" id="e1"><b>مہراب پور</b> روانہ!</div>
+        <div class="e2" id="e2">شکریہ ناصر بھائی!</div>
+        <div class="e3" id="e3">عبدالغفور بھائی · میراج بھائی · وسی بھائی</div>
+      </div>
+<div id="ca" class="cap clip" data-start="0.1" data-duration="1.35" data-track-index="8"><span id="ca0" class="">یہ</span><span id="ca1" class="">ہمارے</span><span id="ca2" class="g">ناصر</span><span id="ca3" class="">بھائی</span><span id="ca4" class="">ہیں</span></div>
+<div id="cb" class="cap clip" data-start="1.45" data-duration="0.85" data-track-index="8"><span id="cb0" class="">ان</span><span id="cb1" class="">کا</span><span id="cb2" class="">سامان</span><span id="cb3" class="">جا</span><span id="cb4" class="">رہا</span><span id="cb5" class="">ہے</span><span id="cb6" class="g">سندھ</span><span id="cb7" class="">کی</span><span id="cb8" class="">طرف</span></div>
+<div id="cc" class="cap clip" data-start="9.1" data-duration="1.35" data-track-index="8"><span id="cc0" class="">بڑی</span><span id="cc1" class="g">خاندانی</span><span id="cc2" class="">قسم</span><span id="cc3" class="">کی</span><span id="cc4" class="">چیز</span><span id="cc5" class="">ہے</span></div>
+<div id="cd" class="cap clip" data-start="10.55" data-duration="1.9" data-track-index="8"><span id="cd0" class="g">عبدالغفور</span><span id="cd1" class="">بھائی،</span><span id="cd2" class="">دیکھیں</span><span id="cd3" class="">کتنے</span><span id="cd4" class="g">چمک</span><span id="cd5" class="">رہے</span><span id="cd6" class="">ہیں!</span></div>
+<div id="ce" class="cap clip" data-start="12.5" data-duration="1.03" data-track-index="8"><span id="ce0" class="">یہ</span><span id="ce1" class="g">میراج</span><span id="ce2" class="">بھائی</span><span id="ce3" class="">ہیں</span><span id="ce4" class="">ہمارے</span></div>
+<div id="cf" class="cap clip" data-start="13.53" data-duration="0.65" data-track-index="8"><span id="cf0" class="">اور</span><span id="cf1" class="">یہ</span><span id="cf2" class="g">کیلسول</span><span id="cf3" class="">ڈی</span><span id="cf4" class="">کی</span><span id="cf5" class="">بھی…</span></div>
+<div id="cg" class="cap clip" data-start="16.58" data-duration="1.4" data-track-index="8"><span id="cg0" class="g">وسی</span><span id="cg1" class="">بھائی</span><span id="cg2" class="">کی</span><span id="cg3" class="g">کوالٹی</span><span id="cg4" class="">یہ</span><span id="cg5" class="">ہے</span><span id="cg6" class="">کہ</span></div>
+<div id="ch" class="cap clip" data-start="17.98" data-duration="2.32" data-track-index="8"><span id="ch0" class="">جو</span><span id="ch1" class="">بورے</span><span id="ch2" class="">جا</span><span id="ch3" class="">رہے</span><span id="ch4" class="">ہوتے</span><span id="ch5" class="">ہیں،</span><span id="ch6" class="">ان</span><span id="ch7" class="">کو</span><span id="ch8" class="g">پیک</span><span id="ch9" class="">کرتے</span><span id="ch10" class="">ہیں</span></div>
+<div id="ci" class="cap clip" data-start="20.45" data-duration="1.0" data-track-index="8"><span id="ci0" class="">کیا</span><span id="ci1" class="">کہیں</span><span id="ci2" class="">گے</span><span id="ci3" class="g">وسی</span><span id="ci4" class="">بھائی؟</span></div>
+<div id="cj" class="cap clip" data-start="21.55" data-duration="1.6" data-track-index="8"><span id="cj0" class="">ظاہر</span><span id="cj1" class="">ہے</span><span id="cj2" class="">بھائی،</span><span id="cj3" class="">ہماری</span><span id="cj4" class="g">ذمہ</span><span id="cj5" class="g">داری</span><span id="cj6" class="">ہے</span></div>
+<div id="ck" class="cap clip" data-start="23.2" data-duration="1.4" data-track-index="8"><span id="ck0" class="g">صحیح</span><span id="ck1" class="g">سلامت</span><span id="ck2" class="">پہنچانا!</span></div>
+<div id="cl" class="cap clip" data-start="24.65" data-duration="2.92" data-track-index="8"><span id="cl0" class="">ان</span><span id="cl1" class="">کو</span><span id="cl2" class="">بوری</span><span id="cl3" class="">بند</span><span id="cl4" class="">کرنے</span><span id="cl5" class="">کا</span><span id="cl6" class="">بڑا</span><span id="cl7" class="">اچھا</span><span id="cl8" class="g">تجربہ</span><span id="cl9" class="">ہے</span></div>
+<div id="cm" class="cap clip" data-start="29.07" data-duration="1.58" data-track-index="8"><span id="cm0" class="">اور</span><span id="cm1" class="">یہ</span><span id="cm2" class="g">پہنچا</span><span id="cm3" class="">دیتے</span><span id="cm4" class="">ہیں!</span></div>
+<div id="o1" class="sc order clip" data-start="4.25" data-duration="4.85" data-track-index="5"><div class="ot">ناصر بھائی کا آرڈر</div>
+<div class="cred" id="jcr"><div class="c1">وسیم صاحب، جیلانی کیٹل والے</div><div class="c2">ماشاءاللہ دبا کر دودھ پلاتے ہیں!</div></div>
+<div class="disc" id="dhg"><img src="assets/img/hg.png" alt="" /></div>
+<div class="disc" id="dhp"><img src="assets/img/hepta.png" alt="" /></div><div class="list"><div class="li" id="o1r0"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="o1t0" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>بٹری ملک کے 2 بورے</span></div><div class="li" id="o1r1"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="o1t1" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>ہیوی گولڈ کے بورے</span></div><div class="li" id="o1r2"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="o1t2" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>ہیپٹا سیف</span></div><div class="li" id="o1r3"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="o1t3" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>کیلسول ڈی کی 12 بوتلیں</span></div></div></div>
+<div id="o2" class="sc order clip" data-start="14.18" data-duration="2.4" data-track-index="5"><div class="ot">ناصر بھائی کا آرڈر</div><div class="disc" id="dcs" style="opacity:1"><img src="assets/img/calsol.png" alt="" /></div><div class="list"><div class="li" id="o2r0"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="o2t0" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg><span>بٹری ملک کے 2 بورے</span></div><div class="li" id="o2r1"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="o2t1" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg><span>ہیوی گولڈ کے بورے</span></div><div class="li" id="o2r2"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="o2t2" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg><span>ہیپٹا سیف</span></div><div class="li" id="o2r3"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="o2t3" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>کیلسول ڈی کی 12 بوتلیں</span></div></div></div>
+      <video id="jw" class="jwin clip" src="assets/v/jee.mp4" muted playsinline data-start="4.25" data-duration="2.65" data-track-index="6"></video>
+      <div id="fls" class="sc clip" data-start="0" data-duration="33.2" data-track-index="12"><div class="flash" id="fl"></div></div>
+      <audio id="vo" src="assets/a/voice.wav" data-start="0" data-duration="30.71" data-track-index="20"></audio>
+      <audio id="x1" src="assets/a/impact.wav" data-start="0" data-duration="1" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="x2" src="assets/a/whoosh.wav" data-start="2.2" data-duration="1" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="x3" src="assets/a/tick.wav" data-start="2.7" data-duration="0.5" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="x4" src="assets/a/tick.wav" data-start="3.1" data-duration="0.5" data-track-index="24" data-volume="0.3"></audio>
+      <audio id="x5" src="assets/a/tick.wav" data-start="3.5" data-duration="0.5" data-track-index="25" data-volume="0.3"></audio>
+      <audio id="x6" src="assets/a/whoosh.wav" data-start="4.15" data-duration="1" data-track-index="26" data-volume="0.22"></audio>
+      <audio id="x7" src="assets/a/tick.wav" data-start="4.78" data-duration="0.5" data-track-index="27" data-volume="0.35"></audio>
+      <audio id="x8" src="assets/a/tick.wav" data-start="7.28" data-duration="0.5" data-track-index="28" data-volume="0.35"></audio>
+      <audio id="x9" src="assets/a/tick.wav" data-start="8.18" data-duration="0.5" data-track-index="29" data-volume="0.35"></audio>
+      <audio id="x10" src="assets/a/whoosh.wav" data-start="9.0" data-duration="1" data-track-index="30" data-volume="0.2"></audio>
+      <audio id="x11" src="assets/a/whoosh.wav" data-start="14.1" data-duration="1" data-track-index="31" data-volume="0.22"></audio>
+      <audio id="x12" src="assets/a/tick.wav" data-start="14.45" data-duration="0.5" data-track-index="32" data-volume="0.35"></audio>
+      <audio id="x13" src="assets/a/whoosh.wav" data-start="16.5" data-duration="1" data-track-index="33" data-volume="0.2"></audio>
+      <audio id="x14" src="assets/a/swish.wav" data-start="27.55" data-duration="1" data-track-index="34" data-volume="0.3"></audio>
+      <audio id="x15" src="assets/a/ding.wav" data-start="30.9" data-duration="1.5" data-track-index="35" data-volume="0.3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#base", { scale: 1.1 }, { scale: 1.0, duration: 0.4, ease: "power3.out" }, 0);
+      tl.fromTo("#hpl", { scale: 1.15 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 0);
+      tl.to("#hook", { opacity: 0, y: -30, duration: 0.2 }, 2.1);
+      // map
+      tl.from("#mapsc", { xPercent: 100, duration: 0.3, ease: "power3.out" }, 2.3);
+      tl.to("#mroute", { strokeDashoffset: 0, duration: 1.2, ease: "power1.inOut" }, 2.6);
+      { const rp = document.getElementById("mroute"), L = rp.getTotalLength(), tk = document.getElementById("truck"), o = { t: 0 }, sc = 900 / 520;
+        const put = () => { const p = rp.getPointAtLength(L * o.t); gsap.set(tk, { x: p.x * sc - 35, y: p.y * sc - 30 }); };
+        put(); tl.to(o, { t: 1, duration: 1.2, ease: "power1.inOut", onUpdate: put }, 2.6); }
+      const kmo = { v: 0 };
+      tl.to(kmo, { v: 420, duration: 1.2, ease: "power1.inOut", onUpdate: () => { document.getElementById("kmn").textContent = "~" + Math.round(kmo.v); } }, 2.6);
+      tl.to(["#kpin", "#kname"], { opacity: 1, duration: 0.2 }, 3.75);
+      tl.fromTo("#kpulse", { opacity: 1, attr: { r: 12 } }, { opacity: 0, attr: { r: 40 }, duration: 0.6, immediateRender: false }, 3.8);
+      tl.from("#drv", { y: 40, opacity: 0, duration: 0.3 }, 3.2);
+      // wasi
+      tl.fromTo("#wbg", { scale: 1.15 }, { scale: 1.0, duration: 1.5, ease: "power2.out" }, 27.57);
+      tl.from("#wp1", { y: -20, opacity: 0, duration: 0.3 }, 27.65);
+      tl.from("#wp2", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 27.75);
+      tl.fromTo("#fl", { opacity: 0 }, { opacity: 0.6, duration: 0.07, yoyo: true, repeat: 1, immediateRender: false }, 27.57);
+tl.from("#ca span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},0.10);
+tl.from("#cb span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.061,ease:"back.out(2)"},1.45);
+tl.from("#cc span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},9.10);
+tl.from("#cd span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},10.55);
+tl.from("#ce span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},12.50);
+tl.from("#cf span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.058,ease:"back.out(2)"},13.53);
+tl.from("#cg span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},16.58);
+tl.from("#ch span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},17.98);
+tl.from("#ci span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},20.45);
+tl.from("#cj span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},21.55);
+tl.from("#ck span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},23.20);
+tl.from("#cl span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},24.65);
+tl.from("#cm span",{y:36,opacity:0,scale:.75,duration:.26,stagger:0.120,ease:"back.out(2)"},29.07);
+tl.from("#o1r0",{x:80,opacity:0,duration:.3,ease:"power3.out"},4.58);
+tl.to("#o1t0",{strokeDashoffset:0,duration:.25},4.78);
+tl.from("#o1r1",{x:80,opacity:0,duration:.3,ease:"power3.out"},7.08);
+tl.to("#o1t1",{strokeDashoffset:0,duration:.25},7.28);
+tl.from("#o1r2",{x:80,opacity:0,duration:.3,ease:"power3.out"},7.98);
+tl.to("#o1t2",{strokeDashoffset:0,duration:.25},8.18);
+tl.set("#o1r3",{opacity:.25},4.25);
+tl.set("#o2r3",{opacity:1},14.18);
+tl.from("#o2r3",{x:80,opacity:0,duration:.3,ease:"power3.out"},14.2);
+tl.to("#o2t3",{strokeDashoffset:0,duration:.25},14.4);
+tl.from("#o1",{yPercent:100,duration:.4,ease:"power3.out"},4.25);
+tl.from("#o2",{yPercent:100,duration:.35,ease:"power3.out"},14.18);
+tl.from("#jw",{scale:.85,opacity:0,duration:.4,ease:"back.out(1.6)"},4.35);
+tl.from("#jcr",{y:20,opacity:0,duration:.35},4.6);
+tl.to(["#jw","#jcr"],{opacity:0,scale:.9,duration:.2},6.8);
+tl.fromTo("#dhg",{opacity:0,scale:.6,rotation:-8},{opacity:1,scale:1,rotation:0,duration:.4,ease:"back.out(1.8)"},6.95);
+tl.to("#dhg",{opacity:0,x:-200,duration:.2},7.85);
+tl.fromTo("#dhp",{opacity:0,scale:.6,x:200},{opacity:1,scale:1,x:0,duration:.4,ease:"back.out(1.8)"},7.9);
+tl.from("#dcs",{opacity:0,scale:.6,rotation:8,duration:.4,ease:"back.out(1.8)"},14.25);
+      tl.fromTo("#ebg", { scale: 1.1 }, { scale: 1.0, duration: 2.5, ease: "sine.out" }, 30.7);
+      tl.from("#etk", { scale: 0, duration: 0.35, ease: "back.out(2)" }, 30.75);
+      tl.to("#etp", { strokeDashoffset: 0, duration: 0.3 }, 30.95);
+      tl.from("#e1", { y: 40, opacity: 0, duration: 0.45, ease: "power3.out" }, 30.9);
+      tl.from("#e2", { y: 20, opacity: 0, duration: 0.4 }, 31.2);
+      tl.from("#e3", { opacity: 0, duration: 0.4 }, 31.45);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

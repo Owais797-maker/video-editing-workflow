@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Noori"; src: url("assets/fonts/jnn.ttf"); }
+      :root { --green: #0F3D2E; --gold: #E8B83A; --red: #D62839; --plum: #7B2D6E; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      .v { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .vig { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 80%, rgba(0,0,0,.7) 100%); }
+      .bv { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 46%, #000 54%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, transparent 46%, #000 54%, #000 100%); }
+      .tint { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5,25,18,0) 46%, rgba(5,25,18,.38) 56%, rgba(5,25,18,.5) 100%); }
+      .hook { position: absolute; left: 0; right: 0; top: 240px; display: flex; flex-direction: column; align-items: center; }
+      .pill { font-family: "Noori"; font-size: 42px; line-height: 1.3; padding: 14px 34px 4px; border-radius: 40px; background: var(--gold); color: #1d1404; direction: rtl; }
+      .plate { margin-top: 18px; max-width: 960px; text-align: center; background: var(--red); padding: 24px 44px 10px; border-radius: 18px; font-family: "Aslam"; font-size: 88px; line-height: 1.15; color: #fff; direction: rtl; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+      .sc { position: absolute; inset: 0; }
+      .ot { position: absolute; left: 0; right: 0; top: 985px; text-align: center; font-family: "Aslam"; font-size: 80px; line-height: 1.2; color: #fff; direction: rtl; text-shadow: 0 6px 20px rgba(0,0,0,.6); }
+      .ot b { color: var(--gold); font-weight: normal; }
+      .disc { position: absolute; left: 50px; top: 1085px; width: 400px; height: 390px; display: flex; align-items: flex-end; justify-content: center; }
+      .disc::before { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 260px; border-radius: 50%; background: radial-gradient(circle, #f3d98a 0%, #E8B83A 60%, rgba(232,184,58,0) 72%); }
+      .disc img { position: relative; max-height: 380px; max-width: 330px; object-fit: contain; filter: drop-shadow(0 20px 24px rgba(0,0,0,.4)); }
+      .list { position: absolute; left: 450px; right: 40px; top: 1150px; display: flex; flex-direction: column; gap: 26px; }
+      .li { display: flex; flex-direction: row; direction: rtl; align-items: center; gap: 16px; }
+      .li svg { width: 64px; height: 64px; flex: none; }
+      .li svg circle { fill: var(--gold); }
+      .li svg path { fill: none; stroke: var(--green); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .li span { font-family: "Noori"; font-size: 52px; line-height: 1.35; color: #fff; padding-top: 8px; text-shadow: 0 4px 14px rgba(0,0,0,.5); white-space: nowrap; }
+      .li span b { color: var(--gold); font-weight: normal; }
+      .cta { position: absolute; left: 0; right: 0; top: 1020px; padding: 60px 0 80px; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,0) 100%); display: flex; flex-direction: column; align-items: center; }
+      .cta .q { font-family: "Aslam"; font-size: 96px; line-height: 1.25; color: #fff; direction: rtl; text-align: center; text-shadow: 0 6px 0 rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.8); }
+      .cta .q b { color: var(--gold); font-weight: normal; }
+      .cta .p { margin-top: 26px; font-family: "Noori"; font-size: 50px; line-height: 1.3; padding: 18px 44px 6px; border-radius: 40px; background: var(--red); color: #fff; direction: rtl; box-shadow: 0 14px 30px rgba(0,0,0,.45); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15.1" data-width="1080" data-height="1920" data-fps="30">
+      <video id="base" class="v clip" src="assets/v/base.mp4" muted playsinline data-start="0" data-duration="15.1" data-track-index="0"></video>
+      <div id="vg" class="vig clip" data-start="0" data-duration="15.1" data-track-index="1"></div>
+      <video id="bv1" class="v bv clip" src="assets/v/base_blur.mp4" muted playsinline data-start="2.3" data-duration="8.7" data-media-start="2.3" data-track-index="2"></video>
+      <div id="tn1" class="tint clip" data-start="2.3" data-duration="8.7" data-track-index="3"></div>
+
+      <div id="hook" class="hook clip" data-start="0" data-duration="2.3" data-track-index="4">
+        <div class="pill">فائبرو کیئر اور کیلسول ڈی</div>
+        <div class="plate" id="hpl">مال جا رہا ہے اندرونِ سندھ!</div>
+      </div>
+
+      <div id="sa" class="sc clip" data-start="2.3" data-duration="3.7" data-track-index="5">
+        <div class="ot" id="sat">فائبرو <b>کیئر</b></div>
+        <div class="disc" id="sad"><img src="assets/img/box.png" alt="" /></div>
+        <div class="list">
+          <div class="li" id="sa0"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="sat0" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span><b>ساڑو</b> ختم کرنے والا</span></div>
+          <div class="li" id="sa1"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="sat1" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span>زبردست <b>سیرپ</b></span></div>
+        </div>
+      </div>
+
+      <div id="sb" class="sc clip" data-start="6.0" data-duration="5.0" data-track-index="6">
+        <div class="ot" id="sbt">کیلسول <b>ڈی</b></div>
+        <div class="disc" id="sbd"><img src="assets/img/calsol.png" alt="" /></div>
+        <div class="list">
+          <div class="li" id="sb0"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="sbt0" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span><b>کیلشیم</b> کا زبردست سورس</span></div>
+          <div class="li" id="sb1"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path id="sbt1" d="M17 31 L26 40 L43 21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><span><b>بیانے</b> کے بعد بھی</span></div>
+        </div>
+      </div>
+
+      <div id="sc" class="cta clip" data-start="11.0" data-duration="4.1" data-track-index="7">
+        <div class="q" id="scq">آپ کے <b>ڈیرے</b> پر بھی چاہیے؟</div>
+        <div class="p" id="scp">کمنٹ میں اپنا شہر لکھیں</div>
+      </div>
+
+      <audio id="vo" src="assets/a/voice.wav" data-start="0" data-duration="14.31" data-track-index="20"></audio>
+      <audio id="x1" src="assets/a/impact.wav" data-start="0" data-duration="1" data-track-index="21" data-volume="0.35"></audio>
+      <audio id="x2" src="assets/a/whoosh.wav" data-start="2.2" data-duration="1" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="x3" src="assets/a/pop.wav" data-start="2.5" data-duration="0.6" data-track-index="23" data-volume="0.3"></audio>
+      <audio id="x4" src="assets/a/tick.wav" data-start="3.68" data-duration="0.5" data-track-index="24" data-volume="0.35"></audio>
+      <audio id="x5" src="assets/a/tick.wav" data-start="5.12" data-duration="0.5" data-track-index="25" data-volume="0.35"></audio>
+      <audio id="x6" src="assets/a/whoosh.wav" data-start="5.92" data-duration="1" data-track-index="26" data-volume="0.22"></audio>
+      <audio id="x7" src="assets/a/pop.wav" data-start="6.15" data-duration="0.6" data-track-index="27" data-volume="0.3"></audio>
+      <audio id="x8" src="assets/a/tick.wav" data-start="7.7" data-duration="0.5" data-track-index="28" data-volume="0.35"></audio>
+      <audio id="x9" src="assets/a/tick.wav" data-start="9.6" data-duration="0.5" data-track-index="29" data-volume="0.35"></audio>
+      <audio id="x10" src="assets/a/whoosh.wav" data-start="10.92" data-duration="1" data-track-index="30" data-volume="0.22"></audio>
+      <audio id="x11" src="assets/a/ding.wav" data-start="12.62" data-duration="1.5" data-track-index="31" data-volume="0.28"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#base", { scale: 1.12 }, { scale: 1.0, duration: 0.45, ease: "power3.out" }, 0);
+      tl.fromTo("#hpl", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, 0);
+      tl.to("#hook", { opacity: 0, y: -30, duration: 0.2 }, 2.1);
+      tl.fromTo(["#bv1", "#tn1"], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.out" }, 2.3);
+      tl.to(["#bv1", "#tn1"], { clipPath: "inset(100% 0% 0% 0%)", duration: 0.3, ease: "power2.in" }, 10.7);
+      // fibro
+      tl.from("#sat", { y: 30, opacity: 0, duration: 0.3 }, 2.4);
+      tl.fromTo("#sad", { opacity: 0, scale: 0.6, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.8)" }, 2.5);
+      tl.from("#sa0", { x: 80, opacity: 0, duration: 0.3, ease: "power3.out" }, 3.5);
+      tl.to("#sat0", { strokeDashoffset: 0, duration: 0.25 }, 3.68);
+      tl.from("#sa1", { x: 80, opacity: 0, duration: 0.3, ease: "power3.out" }, 4.95);
+      tl.to("#sat1", { strokeDashoffset: 0, duration: 0.25 }, 5.12);
+      tl.to("#sa", { opacity: 0, duration: 0.15 }, 5.85);
+      // calsol
+      tl.from("#sbt", { y: 30, opacity: 0, duration: 0.3 }, 6.05);
+      tl.fromTo("#sbd", { opacity: 0, scale: 0.6, rotation: 8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(1.8)" }, 6.15);
+      tl.from("#sb0", { x: 80, opacity: 0, duration: 0.3, ease: "power3.out" }, 7.55);
+      tl.to("#sbt0", { strokeDashoffset: 0, duration: 0.25 }, 7.7);
+      tl.from("#sb1", { x: 80, opacity: 0, duration: 0.3, ease: "power3.out" }, 9.45);
+      tl.to("#sbt1", { strokeDashoffset: 0, duration: 0.25 }, 9.6);
+      tl.to("#sb", { opacity: 0, duration: 0.2 }, 10.75);
+      // cta
+      tl.fromTo("#base", { scale: 1.0 }, { scale: 1.08, duration: 4.1, ease: "none", immediateRender: false }, 11.0);
+      tl.from("#scq", { y: 50, opacity: 0, duration: 0.4, ease: "power3.out" }, 11.1);
+      tl.from("#scp", { scale: 0.6, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 12.55);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -82,6 +82,8 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **URDU ON-SCREEN STYLE + TICK SFX + MAP (owner 2026-12-06):** on-screen text stays in the Urdu style of copper-dispatch / muzammil-copper (big Aslam headings with a dark shadow, Noori plates in product colours, minimal English; NOT Playfair/English title cards). Add "tik tik" SFX (`assets/sfx/tick.wav`) on checklist ticks, counters and map routes (not on every caption line). Dispatches to other cities get a COMPACT map card (real outline from `assets/maps/PAK.geo.json`, route line drawing + truck + km counter, Urdu city names), e.g. hyperframes/kd.
 
+**BLUR-SPLIT LAYOUT (owner 2026-12-21):** footage on top, progressive blur band from ~54% down (mask transparent 46% -> solid 54%), soft blur (gblur sigma ~14), animations in the bottom part (masters: hyperframes/mh, hyperframes/fs). Owner: blur must not climb high and must stay light.
+
 **IPHONE HDR CLIPS (learned 2026-11-30):** iPhone footage is often HDR (HLG, bt2020). HyperFrames then auto-renders in HDR and DROPS all overlays (captions, cards). Always tone-map such clips to SDR bt709 with ffmpeg zscale+tonemap before use, render with `--sdr`, and check frames of the FINAL file before sending.
 
 **VIDEOS = NO SHOP BRANDING (owner 2026-11-26):** never put the Khyber Traders name, logo or number inside a video (resellers repost them). Thumbnails/posts: make a with-KT and a `-nokt` version.

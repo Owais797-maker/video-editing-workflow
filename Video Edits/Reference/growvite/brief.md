@@ -38,3 +38,9 @@
 - رنگ / لُک (گرم، ٹھنڈا، زیادہ رنگین، سیاہ و سفید...):
 - لوگو یا واٹر مارک:
 - آخری تاریخ:
+
+## Pending changes (owner 2026-12-22, do after Thursday)
+- Remove the opening goat/calf footage (owner: footage not right); start on the paper style.
+- Replace cow/goat photos (dose polaroids) with drawn goat-face and cow-face symbols (pencil icons).
+- Enhance the style, it "isn't fun" yet: more motion (scene wipes, highlighter behind titles, doodles, livelier pops).
+- Project: hyperframes/gw (current delivered version: growvite-iphone.mp4).

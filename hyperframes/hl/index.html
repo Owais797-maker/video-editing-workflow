@@ -109,9 +109,9 @@
       <img id="bag" class="clip" src="assets/img/hg.png" alt="" data-start="14.64" data-duration="5.42" data-track-index="3" />
       <video id="pc" class="ph lm clip" src="assets/v/c3.mp4" muted playsinline style="left:90px;top:700px;width:340px;height:600px" data-start="17.5" data-duration="2.56" data-track-index="4"></video>
       <div id="t6" class="tb dk clip" data-start="17.5" data-duration="2.56" data-track-index="1">
-        <div class="el">Heavy Gold is</div>
-        <div class="eh">for what?</div>
-        <div class="ur" id="t6u">ہیوی گولڈ کس کے لیے؟</div>
+        <div class="el">Heavy Gold is made for</div>
+        <div class="eh"><span class="hl" id="t6h">Milk &amp; Meat</span></div>
+        <div class="ur" id="t6u">دودھ، کریم اور گوشت کے لیے</div>
       </div>
       <div id="chips" class="chips clip" data-start="17.5" data-duration="2.56" data-track-index="5">
         <div class="chip" id="k0">دودھ<div class="ce">MILK</div></div><div class="chip" id="k1">کریم<div class="ce">CREAM</div></div><div class="chip" id="k2">گوشت<div class="ce">MEAT</div></div>
@@ -217,7 +217,7 @@
       // S5
       tl.to(["#bag", "#glow"], { x: 210, scale: 0.86, duration: 0.45, ease: E }, 17.5);
       tl.from("#pc", { x: -420, duration: 0.45, ease: E }, 17.5);
-      ld("#t6 .el", 17.55); ld("#t6 .eh", 17.65); ld("#t6u", 17.8);
+      ld("#t6 .el", 17.55); wipe("#t6h", 17.7); ld("#t6u", 17.9);
       [["#k0", 17.56], ["#k1", 18.4], ["#k2", 19.34]].forEach(([k, t]) => tl.from(k, { y: 30, opacity: 0, scale: 0.7, duration: 0.3, ease: "back.out(2)" }, t));
       tl.to("#dark", { opacity: 0, duration: 0.3 }, 19.95);
       // S6

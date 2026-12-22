@@ -88,7 +88,7 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **IPHONE HDR CLIPS (learned 2026-11-30):** iPhone footage is often HDR (HLG, bt2020). HyperFrames then auto-renders in HDR and DROPS all overlays (captions, cards). Always tone-map such clips to SDR bt709 with ffmpeg zscale+tonemap before use, render with `--sdr`, and check frames of the FINAL file before sending.
 
-**VIDEOS = NO SHOP BRANDING (owner 2026-11-26):** never put the Khyber Traders name, logo or number inside a video (resellers repost them). Thumbnails/posts: make a with-KT and a `-nokt` version.
+**VIDEOS = NO SHOP BRANDING (owner 2026-11-26):** never put the Khyber Traders name, logo or number inside a video (resellers repost them). BUT never blur/hide the real shop sign that is naturally in the footage (owner 2026-12-22: "realistic rakhna hai"): only don't ADD KT branding. Thumbnails/posts: make a with-KT and a `-nokt` version.
 
 **SHARP POSTS (owner 2026-11-27: "zoom karo to pixel phatte hain"):** AI-upscale small product photos/cutouts first with `python3 tools/upscale.py <img>` (Real-ESRGAN x4 -> `-hd.png`), then render posts at scale 3 (`POST_SCALE=3`).
 

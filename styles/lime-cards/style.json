@@ -1,0 +1,53 @@
+{
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "fit": "crop"
+  },
+  "transition": {
+    "type": "cut"
+  },
+  "motion": {
+    "type": "zoom_in",
+    "amount": 0.08
+  },
+  "captions": {
+    "words_per_line": 3,
+    "style": {
+      "font": "Poppins ExtraBold",
+      "bold": false,
+      "size": 4.8,
+      "color": "white",
+      "highlight_color": "#FFE600",
+      "highlight_scale": 1.1,
+      "uppercase": true,
+      "animation": "pop",
+      "position": "bottom",
+      "margin": 22
+    }
+  },
+  "text": {
+    "font": "Bebas Neue",
+    "size": 7,
+    "animation": "pop",
+    "color": "white"
+  },
+  "lower_third": {
+    "font": "Montserrat",
+    "color": "#E91E63"
+  },
+  "overlay": {
+    "animation": "pop",
+    "width": 0.18
+  },
+  "look": {
+    "contrast": 1.05,
+    "saturation": 1.1
+  },
+  "music": {
+    "volume": 0.2,
+    "duck": true
+  },
+  "loudness": -14
+}

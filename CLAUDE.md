@@ -82,7 +82,7 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **URDU ON-SCREEN STYLE + TICK SFX + MAP (owner 2026-12-06):** on-screen text stays in the Urdu style of copper-dispatch / muzammil-copper (big Aslam headings with a dark shadow, Noori plates in product colours, minimal English; NOT Playfair/English title cards). Add "tik tik" SFX (`assets/sfx/tick.wav`) on checklist ticks, counters and map routes (not on every caption line). Dispatches to other cities get a COMPACT map card (real outline from `assets/maps/PAK.geo.json`, route line drawing + truck + km counter, Urdu city names), e.g. hyperframes/kd.
 
-**BLUR-SPLIT LAYOUT (owner 2026-12-21):** footage on top, progressive blur band from ~54% down (mask transparent 46% -> solid 54%), soft blur (gblur sigma ~14), animations in the bottom part (masters: hyperframes/mh, hyperframes/fs). Owner: blur must not climb high and must stay light.
+**BLUR-SPLIT LAYOUT (owner 2026-12-21, made lower+lighter 2026-12-22):** footage on top, progressive blur band LOW in the frame (mask transparent 54% -> solid 60%), LIGHT blur (gblur sigma ~8, tint max ~.35), animations in the bottom part (masters: hyperframes/mh, hyperframes/fs). Owner: blur must not climb high and must stay light.
 
 **HONEST SUPPLEMENT CLAIMS (owner 2026-12-22, "koi bhi supplement cheezon ko behtar karta hai, Aladdin ka chiragh nahi"):** in every product script/caption, present supplements as making things BETTER alongside good feed and care, never as magic or guaranteed results; a line like "Yaad rahe, supplement cheezon ko behtar karta hai, Aladdin ka chiragh nahi" fits naturally.
 

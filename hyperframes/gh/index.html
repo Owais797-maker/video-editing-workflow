@@ -16,6 +16,9 @@
       .win { position: absolute; left: 60px; top: 700px; width: 960px; height: 540px; border-radius: 34px; overflow: hidden; background: #000; box-shadow: 0 30px 70px rgba(68,23,94,.28), 0 4px 10px rgba(0,0,0,.1); border: 6px solid #fff; }
       .win.sq { left: 140px; top: 640px; width: 800px; height: 800px; }
       video.win { object-fit: cover; display: block; }
+      video.v { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,.12) 30%, rgba(0,0,0,0) 48%, rgba(0,0,0,.15) 62%, rgba(0,0,0,.55) 100%); }
+      .ow .as { color: #fff !important; text-shadow: 0 6px 0 rgba(0,0,0,.6), 0 12px 30px rgba(0,0,0,.6); }
       .lab { position: absolute; display: inline-block; font-family: "Noori"; font-size: 40px; line-height: 1.3; padding: 12px 26px 4px; border-radius: 30px; direction: rtl; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
       .box { position: absolute; left: 65px; width: 950px; display: flex; flex-direction: column; align-items: center; text-align: center; }
       .pl { display: inline-block; font-family: "Noori"; line-height: 1.3; padding: 16px 34px 8px; border-radius: 18px; direction: rtl; white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,.18); }
@@ -36,24 +39,30 @@
       <div id="dt" class="dots clip" data-start="0" data-duration="32.6" data-track-index="1"></div>
 
       <!-- windows -->
-      <video id="vh" class="clip win sq" src="assets/v/h.mp4" muted playsinline data-start="0" data-duration="2.6" data-track-index="20"></video>
+      <video id="vh" class="clip v" src="assets/v/h.mp4" muted playsinline data-start="0" data-duration="2.6" data-track-index="20"></video>
       <video id="vg2" class="clip win " src="assets/v/g2.mp4" muted playsinline data-start="2.6" data-duration="1.4" data-track-index="21"></video>
         <video id="vg3" class="clip win " src="assets/v/g3.mp4" muted playsinline data-start="4.0" data-duration="1.2" data-track-index="21"></video>
         <video id="vg4" class="clip win " src="assets/v/g4.mp4" muted playsinline data-start="5.2" data-duration="1.5" data-track-index="21"></video>
         <video id="vg1" class="clip win " src="assets/v/g1.mp4" muted playsinline data-start="6.7" data-duration="1.3" data-track-index="21"></video>
-      <video id="vd5" class="clip win " src="assets/v/d5.mp4" muted playsinline data-start="8.0" data-duration="3.0" data-track-index="22"></video>
-      <video id="vp7" class="clip win " style="top:560px" src="assets/v/p7.mp4" muted playsinline data-start="11.0" data-duration="4.0" data-track-index="23"></video>
-        <video id="vp8" class="clip win " style="top:560px" src="assets/v/p8.mp4" muted playsinline data-start="15.0" data-duration="3.5" data-track-index="23"></video>
-      <video id="vd6" class="clip win " src="assets/v/d6.mp4" muted playsinline data-start="18.5" data-duration="5.6" data-track-index="24"></video>
+      <video id="vd5x" class="clip v" src="assets/v/d5x.mp4" muted playsinline data-start="10.55" data-duration="0.45" data-track-index="27"></video>
+      <video id="vd5" class="clip v" src="assets/v/d5.mp4" muted playsinline data-start="8.0" data-duration="2.55" data-track-index="22"></video>
+      <video id="vp7" class="clip v" src="assets/v/p7.mp4" muted playsinline data-start="11.0" data-duration="5.0" data-track-index="23"></video>
+        <video id="vp8" class="clip v" src="assets/v/p8.mp4" muted playsinline data-start="16.0" data-duration="2.5" data-track-index="23"></video>
+      <video id="vd6" class="clip v" src="assets/v/d6.mp4" muted playsinline data-start="18.5" data-duration="5.6" data-track-index="24"></video>
       <video id="vg1b" class="clip win " style="top:420px" src="assets/v/g1b.mp4" muted playsinline data-start="24.1" data-duration="5.9" data-track-index="25"></video>
-      <video id="vd5b" class="clip win " src="assets/v/d5b.mp4" muted playsinline data-start="30.0" data-duration="2.6" data-track-index="26"></video>
+      <video id="vd5b" class="clip v" src="assets/v/d5b.mp4" muted playsinline data-start="30.0" data-duration="2.6" data-track-index="26"></video>
 
+      <div id="sh0" class="shade clip" data-start="0" data-duration="2.6" data-track-index="3"></div>
+      <div id="sh1" class="shade clip" data-start="8.0" data-duration="3.0" data-track-index="3"></div>
+      <div id="sh2" class="shade clip" data-start="11.0" data-duration="7.5" data-track-index="3"></div>
+      <div id="sh3" class="shade clip" data-start="18.5" data-duration="5.6" data-track-index="3"></div>
+      <div id="sh4" class="shade clip" data-start="30.0" data-duration="2.6" data-track-index="3"></div>
       <!-- S1 hook -->
-      <div id="t1" class="box clip" style="top:260px" data-start="0" data-duration="2.6" data-track-index="5">
+      <div id="t1" class="box clip ow" style="top:260px" data-start="0" data-duration="2.6" data-track-index="5">
         <div id="t1a" class="pl rd" style="font-size:72px">یہ بکرے اتنے شوق سے</div>
         <div id="t1b" class="as" style="font-size:124px;margin-top:12px">کیا پی رہے ہیں؟</div>
       </div>
-      <div id="q1" class="clip" style="position:absolute;left:870px;top:590px;font:900 150px/1 Mont;color:var(--pu);transform:rotate(14deg)" data-start="0" data-duration="2.6" data-track-index="6">?</div>
+      <div id="q1" class="clip" style="position:absolute;left:880px;top:560px;font:900 150px/1 Mont;color:var(--y);-webkit-text-stroke:4px #44175E;transform:rotate(14deg)" data-start="0" data-duration="2.6" data-track-index="6">?</div>
       <!-- S2 -->
       <div id="t2" class="box clip" style="top:300px" data-start="2.6" data-duration="5.4" data-track-index="5">
         <div id="t2a" class="pl pu" style="font-size:64px">فرقان یوسف صاحب کے بکرے</div>
@@ -62,30 +71,30 @@
       <div id="t2c" class="box clip" style="top:1300px" data-start="2.6" data-duration="5.4" data-track-index="5"><div class="as" style="font-size:110px">شاندار بکرے!</div></div>
       <div id="l2" class="lab yl clip" style="left:96px;top:672px" data-start="2.6" data-duration="5.4" data-track-index="7">🎥 غوثیہ گوٹ فارم</div>
       <!-- S3 -->
-      <div id="t3" class="box clip" style="top:300px" data-start="8.0" data-duration="3.0" data-track-index="5">
+      <div id="t3" class="box clip ow" style="top:300px" data-start="8.0" data-duration="3.0" data-track-index="5">
         <div id="t3a" class="pl wh" style="font-size:62px">اور یہ شوق سے پی رہے ہیں</div>
       </div>
       <img id="hs" class="clip" src="assets/img/hs.png" alt="" style="position:absolute;left:640px;top:1060px;width:330px" data-start="8.0" data-duration="3.0" data-track-index="8" />
-      <div id="t3b" class="clip" style="position:absolute;left:90px;top:1330px" data-start="8.0" data-duration="3.0" data-track-index="8">
+      <div id="t3b" class="clip" style="position:absolute;left:90px;top:1180px" data-start="8.0" data-duration="3.0" data-track-index="8">
         <div class="en" style="font-size:110px;color:var(--pu)">HEPTA</div>
         <div class="en" style="font-size:110px;color:var(--y);-webkit-text-stroke:3px var(--pd);margin-top:6px">SEF</div>
       </div>
       <!-- S4 benefits -->
-      <div id="t4" class="box clip" style="top:300px" data-start="11.0" data-duration="7.5" data-track-index="5">
-        <div id="t4a" class="as" style="font-size:96px;color:var(--pu)">ہیپٹا سیف کے فائدے</div>
+      <div id="t4" class="box clip ow" style="top:300px" data-start="11.0" data-duration="7.5" data-track-index="5">
+        <div id="t4a" class="as" style="font-size:96px">ہیپٹا سیف کے فائدے</div>
       </div>
-      <div id="l4" class="lab pu clip" style="left:96px;top:532px" data-start="11.0" data-duration="7.5" data-track-index="7">HEPTA SEF</div>
-      <div id="t4l" class="box clip" style="top:1150px" data-start="11.0" data-duration="7.5" data-track-index="6">
+      <div id="l4" class="lab pu clip" style="left:96px;top:470px;font:900 34px/1 Mont;padding:16px 26px" data-start="11.0" data-duration="7.5" data-track-index="7">HEPTA SEF</div>
+      <div id="t4l" class="box clip" style="top:1120px" data-start="11.0" data-duration="7.5" data-track-index="6">
         <div id="k1" class="tk"><div class="ck"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="t">جگر مضبوط کرتا ہے</div></div>
         <div id="k2" class="tk"><div class="ck"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="t">پیٹ کے اچھے بیکٹیریا کو سپورٹ</div></div>
         <div id="k3" class="tk"><div class="ck"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="t">جانور بنانے میں مدد</div></div>
       </div>
       <!-- S5 honest -->
-      <div id="t5" class="box clip" style="top:290px" data-start="18.5" data-duration="5.6" data-track-index="5">
+      <div id="t5" class="box clip ow" style="top:290px" data-start="18.5" data-duration="5.6" data-track-index="5">
         <div id="t5a" class="pl wh" style="font-size:58px">یاد رہے</div>
         <div id="t5b" class="as" style="font-size:68px;margin-top:14px">اچھی خوراک <span style="color:var(--pu)">+</span> سپلیمنٹ <span style="color:var(--pu)">=</span> بہتر</div>
       </div>
-      <div id="t5c" class="box clip" style="top:1300px" data-start="18.5" data-duration="5.6" data-track-index="6"><div class="stamp" style="font-size:92px">الہ دین کا چراغ نہیں!</div></div>
+      <div id="t5c" class="box clip" style="top:1250px" data-start="18.5" data-duration="5.6" data-track-index="6"><div class="stamp" style="font-size:92px">الہ دین کا چراغ نہیں!</div></div>
       <!-- S6 Ghousia card -->
       <div id="t6" class="box clip" style="top:250px" data-start="24.1" data-duration="5.9" data-track-index="5">
         <div id="t6a" class="pl yl" style="font-size:60px">اور ہاں! فرقان بھائی کا</div>
@@ -105,11 +114,11 @@
         <div id="cd4" style="font:900 34px/1.3 Mont;color:#3B3B8F;margin-top:12px">0320-2250096 · 021-2525496</div>
       </div>
       <!-- S7 CTA -->
-      <div id="t7" class="box clip" style="top:280px" data-start="30.0" data-duration="2.6" data-track-index="5">
+      <div id="t7" class="box clip ow" style="top:280px" data-start="30.0" data-duration="2.6" data-track-index="5">
         <div id="t7a" class="as" style="font-size:96px">آپ کے بکرے بھی</div>
         <div id="t7b" class="pl pu" style="font-size:72px;margin-top:10px">شوق سے پیتے ہیں؟</div>
       </div>
-      <div id="t7c" class="box clip" style="top:1300px" data-start="30.0" data-duration="2.6" data-track-index="6"><div class="pl rd" style="font-size:66px">کمنٹ میں بتائیں</div></div>
+      <div id="t7c" class="box clip" style="top:1250px" data-start="30.0" data-duration="2.6" data-track-index="6"><div class="pl rd" style="font-size:66px">کمنٹ میں بتائیں</div></div>
 
       <div id="wa" class="wipe clip" style="background:var(--pu)" data-start="0" data-duration="32.6" data-track-index="9"></div>
       <div id="wb" class="wipe clip" style="background:var(--y)" data-start="0" data-duration="32.6" data-track-index="9"></div>
@@ -149,7 +158,7 @@
       [2.6, 8.0, 11.0, 18.5, 24.1, 30.0].forEach((t, i) => wipe(t, i % 2 ? -1 : 1));
 
       // S1 (frame 1 visible) punch-in inside window
-      tl.fromTo("#vh", { scale: 1.08 }, { scale: 1, duration: 0.45, ease: "power3.out" }, 0);
+      tl.fromTo("#vh", { scale: 1.2 }, { scale: 1.03, duration: 0.45, ease: "power3.out" }, 0);
       tl.fromTo("#t1b", { scale: 1.08 }, { scale: 1, duration: 0.45, ease: "power2.out" }, 0);
       tl.fromTo("#q1", { rotation: 14 }, { rotation: -6, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0);
       // S2
@@ -157,21 +166,21 @@
       up("#t2a", 2.7); tl.fromTo("#t2b", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 5.2);
       pop("#l2", 3.0); tl.fromTo("#t2c", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.out" }, 6.9);
       // S3
-      winIn("#vd5", 8.0);  up("#t3a", 8.1);
+      push("#vd5", 8.0, 2.55, 1.0, 1.05);  up("#t3a", 8.1);
       tl.fromTo("#hs", { opacity: 0, y: 300, rotation: 10 }, { opacity: 1, y: 0, rotation: 4, duration: 0.55, ease: "back.out(1.5)" }, 9.75);
       tl.fromTo("#t3b", { opacity: 0, x: -200 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 9.8);
       // S4
-      up("#t4a", 11.1); pop("#l4", 11.3); push("#vp7", 11.0, 4.0, 1.0, 1.03); push("#vp8", 15.0, 3.5, 1.03, 1.0);
+      up("#t4a", 11.1); pop("#l4", 11.3); push("#vp7", 11.0, 5.0, 1.0, 1.05); push("#vp8", 16.0, 2.5, 1.04, 1.0);
       [["#k1", 12.5], ["#k2", 13.8], ["#k3", 16.4]].forEach(([s, t]) => tl.fromTo(s, { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, t));
       // S5
-      winIn("#vd6", 18.5);  pop("#t5a", 18.6); up("#t5b", 19.3);
+      push("#vd6", 18.5, 5.6, 1.0, 1.06);  pop("#t5a", 18.6); up("#t5b", 19.3);
       tl.fromTo("#t5c", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.3, ease: "power4.in" }, 22.6);
       // S6
       push("#vg1b", 24.1, 5.9, 1.0, 1.03); up("#t6a", 24.2);
       tl.fromTo("#cd", { opacity: 0, y: 260, rotation: 3 }, { opacity: 1, y: 0, rotation: -1.5, duration: 0.55, ease: "back.out(1.4)" }, 24.8);
       pop("#cd1", 25.6); up("#cd2", 27.9, 24); up("#cd3", 28.6, 24); up("#cd4", 29.0, 20);
       // S7
-      winIn("#vd5b", 30.0); up("#t7a", 30.05); pop("#t7b", 30.7); pop("#t7c", 31.6);
+      push("#vd5b", 30.0, 2.6, 1.0, 1.05); up("#t7a", 30.05); pop("#t7b", 30.7); pop("#t7c", 31.6);
       window.__timelines["main"] = tl;
     </script>
   </body>

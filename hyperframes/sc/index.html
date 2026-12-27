@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Aslam"; src: url("assets/fonts/aslam.ttf"); }
+      @font-face { font-family: "Noori"; src: url("assets/fonts/jnn.ttf"); }
+      @font-face { font-family: "LG"; src: url("assets/fonts/lg.ttf"); }
+      @font-face { font-family: "FR"; src: url("assets/fonts/fr.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #vid { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 62%, rgba(0,0,0,.45) 85%); }
+      .grp { position: absolute; inset: 0; }
+      .tiles { position: absolute; top: 290px; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      .trow { display: flex; gap: 12px; }
+      .tile { display: inline-flex; width: 150px; height: 150px; border-radius: 22px; align-items: center; justify-content: center; font-family: "LG"; font-size: 116px; color: #fff; padding-top: 14px; box-shadow: inset 0 -12px 0 rgba(0,0,0,.18), 0 12px 26px rgba(0,0,0,.45); text-shadow: 0 5px 0 rgba(0,0,0,.25); }
+      .age { position: absolute; top: 650px; left: 50%; margin-left: -190px; width: 380px; text-align: center; font-family: "FR"; font-size: 46px; letter-spacing: 4px; color: #111; background: #fff; border-radius: 50px; padding: 12px 0 10px; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+      .hu { position: absolute; top: 760px; left: 0; width: 1080px; text-align: center; direction: rtl; font-family: "Aslam"; font-size: 92px; color: #fff; line-height: 1.3; text-shadow: 0 6px 0 rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.75); }
+      .hu span { color: #FFC93C; }
+      .ntag { position: absolute; top: 236px; left: 64px; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.95); border-radius: 40px; padding: 10px 12px 8px 24px; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+      .ntag b { font-family: "LG"; font-weight: 400; font-size: 36px; color: #111; padding-top: 6px; }
+      .ntag i { font-style: normal; font-family: "LG"; font-size: 34px; color: #fff; background: #E63946; border-radius: 50%; width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; padding-top: 6px; }
+      .sban { position: absolute; top: 560px; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .sb1 { font-family: "LG"; font-size: 64px; color: #fff; border-radius: 18px; padding: 16px 36px 4px; box-shadow: inset 0 -8px 0 rgba(0,0,0,.18), 0 10px 26px rgba(0,0,0,.4); }
+      .sb2 { font-family: "LG"; font-size: 150px; color: #fff; line-height: 1; text-shadow: 0 8px 0 rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.6); }
+      .sb3 { font-family: "Aslam"; font-size: 84px; color: #FFC93C; direction: rtl; line-height: 1.2; text-shadow: 0 5px 0 rgba(0,0,0,.45), 0 8px 26px rgba(0,0,0,.7); }
+      .schip { position: absolute; top: 236px; right: 150px; display: flex; align-items: center; gap: 12px; background: rgba(17,17,17,.82); border-radius: 40px; padding: 8px 24px 6px 8px; font-family: "FR"; font-size: 32px; color: #fff; }
+      .schip span { font-family: "LG"; font-size: 30px; border-radius: 30px; padding: 8px 16px 2px; }
+      .stk { position: absolute; top: 1150px; left: 0; width: 1080px; display: flex; justify-content: center; }
+      .stk span { display: inline-block; font-family: "LG"; font-size: 72px; color: #fff; border-radius: 20px; padding: 18px 34px 6px; border: 6px solid #fff; box-shadow: 0 14px 30px rgba(0,0,0,.45); text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+      .lab { position: absolute; top: 470px; left: 0; width: 1080px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      .lab b { font-family: "LG"; font-weight: 400; font-size: 64px; color: #111; background: #FFC93C; border-radius: 16px; padding: 14px 30px 2px; }
+      .lab span { font-family: "Noori"; font-size: 46px; color: #fff; direction: rtl; text-shadow: 0 3px 14px rgba(0,0,0,.9); }
+      .cap { position: absolute; top: 1300px; left: 60px; width: 960px; display: flex; justify-content: center; }
+      .cb { display: inline-block; max-width: 960px; text-align: center; direction: rtl; font-family: "Noori"; font-size: 54px; line-height: 1.55; color: #fff; background: rgba(10,10,10,.72); border-radius: 26px; padding: 14px 30px 6px; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+      .ce { font-family: "FR"; font-size: 48px; color: #FFC93C; }
+      .eshade { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+      .e1 { position: absolute; top: 640px; left: 0; width: 1080px; text-align: center; font-family: "LG"; font-size: 128px; color: #FFC93C; line-height: 1; text-shadow: 0 8px 0 #E63946, 0 16px 34px rgba(0,0,0,.6); }
+      .e2 { position: absolute; top: 790px; left: 0; width: 1080px; text-align: center; font-family: "FR"; font-size: 60px; letter-spacing: 10px; color: #fff; }
+      .e3 { position: absolute; top: 900px; left: 0; width: 1080px; text-align: center; direction: rtl; font-family: "Aslam"; font-size: 86px; color: #fff; text-shadow: 0 5px 0 rgba(0,0,0,.45); }
+      .e3 span { color: #2BB673; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="88.18" data-width="1080" data-height="1920" data-fps="30">
+      <video id="vid" class="clip" src="assets/v/tight.mp4" data-has-audio="true" data-start="0" data-duration="88.18" data-track-index="0"></video>
+      <div id="sh" class="shade clip" data-start="0" data-duration="88.18" data-track-index="1"></div>
+      <div id="c0" class="cap clip" data-start="0.0" data-duration="2.08" data-track-index="5"><span class="cb">یہ احمد رضا ہیں، آپ دیکھ سکتے ہیں</span></div>
+      <div id="c1" class="cap clip" data-start="2.1" data-duration="2.0" data-track-index="5"><span class="cb">آج یہ کیا بنا رہے ہیں؟ جینگا!</span></div>
+      <div id="c2" class="cap clip" data-start="4.42" data-duration="3.28" data-track-index="5"><span class="cb">ناظرین، اسے جینگا کہتے ہیں، اور یہ اس سے کچھ بنا رہے ہیں</span></div>
+      <div id="c3" class="cap clip" data-start="7.72" data-duration="1.38" data-track-index="5"><span class="cb">ابھی آپ کیا بنا رہے ہیں؟</span></div>
+      <div id="c4" class="cap clip" data-start="9.12" data-duration="2.4" data-track-index="5"><span class="cb">ابھی میں بنا رہا ہوں… بسٹر!</span></div>
+      <div id="c5" class="cap clip" data-start="11.93" data-duration="1.28" data-track-index="5"><span class="cb">بسٹر بنا رہے ہو؟</span></div>
+      <div id="c6" class="cap clip" data-start="13.23" data-duration="1.0" data-track-index="5"><span class="cb">یہ واٹر پارک!</span></div>
+      <div id="c7" class="cap clip" data-start="14.33" data-duration="1.78" data-track-index="5"><span class="cb">بسٹر بنا رہے ہیں!</span></div>
+      <div id="c8" class="cap clip" data-start="16.13" data-duration="2.38" data-track-index="5"><span class="cb">یہی سارا واٹر پارک ہے ناظرین</span></div>
+      <div id="c9" class="cap clip" data-start="18.53" data-duration="2.38" data-track-index="5"><span class="cb">اس میں یہ بیڈ بنا رہے ہیں</span></div>
+      <div id="c10" class="cap clip" data-start="20.93" data-duration="3.42" data-track-index="5"><span class="cb">تھوڑے دیسی ہیں، اس لیے بیڈ کو بسٹر بولا</span></div>
+      <div id="c11" class="cap clip" data-start="24.37" data-duration="2.7" data-track-index="5"><span class="cb">کیا خیال ہے، جو آپ بنا رہے ہیں اس کے بارے میں؟</span></div>
+      <div id="c12" class="cap clip" data-start="30.3" data-duration="3.63" data-track-index="5"><span class="cb">ناظرین، یہ بالکل <bdi dir="ltr" class="ce">unscripted</bdi> ہے</span></div>
+      <div id="c13" class="cap clip" data-start="33.95" data-duration="3.9" data-track-index="5"><span class="cb">میں نے اسے بالکل نہیں بتایا کہ کیا بولنا ہے</span></div>
+      <div id="c14" class="cap clip" data-start="38.15" data-duration="2.18" data-track-index="5"><span class="cb">بہت اچھی چیز بنا رہے ہیں، واٹر پارک!</span></div>
+      <div id="c15" class="cap clip" data-start="40.35" data-duration="2.88" data-track-index="5"><span class="cb">اور یہ واٹر پارک کا روم ہوتا ہے</span></div>
+      <div id="c16" class="cap clip" data-start="43.25" data-duration="2.14" data-track-index="5"><span class="cb">اس کا یہ بیڈ بنا رہے ہیں، ہے نا بھئی؟</span></div>
+      <div id="c17" class="cap clip" data-start="46.09" data-duration="0.36" data-track-index="5"><span class="cb"><bdi dir="ltr" class="ce">Yes</bdi>!</span></div>
+      <div id="c18" class="cap clip" data-start="46.47" data-duration="3.3" data-track-index="5"><span class="cb">اب پورا بن کر کیسا لگے گا، میں آپ کو دکھاتا ہوں</span></div>
+      <div id="c19" class="cap clip" data-start="50.07" data-duration="4.38" data-track-index="5"><span class="cb">ناظرین، یہ تیار ہو گیا! واٹر پارک دیکھیں</span></div>
+      <div id="c20" class="cap clip" data-start="54.47" data-duration="4.58" data-track-index="5"><span class="cb">بیڈ بھی ہیں، اور یہ وائٹ کلر کا سوئمنگ پول ہے</span></div>
+      <div id="c21" class="cap clip" data-start="59.07" data-duration="6.48" data-track-index="5"><span class="cb">اور یہ آگے لوگوں کا راستہ ہے، یہاں سے لوگ گزریں گے</span></div>
+      <div id="c22" class="cap clip" data-start="65.57" data-duration="3.5" data-track-index="5"><span class="cb">بہترین واٹر پارک بنایا ہے! احمد بھائی، کیا حال ہے؟</span></div>
+      <div id="c23" class="cap clip" data-start="69.27" data-duration="0.58" data-track-index="5"><span class="cb">ٹھیک ہوں</span></div>
+      <div id="c24" class="cap clip" data-start="69.87" data-duration="2.77" data-track-index="5"><span class="cb">یہ آپ کو کس نے بتایا کہ کیسے بناتے ہیں؟</span></div>
+      <div id="c25" class="cap clip" data-start="76.17" data-duration="3.18" data-track-index="5"><span class="cb">اس نے انٹرنیٹ اور دوسری جگہوں سے سیکھ سیکھ کر بنایا ہے</span></div>
+      <div id="c26" class="cap clip" data-start="79.37" data-duration="4.18" data-track-index="5"><span class="cb">بہت پیارا بچہ ہے ماشاءاللہ، یہ موبائل نہیں دیکھتا</span></div>
+      <div id="c27" class="cap clip" data-start="83.57" data-duration="2.98" data-track-index="5"><span class="cb">کچھ نہ کچھ <bdi dir="ltr" class="ce">productive</bdi> کرتا رہتا ہے</span></div>
+      <div id="c28" class="cap clip" data-start="86.57" data-duration="1.35" data-track-index="5"><span class="cb">ماشاءاللہ!</span></div>
+      <div id="hook" class="grp clip" data-start="0" data-duration="4.2" data-track-index="7">
+        <div class="tiles"><div class="trow"><span id="t0" class="tile" style="background:#E63946">A</span><span id="t1" class="tile" style="background:#FFC93C">H</span><span id="t2" class="tile" style="background:#2BB673">M</span><span id="t3" class="tile" style="background:#2D8CFF">E</span><span id="t4" class="tile" style="background:#E63946">D</span></div><div class="trow"><span id="t5" class="tile" style="background:#FFC93C">R</span><span id="t6" class="tile" style="background:#2BB673">A</span><span id="t7" class="tile" style="background:#2D8CFF">Z</span><span id="t8" class="tile" style="background:#E63946">A</span></div></div>
+        <div id="age" class="age">5 YEARS OLD</div>
+        <div id="hu" class="hu">جینگا سے <span>واٹر پارک</span> بنا دیا!</div>
+      </div>
+      <div id="nt" class="ntag clip" data-start="4.1" data-duration="81.08" data-track-index="8"><b>AHMED RAZA</b><i>5</i></div>
+      <div id="sb1" class="sban clip" data-start="4.25" data-duration="2.4" data-track-index="9"><div class="sb1" style="background:#E63946">STEP 1</div><div class="sb2">THE IDEA</div><div class="sb3">آئیڈیا</div></div>
+      <div id="sc1" class="schip clip" data-start="6.65" data-duration="31.4" data-track-index="10"><span style="background:#E63946">STEP 1</span>THE IDEA</div>
+      <div id="sb2" class="sban clip" data-start="38.05" data-duration="2.4" data-track-index="9"><div class="sb1" style="background:#2D8CFF">STEP 2</div><div class="sb2">BUILDING</div><div class="sb3">بن رہا ہے</div></div>
+      <div id="sc2" class="schip clip" data-start="40.45" data-duration="9.62" data-track-index="10"><span style="background:#2D8CFF">STEP 2</span>BUILDING</div>
+      <div id="sb3" class="sban clip" data-start="50.07" data-duration="2.4" data-track-index="9"><div class="sb1" style="background:#2BB673">STEP 3</div><div class="sb2">DONE!</div><div class="sb3">تیار!</div></div>
+      <div id="sc3" class="schip clip" data-start="52.47" data-duration="32.71" data-track-index="10"><span style="background:#2BB673">STEP 3</span>DONE!</div>
+      <div id="st0" class="stk clip" data-start="13.23" data-duration="2.2" data-track-index="11"><span style="background:#2D8CFF;transform:rotate(-5deg)">WATER PARK</span></div>
+      <div id="st1" class="stk clip" data-start="20.93" data-duration="3.44" data-track-index="11"><span style="background:#FFC93C;transform:rotate(4deg)">BED = &quot;BUSTER&quot;</span></div>
+      <div id="st2" class="stk clip" data-start="30.3" data-duration="3.65" data-track-index="11"><span style="background:#E63946;transform:rotate(-6deg)">100% UNSCRIPTED</span></div>
+      <div id="st3" class="stk clip" data-start="54.47" data-duration="4.6" data-track-index="11"><span style="background:#2D8CFF;transform:rotate(5deg)">SWIMMING POOL</span></div>
+      <div id="st4" class="stk clip" data-start="76.17" data-duration="3.2" data-track-index="11"><span style="background:#2BB673;transform:rotate(-4deg)">LEARNED IT HIMSELF</span></div>
+      <div id="st5" class="stk clip" data-start="79.37" data-duration="4.2" data-track-index="11"><span style="background:#FFC93C;transform:rotate(3deg)">NO MOBILE. JUST CREATIVITY.</span></div>
+      <div id="lab" class="lab clip" data-start="40.55" data-duration="4.0" data-track-index="12"><b>CREATIVE BLOCK BUILDING</b><span>بلاکس سے ماڈل بنانا</span></div>
+      <div id="end" class="grp clip" data-start="85.18" data-duration="3.0" data-track-index="13">
+        <div class="eshade"></div>
+        <div id="e1" class="e1">LITTLE ARCHITECT</div>
+        <div id="e2" class="e2">IN THE MAKING</div>
+        <div id="e3" class="e3">ننھا آرکیٹیکٹ، <span>احمد رضا</span></div>
+      </div>
+      <audio id="a0" src="assets/a/pop.wav" data-start="0.05" data-duration="0.5" data-track-index="20" data-volume="0.35"></audio>
+      <audio id="w2" src="assets/a/whoosh.wav" data-start="38.05" data-duration="0.8" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="w3" src="assets/a/whoosh.wav" data-start="50.07" data-duration="0.8" data-track-index="22" data-volume="0.3"></audio>
+      <audio id="w1" src="assets/a/whoosh.wav" data-start="4.2" data-duration="0.8" data-track-index="23" data-volume="0.25"></audio>
+      <audio id="p0" src="assets/a/pop.wav" data-start="13.23" data-duration="0.5" data-track-index="24" data-volume="0.3"></audio>
+      <audio id="p1" src="assets/a/pop.wav" data-start="20.93" data-duration="0.5" data-track-index="25" data-volume="0.3"></audio>
+      <audio id="p2" src="assets/a/pop.wav" data-start="30.3" data-duration="0.5" data-track-index="26" data-volume="0.3"></audio>
+      <audio id="p3" src="assets/a/pop.wav" data-start="54.47" data-duration="0.5" data-track-index="27" data-volume="0.3"></audio>
+      <audio id="p4" src="assets/a/pop.wav" data-start="76.17" data-duration="0.5" data-track-index="28" data-volume="0.3"></audio>
+      <audio id="p5" src="assets/a/pop.wav" data-start="79.37" data-duration="0.5" data-track-index="29" data-volume="0.3"></audio>
+      <audio id="dg" src="assets/a/ding.wav" data-start="50.37" data-duration="1.5" data-track-index="30" data-volume="0.3"></audio>
+      <audio id="de" src="assets/a/ding.wav" data-start="85.33" data-duration="1.5" data-track-index="31" data-volume="0.3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#c0 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 0.0);
+      tl.fromTo("#c1 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 2.1);
+      tl.fromTo("#c2 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 4.42);
+      tl.fromTo("#c3 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 7.72);
+      tl.fromTo("#c4 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 9.12);
+      tl.fromTo("#c5 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 11.93);
+      tl.fromTo("#c6 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 13.23);
+      tl.fromTo("#c7 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 14.33);
+      tl.fromTo("#c8 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 16.13);
+      tl.fromTo("#c9 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 18.53);
+      tl.fromTo("#c10 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 20.93);
+      tl.fromTo("#c11 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 24.37);
+      tl.fromTo("#c12 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 30.3);
+      tl.fromTo("#c13 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 33.95);
+      tl.fromTo("#c14 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 38.15);
+      tl.fromTo("#c15 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 40.35);
+      tl.fromTo("#c16 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 43.25);
+      tl.fromTo("#c17 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 46.09);
+      tl.fromTo("#c18 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 46.47);
+      tl.fromTo("#c19 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 50.07);
+      tl.fromTo("#c20 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 54.47);
+      tl.fromTo("#c21 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 59.07);
+      tl.fromTo("#c22 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 65.57);
+      tl.fromTo("#c23 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 69.27);
+      tl.fromTo("#c24 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 69.87);
+      tl.fromTo("#c25 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 76.17);
+      tl.fromTo("#c26 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 79.37);
+      tl.fromTo("#c27 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 83.57);
+      tl.fromTo("#c28 .cb", { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.25, ease: "back.out(2)" }, 86.57);
+      tl.fromTo("#t0", { y: -40, rotation: -8 }, { y: 0, rotation: -4, duration: 0.5, ease: "bounce.out" }, 0.00);
+      tl.fromTo("#t1", { y: -40, rotation: 6 }, { y: 0, rotation: 3, duration: 0.5, ease: "bounce.out" }, 0.04);
+      tl.fromTo("#t2", { y: -40, rotation: -4 }, { y: 0, rotation: -2, duration: 0.5, ease: "bounce.out" }, 0.08);
+      tl.fromTo("#t3", { y: -40, rotation: 9 }, { y: 0, rotation: 4, duration: 0.5, ease: "bounce.out" }, 0.12);
+      tl.fromTo("#t4", { y: -40, rotation: -6 }, { y: 0, rotation: -3, duration: 0.5, ease: "bounce.out" }, 0.16);
+      tl.fromTo("#t5", { y: -40, rotation: -8 }, { y: 0, rotation: -4, duration: 0.5, ease: "bounce.out" }, 0.20);
+      tl.fromTo("#t6", { y: -40, rotation: 6 }, { y: 0, rotation: 3, duration: 0.5, ease: "bounce.out" }, 0.24);
+      tl.fromTo("#t7", { y: -40, rotation: -4 }, { y: 0, rotation: -2, duration: 0.5, ease: "bounce.out" }, 0.28);
+      tl.fromTo("#t8", { y: -40, rotation: 9 }, { y: 0, rotation: 4, duration: 0.5, ease: "bounce.out" }, 0.32);
+      tl.fromTo("#age", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, 0.3);
+      tl.fromTo("#hu", { y: 20 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+      tl.to("#hook > *", { opacity: 0, y: -30, duration: 0.3, stagger: 0.05, ease: "power2.in" }, 3.8);
+      tl.fromTo("#nt", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 4.1);
+      tl.fromTo("#sb1 > div", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, stagger: 0.08, ease: "back.out(2.5)" }, 4.25);
+      tl.to("#sb1 > div", { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.in" }, 6.4);
+      tl.fromTo("#sc1", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 6.65);
+      tl.fromTo("#sb2 > div", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, stagger: 0.08, ease: "back.out(2.5)" }, 38.05);
+      tl.to("#sb2 > div", { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.in" }, 40.2);
+      tl.fromTo("#sc2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 40.45);
+      tl.fromTo("#sb3 > div", { opacity: 0, scale: 0.4, rotation: -8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, stagger: 0.08, ease: "back.out(2.5)" }, 50.07);
+      tl.to("#sb3 > div", { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.in" }, 52.22);
+      tl.fromTo("#sc3", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 52.47);
+      tl.fromTo("#st0 span", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, 13.23);
+      tl.fromTo("#st1 span", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, 20.93);
+      tl.fromTo("#st2 span", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, 30.3);
+      tl.fromTo("#st3 span", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, 54.47);
+      tl.fromTo("#st4 span", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, 76.17);
+      tl.fromTo("#st5 span", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, 79.37);
+      tl.fromTo("#lab > *", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.1, ease: "power3.out" }, 40.55);
+      tl.fromTo("#end .eshade", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 85.18);
+      tl.fromTo("#e1", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 85.33);
+      tl.fromTo("#e2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, 85.63);
+      tl.fromTo("#e3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35 }, 85.88);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

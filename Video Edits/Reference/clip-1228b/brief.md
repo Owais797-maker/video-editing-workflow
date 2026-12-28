@@ -1,4 +1,5 @@
 # clip-1228b
 
-- Owner 2026-12-28: Furqan Yousuf goat kid (mother died) drinking Buttery Milk; owner's own VO clip (16.5 s).
-- Script for AI Studio voice given; waiting for audio or go-ahead with original voice.
+- Owner 2026-12-28: Furqan Yousuf goat kid (mother died) drinking Buttery Milk; owner's own VO already in the clip.
+- Owner: ONLY text edit on this video, keep his voice, no other clips (no Jeelani insert).
+- Project: hyperframes/bq.

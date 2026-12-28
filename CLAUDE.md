@@ -86,6 +86,10 @@ name/number for resellers). Make one with `python3 tools/posts/product_post.py t
 
 **HONEST SUPPLEMENT CLAIMS (owner 2026-12-22, "koi bhi supplement cheezon ko behtar karta hai, Aladdin ka chiragh nahi"):** in every product script/caption, present supplements as making things BETTER alongside good feed and care, never as magic or guaranteed results; a line like "Yaad rahe, supplement cheezon ko behtar karta hai, Aladdin ka chiragh nahi" fits naturally.
 
+**WHOLESALE TONE (owner 2026-12-28):** KT is a WHOLESALE business. Never end scripts/captions/on-screen text with
+retail-style chasing lines ("آپ نے لیا یا نہیں؟", "آپ کب آ رہے ہیں؟"): they feel small. Close with trust/scale instead
+(e.g. "بڑے فارمرز اور ری سیلرز کا بھروسا", "تھوک میں مال، ایک جیسا معیار", "بلک آرڈر؟ سیدھا رابطہ کریں").
+
 **IPHONE HDR CLIPS (learned 2026-11-30):** iPhone footage is often HDR (HLG, bt2020). HyperFrames then auto-renders in HDR and DROPS all overlays (captions, cards). Always tone-map such clips to SDR bt709 with ffmpeg zscale+tonemap before use, render with `--sdr`, and check frames of the FINAL file before sending.
 
 **VIDEOS = NO SHOP BRANDING (owner 2026-11-26):** never put the Khyber Traders name, logo or number inside a video (resellers repost them). BUT never blur/hide the real shop sign that is naturally in the footage (owner 2026-12-22: "realistic rakhna hai"): only don't ADD KT branding. Thumbnails/posts: make a with-KT and a `-nokt` version.

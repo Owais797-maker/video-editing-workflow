@@ -7,8 +7,8 @@ G=[('g1',0,2.72,'<div class="hook"><div id="h1" class="rp">شہدادپور سے
 ('g3',5.4,8.28,'<div class="mid top"><div id="p0" class="pp">بکروں کے لیے</div></div><div class="prods"><div id="pa" class="prod"><img src="assets/img/hepta.png"/><span>ہیپٹا سیف</span></div><div id="pb" class="prod"><img src="assets/img/hg.png"/><span>ہیوی گولڈ</span></div></div>'),
 ('g4',8.28,10.9,'<div class="mid"><div id="c1" class="wp sm">بکرے ہوں یا بیکری</div><div id="c2" class="rp"><b>COMPROMISE</b> نہیں!</div></div>'),
 ('g5',10.9,13.12,'<div class="mid"><div id="k0" class="yp">اور یار،</div><div id="k1" class="big xl">کیا <b>CAKE</b> تھا!</div></div>'),
-('g6',13.12,D,'<div id="dim"></div><div class="prods end"><div id="ea" class="prod"><img src="assets/img/hepta.png"/></div><div id="eb" class="prod"><img src="assets/img/hg.png"/></div></div><div class="mid low"><div id="e1" class="big">بڑے <b>FARMERS</b> کا بھروسا</div></div>')]
-IN={'h1':0,'h2':0.15,'n1':2.75,'n2':4.12,'p0':5.45,'pa':6.34,'pb':7.36,'c1':8.3,'c2':9.44,'k0':10.92,'k1':11.7,'ea':13.15,'eb':13.3,'e1':13.5}
+('g6',13.12,D,'<div id="dim"></div><div class="prods end"><div id="ea" class="prod"><img src="assets/img/hepta.png"/></div><div id="eb" class="prod"><img src="assets/img/hg.png"/></div></div><div class="mid low"><div id="e1" class="big">بڑے <b>FARMERS</b></div><div id="e2" class="yp">کا بھروسا</div></div>')]
+IN={'h1':0,'h2':0.15,'n1':2.75,'n2':4.12,'p0':5.45,'pa':6.34,'pb':7.36,'c1':8.3,'c2':9.44,'k0':10.92,'k1':11.7,'ea':13.15,'eb':13.3,'e1':13.5,'e2':13.75}
 SFX=[('imp',0,.5),('whoosh',1.25,.3),('whoosh',2.7,.3),('pop',4.12,.4),('whoosh',5.38,.3),('pop',6.34,.45),('pop',7.36,.45),('whoosh',8.26,.3),('imp',9.44,.45),('whoosh',10.88,.3),('ding',11.7,.4),('whoosh',13.1,.3),('ding',13.5,.35)]
 tw=[]
 for k,t in IN.items():
@@ -39,7 +39,7 @@ html,body{{margin:0;background:#000}}
 #dim{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,20,6,.35),rgba(43,20,6,.8))}}
 .grp{{position:absolute;inset:0;z-index:10}}
 .hook,.mid{{position:absolute;left:0;right:0;top:760px;display:flex;flex-direction:column;align-items:center;gap:22px;direction:rtl}}
-.hook{{top:330px}} .mid.top{{top:330px}} .mid.low{{top:1330px}}
+.hook{{top:330px}} .mid.top{{top:330px}} .mid.low{{top:1300px}}
 .rp,.wp,.yp,.pp{{width:fit-content;border-radius:22px;white-space:nowrap;box-shadow:0 14px 36px rgba(0,0,0,.45)}}
 .rp{{background:#E0262E;color:#fff;font-family:"Aslam";font-size:116px;line-height:1.3;padding:20px 46px 6px}}
 .wp{{background:#fff;color:#111;font-family:"Aslam";font-size:110px;line-height:1.3;padding:20px 46px 6px}}

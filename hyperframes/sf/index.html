@@ -6,74 +6,65 @@ html,body{margin:0;background:#000}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
 .vw{position:absolute;inset:0;overflow:hidden}
 .vw video{width:100%;height:100%;object-fit:cover}
-#vh{-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 46%,#000 62%);mask-image:linear-gradient(180deg,transparent 0%,transparent 46%,#000 62%)}
-#blend{position:absolute;left:0;right:0;top:820px;height:300px;background:linear-gradient(180deg,rgba(255,199,44,0) 0%,rgba(255,236,170,.28) 50%,rgba(107,44,145,0) 100%);z-index:3}
+#flash{position:absolute;inset:0;background:#fff;z-index:8;opacity:0}
+#dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,20,6,.35),rgba(43,20,6,.8))}
 .grp{position:absolute;inset:0;z-index:10}
 .hook,.mid{position:absolute;left:0;right:0;top:760px;display:flex;flex-direction:column;align-items:center;gap:22px;direction:rtl}
-.hook{top:300px}
-.rp,.wp,.yp,.pp,.chip{width:fit-content;border-radius:22px;white-space:nowrap;box-shadow:0 14px 36px rgba(0,0,0,.45)}
-.rp{background:#E0262E;color:#fff;font-family:"Aslam";font-size:110px;line-height:1.3;padding:20px 46px 6px}
-.wp{background:#fff;color:#111;font-family:"Aslam";font-size:104px;line-height:1.3;padding:20px 46px 6px}
-.rp.sm{font-size:76px} .wp.sm{font-size:64px}
-.yp{background:#FFC72C;color:#2B1406;font-family:"Noori";font-size:72px;line-height:1.3;padding:16px 38px 6px}
-.pp{background:#5B2484;color:#fff;font-family:"Noori";font-size:66px;line-height:1.3;padding:16px 38px 6px}
-.pp.sm{font-size:56px}
-.yp b,.pp b,.big b{font-family:"M9";font-size:.78em;font-weight:900}
-.chip{background:rgba(0,0,0,.6);color:#FFC72C;font-family:"Noori";font-size:48px;line-height:1.3;padding:10px 30px 2px;box-shadow:none}
-.big{font-family:"Aslam";font-size:108px;color:#fff;line-height:1.25;white-space:nowrap;text-shadow:0 8px 0 rgba(0,0,0,.55),0 0 40px rgba(0,0,0,.6)}
-.big.pu{color:#fff;-webkit-text-stroke:0}
-.card{position:absolute;left:40px;right:40px;top:560px;height:820px;border-radius:44px;background:linear-gradient(160deg,#6B2C91,#3A1360);box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden}
-.card img{position:absolute;left:10px;top:90px;height:640px}
-.ct{position:absolute;right:40px;top:90px;width:520px;display:flex;flex-direction:column;align-items:flex-end;gap:20px;direction:rtl}
-.ct .big{font-size:108px}
-.tag{font-family:"M9";font-size:46px;color:#2B1406;background:#FFC72C;border-radius:14px;padding:8px 22px}
-.tk{font-family:"Noori";font-size:60px;color:#fff;line-height:1.4;display:flex;align-items:center;gap:18px}
-.tk i{font-style:normal;font-family:"M9";font-size:40px;width:64px;height:64px;border-radius:50%;background:#2EBD59;color:#fff;display:flex;align-items:center;justify-content:center}
+.hook{top:330px} .mid.top{top:330px} .mid.low{top:1330px}
+.rp,.wp,.yp,.pp{width:fit-content;border-radius:22px;white-space:nowrap;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.rp{background:#E0262E;color:#fff;font-family:"Aslam";font-size:116px;line-height:1.3;padding:20px 46px 6px}
+.wp{background:#fff;color:#111;font-family:"Aslam";font-size:110px;line-height:1.3;padding:20px 46px 6px}
+.wp.sm{font-size:80px}
+.yp{background:#FFC72C;color:#2B1406;font-family:"Noori";font-size:76px;line-height:1.3;padding:16px 40px 6px}
+.pp{background:#5B2484;color:#fff;font-family:"Noori";font-size:72px;line-height:1.3;padding:16px 40px 6px}
+b{font-family:"M9";font-size:.74em;font-weight:900}
+.big{font-family:"Aslam";font-size:112px;color:#fff;line-height:1.25;white-space:nowrap;text-shadow:0 8px 0 rgba(0,0,0,.6),0 0 40px rgba(0,0,0,.7)}
+.big.xl{font-size:150px;color:#FFC72C}
+.prods{position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:40px}
+.prods.end{top:330px}
+.prod{width:440px;display:flex;flex-direction:column;align-items:center;gap:14px;direction:rtl}
+.prod img{height:620px;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6))}
+.prod span{font-family:"Aslam";font-size:78px;color:#2B1406;background:#FFC72C;border-radius:20px;padding:14px 30px 2px;line-height:1.3;white-space:nowrap}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="45.6" data-width="1080" data-height="1920">
-<div class="vw" id="zc"><video id="vc" class="clip" src="assets/v/cakeL.mp4" muted data-start="0" data-duration="45.6" data-track-index="0"></video></div>
-<div class="vw" id="zh"><video id="vh" class="clip" src="assets/v/heptaL.mp4" muted data-start="0" data-duration="45.6" data-track-index="1"></video></div>
-<div id="blend"></div>
-<div id="g1" class="grp clip" data-start="0" data-duration="5.34" data-track-index="2"><div class="hook"><div id="h1" class="rp">شہدادپور سے آیا</div><div id="h2" class="wp">ایک میٹھا تحفہ!</div></div></div><div id="g2" class="grp clip" data-start="5.34" data-duration="6.08" data-track-index="2"><div class="mid"><div id="n0" class="chip">صوفی بیکرز</div><div id="n1" class="big">حسن صوفی صاحب</div><div id="n2" class="yp">بیکری بھی، فارمنگ بھی</div></div></div><div id="g3" class="grp clip" data-start="11.42" data-duration="6.06" data-track-index="2"><div class="mid"><div id="c1" class="big">کیک کا ذائقہ؟</div><div id="c2" class="yp">ایک ایک <b>BITE</b> میں مزہ!</div></div></div><div id="g4" class="grp clip" data-start="17.48" data-duration="4.8" data-track-index="2"><div class="mid"><div id="q1" class="pp">کیک میں <b>QUALITY</b></div><div id="q2" class="yp">جانوروں میں بھی <b>QUALITY</b></div></div></div><div id="g5" class="grp clip" data-start="22.28" data-duration="6.56" data-track-index="2"><div class="card"><img id="hp" src="assets/img/hepta.png"/><div class="ct"><div id="t0" class="chip">بکروں کے لیے</div><div id="t1" class="big pu">ہیپٹا سیف</div><div id="t2" class="tag">LIVER TONIC</div><div id="t3" class="tk"><i>✓</i>جگر مضبوط</div><div id="t4" class="tk"><i>✓</i>بھوک کھل کے</div></div></div></div><div id="g6" class="grp clip" data-start="28.84" data-duration="7.98" data-track-index="2"><div class="mid"><div id="y0" class="rp sm">یاد رہے!</div><div id="y1" class="wp sm">سپلیمنٹ چیزوں کو بہتر کرتا ہے</div><div id="y2" class="yp">الہ دین کا چراغ نہیں</div><div id="y3" class="pp sm">اچھی <b>FEED</b> اور <b>CARE</b> کے ساتھ</div></div></div><div id="g7" class="grp clip" data-start="36.82" data-duration="4.06" data-track-index="2"><div class="mid"><div id="k1" class="big">شکریہ حسن صاحب!</div><div id="k2" class="yp">بڑے جی دار بندے</div></div></div><div id="g8" class="grp clip" data-start="40.88" data-duration="4.72" data-track-index="2"><div class="mid"><div id="e1" class="pp">شہر کوئی بھی، معیار ایک</div><div id="e2" class="big" style="font-size:90px">بڑے <b>FARMERS</b> کا بھروسا</div></div></div>
-<audio id="vo" class="clip" src="assets/a/vo.wav" data-start="0" data-duration="45.2" data-track-index="4" data-volume="1"></audio>
-<audio id="s0" class="clip" src="assets/a/imp.wav" data-start="0" data-duration="1.5" data-track-index="5" data-volume="0.5"></audio><audio id="s1" class="clip" src="assets/a/whoosh.wav" data-start="5.3" data-duration="1.5" data-track-index="6" data-volume="0.35"></audio><audio id="s2" class="clip" src="assets/a/whoosh.wav" data-start="11.4" data-duration="1.5" data-track-index="7" data-volume="0.35"></audio><audio id="s3" class="clip" src="assets/a/pop.wav" data-start="15.15" data-duration="1.5" data-track-index="8" data-volume="0.4"></audio><audio id="s4" class="clip" src="assets/a/whoosh.wav" data-start="17.45" data-duration="1.5" data-track-index="5" data-volume="0.35"></audio><audio id="s5" class="clip" src="assets/a/pop.wav" data-start="20.15" data-duration="1.5" data-track-index="6" data-volume="0.4"></audio><audio id="s6" class="clip" src="assets/a/whoosh.wav" data-start="22.25" data-duration="1.5" data-track-index="7" data-volume="0.4"></audio><audio id="s7" class="clip" src="assets/a/pop.wav" data-start="24.55" data-duration="1.5" data-track-index="8" data-volume="0.4"></audio><audio id="s8" class="clip" src="assets/a/tick.wav" data-start="26.0" data-duration="1.5" data-track-index="5" data-volume="0.5"></audio><audio id="s9" class="clip" src="assets/a/tick.wav" data-start="27.3" data-duration="1.5" data-track-index="6" data-volume="0.5"></audio><audio id="s10" class="clip" src="assets/a/whoosh.wav" data-start="28.8" data-duration="1.5" data-track-index="7" data-volume="0.35"></audio><audio id="s11" class="clip" src="assets/a/ding.wav" data-start="31.95" data-duration="1.5" data-track-index="8" data-volume="0.35"></audio><audio id="s12" class="clip" src="assets/a/whoosh.wav" data-start="36.8" data-duration="1.5" data-track-index="5" data-volume="0.35"></audio><audio id="s13" class="clip" src="assets/a/whoosh.wav" data-start="40.85" data-duration="1.5" data-track-index="6" data-volume="0.35"></audio><audio id="s14" class="clip" src="assets/a/ding.wav" data-start="43.65" data-duration="1.5" data-track-index="7" data-volume="0.4"></audio>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14.9" data-width="1080" data-height="1920">
+<div class="vw" id="w0"><video id="v0" class="clip" src="assets/v/cake.mp4" muted data-start="0" data-duration="1.3" data-media-start="0.0" data-track-index="0"></video></div><div class="vw" id="w1"><video id="v1" class="clip" src="assets/v/hepta.mp4" muted data-start="1.3" data-duration="4.1" data-media-start="0.0" data-track-index="1"></video></div><div class="vw" id="w2"><video id="v2" class="clip" src="assets/v/hepta.mp4" muted data-start="5.4" data-duration="1.9" data-media-start="6.0" data-track-index="0"></video></div><div class="vw" id="w3"><video id="v3" class="clip" src="assets/v/hepta.mp4" muted data-start="7.3" data-duration="2.3" data-media-start="14.6" data-track-index="1"></video></div><div class="vw" id="w4"><video id="v4" class="clip" src="assets/v/hepta.mp4" muted data-start="9.6" data-duration="1.3" data-media-start="9.0" data-track-index="0"></video></div><div class="vw" id="w5"><video id="v5" class="clip" src="assets/v/cake.mp4" muted data-start="10.9" data-duration="2.22" data-media-start="3.4" data-track-index="1"></video></div><div class="vw" id="w6"><video id="v6" class="clip" src="assets/v/hepta.mp4" muted data-start="13.12" data-duration="1.78" data-media-start="11.0" data-track-index="0"></video></div>
+<div id="flash"></div>
+<div id="g1" class="grp clip" data-start="0" data-duration="2.72" data-track-index="3"><div class="hook"><div id="h1" class="rp">شہدادپور سے</div><div id="h2" class="wp">میٹھا تحفہ!</div></div></div><div id="g2" class="grp clip" data-start="2.72" data-duration="2.68" data-track-index="3"><div class="mid"><div id="n1" class="big">حسن صوفی صاحب</div><div id="n2" class="yp">صوفی بیکرز</div></div></div><div id="g3" class="grp clip" data-start="5.4" data-duration="2.88" data-track-index="3"><div class="mid top"><div id="p0" class="pp">بکروں کے لیے</div></div><div class="prods"><div id="pa" class="prod"><img src="assets/img/hepta.png"/><span>ہیپٹا سیف</span></div><div id="pb" class="prod"><img src="assets/img/hg.png"/><span>ہیوی گولڈ</span></div></div></div><div id="g4" class="grp clip" data-start="8.28" data-duration="2.62" data-track-index="3"><div class="mid"><div id="c1" class="wp sm">بکرے ہوں یا بیکری</div><div id="c2" class="rp"><b>COMPROMISE</b> نہیں!</div></div></div><div id="g5" class="grp clip" data-start="10.9" data-duration="2.22" data-track-index="3"><div class="mid"><div id="k0" class="yp">اور یار،</div><div id="k1" class="big xl">کیا <b>CAKE</b> تھا!</div></div></div><div id="g6" class="grp clip" data-start="13.12" data-duration="1.78" data-track-index="3"><div id="dim"></div><div class="prods end"><div id="ea" class="prod"><img src="assets/img/hepta.png"/></div><div id="eb" class="prod"><img src="assets/img/hg.png"/></div></div><div class="mid low"><div id="e1" class="big">بڑے <b>FARMERS</b> کا بھروسا</div></div></div>
+<audio id="vo" class="clip" src="assets/a/vo2.wav" data-start="0" data-duration="14.63" data-track-index="4" data-volume="1"></audio>
+<audio id="s0" class="clip" src="assets/a/imp.wav" data-start="0" data-duration="1.5" data-track-index="5" data-volume="0.5"></audio><audio id="s1" class="clip" src="assets/a/whoosh.wav" data-start="1.25" data-duration="1.5" data-track-index="6" data-volume="0.3"></audio><audio id="s2" class="clip" src="assets/a/whoosh.wav" data-start="2.7" data-duration="1.5" data-track-index="7" data-volume="0.3"></audio><audio id="s3" class="clip" src="assets/a/pop.wav" data-start="4.12" data-duration="1.5" data-track-index="8" data-volume="0.4"></audio><audio id="s4" class="clip" src="assets/a/whoosh.wav" data-start="5.38" data-duration="1.5" data-track-index="5" data-volume="0.3"></audio><audio id="s5" class="clip" src="assets/a/pop.wav" data-start="6.34" data-duration="1.5" data-track-index="6" data-volume="0.45"></audio><audio id="s6" class="clip" src="assets/a/pop.wav" data-start="7.36" data-duration="1.5" data-track-index="7" data-volume="0.45"></audio><audio id="s7" class="clip" src="assets/a/whoosh.wav" data-start="8.26" data-duration="1.5" data-track-index="8" data-volume="0.3"></audio><audio id="s8" class="clip" src="assets/a/imp.wav" data-start="9.44" data-duration="1.5" data-track-index="5" data-volume="0.45"></audio><audio id="s9" class="clip" src="assets/a/whoosh.wav" data-start="10.88" data-duration="1.5" data-track-index="6" data-volume="0.3"></audio><audio id="s10" class="clip" src="assets/a/ding.wav" data-start="11.7" data-duration="1.5" data-track-index="7" data-volume="0.4"></audio><audio id="s11" class="clip" src="assets/a/whoosh.wav" data-start="13.1" data-duration="1.5" data-track-index="8" data-volume="0.3"></audio><audio id="s12" class="clip" src="assets/a/ding.wav" data-start="13.5" data-duration="1.5" data-track-index="5" data-volume="0.35"></audio>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>
 window.__timelines=window.__timelines||{};
 const tl=gsap.timeline({paused:true});
-tl.fromTo("#h1",{scale:1.25},{scale:1,duration:.35,ease:"back.out(2)"},0);
-tl.fromTo("#h2",{scale:1.1},{scale:1,duration:.35,ease:"back.out(2)"},0.25);
-tl.fromTo("#n0",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},5.4);
-tl.fromTo("#n1",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},5.55);
-tl.fromTo("#n2",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},8.45);
-tl.fromTo("#c1",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},11.5);
-tl.fromTo("#c2",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},15.15);
-tl.fromTo("#q1",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},17.55);
-tl.fromTo("#q2",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},20.15);
-tl.fromTo("#hp",{opacity:0,y:300,rotation:-8},{opacity:1,y:0,rotation:-4,duration:.6,ease:"back.out(1.4)"},22.35);
-tl.fromTo("#t0",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},22.5);
-tl.fromTo("#t1",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},24.55);
-tl.fromTo("#t2",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},25.0);
-tl.fromTo("#t3",{opacity:0,x:-80},{opacity:1,x:0,duration:.35,ease:"power3.out"},26.0);
-tl.fromTo("#t4",{opacity:0,x:-80},{opacity:1,x:0,duration:.35,ease:"power3.out"},27.3);
-tl.fromTo("#y0",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},28.9);
-tl.fromTo("#y1",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},29.3);
-tl.fromTo("#y2",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},31.95);
-tl.fromTo("#y3",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},33.6);
-tl.fromTo("#k1",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},36.9);
-tl.fromTo("#k2",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},39.45);
-tl.fromTo("#e1",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},40.95);
-tl.fromTo("#e2",{opacity:0,y:50,scale:.92},{opacity:1,y:0,scale:1,duration:.4,ease:"back.out(1.8)"},43.65);
-tl.to("#g1 > div",{opacity:0,y:-30,duration:.22,ease:"power2.in"},5.1);
-tl.to("#g2 > div",{opacity:0,y:-30,duration:.22,ease:"power2.in"},11.18);
-tl.to("#g3 > div",{opacity:0,y:-30,duration:.22,ease:"power2.in"},17.24);
-tl.to("#g4 > div",{opacity:0,y:-30,duration:.22,ease:"power2.in"},22.04);
-tl.to("#g5 > div",{opacity:0,y:-30,duration:.22,ease:"power2.in"},28.6);
-tl.to("#g6 > div",{opacity:0,y:-30,duration:.22,ease:"power2.in"},36.58);
-tl.to("#g7 > div",{opacity:0,y:-30,duration:.22,ease:"power2.in"},40.64);
-tl.fromTo("#zc",{scale:1.0},{scale:1.12,duration:45.6,ease:"none"},0);
-tl.fromTo("#zh",{scale:1.08},{scale:1.0,duration:45.6,ease:"none"},0);
-tl.fromTo("#blend",{opacity:.55},{opacity:.9,duration:2,yoyo:true,repeat:21,ease:"sine.inOut"},0);
+tl.fromTo("#h1",{scale:1.3},{scale:1,duration:.3,ease:"back.out(2)"},0);
+tl.fromTo("#h2",{scale:1.3},{scale:1,duration:.3,ease:"back.out(2)"},0.15);
+tl.fromTo("#n1",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},2.75);
+tl.fromTo("#n2",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},4.12);
+tl.fromTo("#p0",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},5.45);
+tl.fromTo("#pa",{opacity:0,x:-300,rotation:-12},{opacity:1,x:0,rotation:-4,duration:.45,ease:"back.out(1.6)"},6.34);
+tl.fromTo("#pb",{opacity:0,x:300,rotation:12},{opacity:1,x:0,rotation:4,duration:.45,ease:"back.out(1.6)"},7.36);
+tl.fromTo("#c1",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},8.3);
+tl.fromTo("#c2",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},9.44);
+tl.fromTo("#k0",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},10.92);
+tl.fromTo("#k1",{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.3,ease:"back.out(2.2)"},11.7);
+tl.fromTo("#ea",{opacity:0,x:-300,rotation:-12},{opacity:1,x:0,rotation:-4,duration:.45,ease:"back.out(1.6)"},13.15);
+tl.fromTo("#eb",{opacity:0,x:300,rotation:12},{opacity:1,x:0,rotation:4,duration:.45,ease:"back.out(1.6)"},13.3);
+tl.fromTo("#e1",{opacity:0,y:40},{opacity:1,y:0,duration:.3,ease:"power3.out"},13.5);
+tl.to("#g1 > div",{opacity:0,duration:.15},2.56);
+tl.to("#g2 > div",{opacity:0,duration:.15},5.24);
+tl.to("#g3 > div",{opacity:0,duration:.15},8.12);
+tl.to("#g4 > div",{opacity:0,duration:.15},10.74);
+tl.to("#g5 > div",{opacity:0,duration:.15},12.96);
+tl.fromTo("#w0",{scale:1.12},{scale:1.0,duration:1.3,ease:"power1.out"},0);
+tl.fromTo("#w1",{scale:1.12},{scale:1.0,duration:4.1,ease:"power1.out"},1.3);
+tl.fromTo("#w2",{scale:1.12},{scale:1.0,duration:1.9,ease:"power1.out"},5.4);
+tl.fromTo("#w3",{scale:1.12},{scale:1.0,duration:2.3,ease:"power1.out"},7.3);
+tl.fromTo("#w4",{scale:1.12},{scale:1.0,duration:1.3,ease:"power1.out"},9.6);
+tl.fromTo("#w5",{scale:1.12},{scale:1.0,duration:2.22,ease:"power1.out"},10.9);
+tl.fromTo("#w6",{scale:1.12},{scale:1.0,duration:1.78,ease:"power1.out"},13.12);
+tl.fromTo("#w4",{x:0},{x:-14,duration:.05,yoyo:true,repeat:5},9.44);
+tl.fromTo("#flash",{opacity:.0},{opacity:.85,duration:.06},11.7); tl.to("#flash",{opacity:0,duration:.35},11.76);
+tl.fromTo("#dim",{opacity:0},{opacity:1,duration:.3},13.12);
 window.__timelines["main"]=tl;
 </script></body></html>

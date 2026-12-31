@@ -142,6 +142,10 @@ style 6th arg `0` = voice only, no echo. If he sends new Lexis numbers, pass the
 crisp EQ + punchy compression + his Lexis ping-pong (14%/762ms/60%, even L/R), tiny room, -12.5 LUFS. naat_crisp.sh
 (denoised, softer) only if the recording is noisy.
 
+**MOTION REFERENCE LIBRARY (owner 2026-12-31):** `styles/motion-refs/style.md`: his Pinterest inspirations (card-stack flip,
+bento tiles, Figma box, red/white/black kinetic slams, pendulum tag wipe, red corporate bento, minimal red-serif typing,
+lyric status). Mix one or two per video as the story needs, rotate them.
+
 **Owner's working rules (learned the hard way):**
 - Confirm caption WORDING with the owner first (Caption Review page), then do the rest.
   Never guess unclear words; mark them `_` with a note and ask.

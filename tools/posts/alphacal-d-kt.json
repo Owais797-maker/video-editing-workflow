@@ -1,0 +1,35 @@
+{
+ "name": "alphacal-d-post-kt",
+ "P": "#E0127F",
+ "P2": "#F04FA0",
+ "PD": "#8E0E52",
+ "A": "#5A1438",
+ "AT": "#FFFFFF",
+ "src": "Video Edits/Raw/calcium-5l/alphacal-d-5l-cutout-hd.png",
+ "up": 1,
+ "top": "<b>ALPHACAL-<i>D</i></b> &nbsp;·&nbsp; MILK BOOSTER LIQUID",
+ "l1": "<span>کیلشیم</span> اور دودھ بڑھانے کا",
+ "hero": "نمبر 1 سیرپ",
+ "hero_size": 160,
+ "hero_top": 318,
+ "en": "ALPHACAL-<i>D</i>",
+ "en_size": 100,
+ "en_top": 558,
+ "bag_top": 706,
+ "bag_h": 830,
+ "c1": [
+  "MORE",
+  "MILK"
+ ],
+ "c2": [
+  "5",
+  "LITRE"
+ ],
+ "c1x": 40,
+ "c1y": 775,
+ "c2x": 40,
+ "c2y": 775,
+ "l4": "<span style=\"font:54px/1.5 Noori;direction:rtl;display:inline-block;color:#2a2a2e\"><b style=\"font:64px Aslam;color:#E0127F;font-weight:400\">اب</b> 5 لیٹر کے پیک میں</span>",
+ "l5": "<bdi style=\"display:inline-block;direction:ltr;margin-top:10px;background:linear-gradient(135deg,#F04FA0,#E0127F 55%,#8E0E52);color:#fff;border-radius:60px;padding:14px 34px 12px;box-shadow:0 16px 30px rgba(224,18,127,.3);font:800 34px Poppins;letter-spacing:.5px\">KHYBER TRADERS &nbsp;<span style=\"font:inherit;color:#fff;opacity:.6\">|</span>&nbsp; 0310-2999262</bdi>",
+ "ft": "5 LITRE · ORAL LIQUID · FOR VETERINARY USE"
+}

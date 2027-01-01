@@ -7,7 +7,7 @@ X=0.35  # dissolve overlap
 MOV=[('scale:1.0,x:0,y:0','scale:1.09,x:0,y:-40'),('scale:1.1,x:40,y:0','scale:1.0,x:-20,y:0'),('scale:1.0,x:0,y:0','scale:1.08,x:-40,y:20'),
 ('scale:1.06,x:0,y:0','scale:1.0,x:0,y:0'),('scale:1.0,x:0,y:0','scale:1.1,x:30,y:-30'),('scale:1.1,x:-30,y:0','scale:1.02,x:20,y:0'),
 ('scale:1.0,x:0,y:0','scale:1.07,x:0,y:30'),('scale:1.12,x:0,y:40','scale:1.0,x:0,y:0'),('scale:1.0,x:0,y:0','scale:1.1,x:30,y:-50'),
-('scale:1.08,x:0,y:0','scale:1.0,x:0,y:0'),('scale:1.0,x:-30,y:0','scale:1.08,x:30,y:-20'),('scale:1.1,x:0,y:-30','scale:1.0,x:0,y:0')]
+('scale:1.08,x:0,y:0','scale:1.0,x:0,y:0'),('scale:1.0,x:-30,y:0','scale:1.08,x:30,y:-20'),('scale:1.0,x:0,y:0','scale:1.0,x:0,y:0')]
 imgs=''
 tw=[]
 for i,(a,b) in enumerate(SC):
@@ -40,7 +40,7 @@ G=[('g0',0,3.9,'<div class="hook"><div id="h1" class="rp">ایک جیسے بچھ
 ('g4',35.0,39.3,'<div class="tag" id="tg4">منڈی کا دن</div>'),
 ('g5',48.44,51.8,'<div class="honest" id="hn"><div class="l1">سپلیمنٹ چیزوں کو <b>بہتر</b> کرتا ہے</div><div class="l2">الہ دین کا چراغ نہیں</div></div>'),
 ('g6',51.9,55.7,'<div class="tag" id="tg6">اگلے دن</div>'),
-('g7',57.4,D,'<div class="endc"><img id="eb" src="assets/img/hg.png"/><div id="en" class="ename">ہیوی گولڈ</div><div id="ep" class="gplate">بڑے فارمرز کا بھروسا</div></div>')]
+('g7',57.4,D,'<div class="endc"><div id="en" class="ename">ہیوی گولڈ</div><div id="ep" class="gplate">بڑے فارمرز کا بھروسا</div></div>')]
 up=('opacity:0,y:30','opacity:1,y:0,duration:.4,ease:"power3.out"')
 pop=('opacity:0,scale:.6','opacity:1,scale:1,duration:.35,ease:"back.out(2)"')
 tagin=('opacity:0,rotation:-14,y:-40','opacity:1,rotation:-3,y:0,duration:.55,ease:"back.out(1.6)"')
@@ -49,11 +49,11 @@ IN={'h1':(0,('scale:1.06','scale:1,duration:.25')),'h2':(0,('scale:1.06','scale:
 'c1':(19.85,pop),'c2':(20.75,pop),'c3':(21.35,pop),'c4':(22.05,pop),'c5':(22.7,pop),
 'cal':(30.35,tagin),'tg4':(35.05,tagin),
 'hn':(48.5,('opacity:0,scale:.85,filter:"blur(10px)"','opacity:1,scale:1,filter:"blur(0px)",duration:.45,ease:"power2.out"')),'tg6':(51.95,tagin),
-'eb':(57.5,('opacity:0,y:200,scale:.85','opacity:1,y:0,scale:1,duration:.6,ease:"power3.out"')),'en':(57.6,up),
+'en':(57.6,up),
 'ep':(58.3,('opacity:0,clipPath:"inset(0 50% 0 50%)"','opacity:1,clipPath:"inset(0 0% 0 0%)",duration:.5,ease:"power3.out"'))}
 tw+=[f'tl.fromTo("#{k}",{{{a}}},{{{b}}},{t});' for k,(t,(a,b)) in IN.items()]
 tw+=[
-'tl.fromTo("#g7 .shade",{opacity:0},{opacity:1,duration:.5},57.4);']
+'tl.fromTo("#w12",{opacity:0},{opacity:1,duration:.35,ease:"none"},55.35);','tl.fromTo("#g7 .shade",{opacity:0},{opacity:1,duration:.5},57.4);']
 for i,s,e,h in G[:-1]: tw.append(f'tl.to("#{i} > *",{{opacity:0,duration:.2}},{round(e-.2,2)});')
 G[-1]=(G[-1][0],G[-1][1],G[-1][2],'<div class="shade"></div>'+G[-1][3])
 SFX=[('imp',0,.45)]+[('whoosh',max(0,a-X),.16) for a,b in SC[1:]]+[('pop',11.7,.3),('whoosh',19.8,.2)]+[('pop',t,.28) for t in (19.85,20.75,21.35,22.05)]+[('ding',22.7,.3),('tick',30.4,.4),('tick',30.6,.4),('pop',35.05,.3),('ding',48.5,.3),('pop',51.95,.3),('imp',57.5,.35),('ding',58.3,.35)]
@@ -67,6 +67,7 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><style>
 html,body{{margin:0;background:#000}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}}
 .sc{{position:absolute;inset:0;overflow:hidden}} .sc img{{position:absolute;left:-54px;top:-96px;width:1188px;height:2112px}}
+.vw{{position:absolute;inset:0;overflow:hidden}} .vw video{{width:100%;height:100%;object-fit:cover}}
 .vig{{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(30,15,0,.42) 100%),linear-gradient(180deg,transparent 60%,rgba(20,10,0,.55) 82%,rgba(20,10,0,.7) 100%)}}
 .grp{{position:absolute;inset:0;z-index:10}}
 .sub{{position:absolute;left:80px;right:150px;top:1290px;height:240px;z-index:12;display:flex;align-items:center;justify-content:center;direction:rtl}}
@@ -88,13 +89,13 @@ html,body{{margin:0;background:#000}}
 .honest .l1{{font-family:"Aslam";font-size:60px;line-height:1.3;color:{BR}}} .honest .l1 b{{color:{RED};font-weight:400}}
 .honest .l2{{font-family:"Noori";font-size:52px;line-height:1.4;color:#7a4a1e}}
 .shade{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,0,0) 30%,rgba(20,10,0,.75) 75%)}}
-.endc{{position:absolute;left:0;right:0;top:880px;display:flex;flex-direction:column;align-items:center;direction:rtl}}
+.endc{{position:absolute;left:0;right:0;top:1170px;display:flex;flex-direction:column;align-items:center;direction:rtl}}
 .endc img{{width:330px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}}
 .ename{{font-family:"Aslam";font-size:110px;line-height:1.3;color:#fff;text-shadow:0 6px 0 {BR},0 0 24px rgba(0,0,0,.7);margin-top:4px}}
 .gplate{{background:linear-gradient(90deg,#D9A93A,#F6DC8E,#D9A93A);color:{BR};font-family:"Aslam";font-size:72px;line-height:1.3;padding:16px 46px 6px;border-radius:18px;box-shadow:0 14px 30px rgba(0,0,0,.5)}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{D}" data-width="1080" data-height="1920">
-{imgs}<div class="vig"></div>{grps}{subs}{aud}
+{imgs}<div class="vw" id="w12"><video id="v12" class="clip" src="assets/v/end.mp4" muted data-start="55.35" data-duration="4.0" data-media-start="0" data-track-index="2"></video></div><div class="vig"></div>{grps}{subs}{aud}
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script>

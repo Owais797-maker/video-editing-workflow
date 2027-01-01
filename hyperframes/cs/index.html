@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family:"Aslam"; src:url("assets/fonts/aslam.ttf"); }
+@font-face { font-family:"Noori"; src:url("assets/fonts/jnn.ttf"); }
+@font-face { font-family:"Anton"; src:url("assets/fonts/anton.ttf"); }
+@font-face { font-family:"Pop"; src:url("assets/fonts/Poppins-600.ttf"); font-weight:600; }
+@font-face { font-family:"Pop"; src:url("assets/fonts/Poppins-800.ttf"); font-weight:800; }
+@font-face { font-family:"Pop"; src:url("assets/fonts/Poppins-500i.ttf"); font-weight:500; font-style:italic; }
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.ph{position:absolute;inset:0;overflow:hidden} .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.leak{position:absolute;left:-300px;top:-200px;width:1100px;height:1500px;z-index:6;background:radial-gradient(ellipse at center,rgba(255,196,120,.55) 0%,rgba(255,140,80,.18) 40%,transparent 70%);mix-blend-mode:screen;pointer-events:none;opacity:.35}
+.vig{position:absolute;inset:0;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,transparent 18%,transparent 52%,rgba(15,4,12,.7) 100%)}
+.grp{position:absolute;inset:0;z-index:10}
+.hook{position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center;gap:20px;direction:rtl}
+.wp,.rp{width:fit-content;white-space:nowrap;border-radius:22px;font-family:"Aslam";line-height:1.3;padding:18px 44px 6px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.wp{background:#fff;color:#111;font-size:78px} .rp{background:#D4203A;color:#fff;font-size:120px}
+.tag{position:absolute;left:110px;top:230px;transform-origin:50% 0;direction:rtl} .tag.r{left:auto;right:170px}
+.str{display:block;width:4px;height:90px;margin:0 auto;background:linear-gradient(#ddd,#999)}
+.card{background:#FFF8EE;border-radius:16px;padding:18px 36px 10px;box-shadow:0 18px 34px rgba(0,0,0,.4);border-top:8px solid #8E1F6E;text-align:center}
+.card b{display:block;font-family:"Aslam";font-weight:400;font-size:70px;line-height:1.3;color:#4A1240;white-space:nowrap} .card small{display:block;font-family:"Pop";font-weight:600;font-size:22px;letter-spacing:5px;color:#B23A8E}
+.qt{position:absolute;left:70px;right:150px;top:300px;background:rgba(255,255,255,.95);border-radius:26px;padding:30px 40px 18px;box-shadow:0 18px 40px rgba(0,0,0,.4);direction:rtl;text-align:center}
+.qm{position:absolute;right:26px;top:-50px;font-family:"Anton";font-size:160px;color:#8E1F6E;line-height:1} .qt b{display:block;white-space:nowrap;font-family:"Aslam";font-weight:400;font-size:68px;line-height:1.3;color:#4A1240} .qt small{display:block;font-family:"Pop";font-weight:600;font-size:22px;letter-spacing:5px;color:#B23A8E;direction:ltr}
+.call{position:absolute;left:80px;top:300px;display:flex;align-items:center;gap:24px;background:#fff;border-radius:80px;padding:16px 46px 10px 18px;box-shadow:0 16px 34px rgba(0,0,0,.4);direction:rtl}
+.ph-ic{width:100px;height:100px;border-radius:50%;background:#22B35E;display:flex;align-items:center;justify-content:center;font-size:54px;position:relative;z-index:2}
+.ring{position:absolute;right:18px;top:16px;width:100px;height:100px;border-radius:50%;border:6px solid #22B35E}
+.call b{display:block;font-family:"Aslam";font-weight:400;font-size:76px;line-height:1.2;color:#4A1240} .call small{display:block;font-family:"Pop";font-weight:600;font-size:22px;letter-spacing:5px;color:#666;direction:ltr;text-align:right}
+.panel{position:absolute;left:70px;width:520px;top:250px;background:rgba(255,255,255,.95);border-radius:30px;padding:26px 24px 30px;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.pk{font-family:"Pop";font-weight:600;font-size:24px;letter-spacing:6px;color:#B23A8E}
+.num b{font-family:"Anton";font-weight:400;font-size:150px;line-height:1.05;color:#8E1F6E} .num span{font-family:"Pop";font-weight:800;font-size:50px;color:#D4203A;margin-left:6px}
+.pu{display:inline-block;background:#8E1F6E;color:#fff;font-family:"Aslam";font-size:60px;line-height:1.3;padding:12px 30px 2px;border-radius:16px}
+.vrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;flex-wrap:nowrap}
+.vt{width:78px;height:78px;border-radius:50%;background:linear-gradient(145deg,#B23A8E,#4A1240);display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 8px 16px rgba(74,18,64,.35)} .vt b{font-family:"Pop";font-weight:800;font-size:29px;color:#fff}
+.wmt{position:absolute;left:70px;top:1010px;font-family:"Pop";font-weight:800;font-size:74px;color:#fff;letter-spacing:-2px;text-shadow:0 6px 20px rgba(0,0,0,.6)} .wmt i,.wm2 i{font-style:normal;color:#FFC6E6}
+.ticks{position:absolute;left:70px;right:140px;top:260px;display:flex;flex-direction:column;gap:20px;direction:rtl}
+.tk{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.96);border-radius:24px;padding:16px 26px 10px;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.tk i{flex:none;width:72px;height:72px;border-radius:50%;background:#8E1F6E;color:#fff;font-style:normal;font-size:42px;display:flex;align-items:center;justify-content:center}
+.tk b{display:block;font-family:"Aslam";font-weight:400;font-size:60px;line-height:1.3;color:#4A1240;white-space:nowrap} .tk small{display:block;font-family:"Pop";font-weight:600;font-size:20px;letter-spacing:4px;color:#B23A8E;direction:ltr;text-align:right}
+.eq{position:absolute;left:60px;right:140px;top:290px;display:flex;flex-direction:column;align-items:center;gap:6px;direction:rtl}
+.ch{background:#fff;color:#4A1240;font-family:"Aslam";font-size:70px;line-height:1.3;padding:14px 40px 4px;border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+.pc{background:#8E1F6E;color:#fff;font-family:"Pop";font-weight:800;font-size:60px;line-height:1.4;padding:12px 40px;direction:ltr}
+.pl{font-family:"Pop";font-weight:800;font-size:60px;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,.6);line-height:1}
+.big{position:absolute;left:0;right:60px;top:300px;text-align:center;font-family:"Aslam";font-size:130px;line-height:1.3;color:#fff;text-shadow:0 8px 0 #4A1240,0 0 30px rgba(0,0,0,.5);direction:rtl}
+.dim{position:absolute;inset:0;background:rgba(246,238,244,.9)}
+.hon{position:absolute;left:0;right:0;top:330px;text-align:center;direction:rtl}
+.hy{font-family:"Noori";font-size:60px;color:#B23A8E} .h1{font-family:"Aslam";font-size:100px;line-height:1.25;color:#4A1240} .h2{font-family:"Aslam";font-size:130px;line-height:1.25;color:#8E1F6E}
+.h3{position:relative;display:inline-block;font-family:"Aslam";font-size:96px;line-height:1.3;color:#777;margin-top:30px} .h3 i{position:absolute;left:-10px;right:-10px;top:52%;height:12px;background:#D4203A;border-radius:6px;transform-origin:100% 50%}
+.h4{font-family:"Aslam";font-size:110px;line-height:1.2;color:#D4203A}
+.fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,18,64,.9) 8%,rgba(74,18,64,.55) 30%,transparent 46%)}
+.end{position:absolute;left:0;right:0;top:250px;text-align:center}
+.wm2{font-family:"Pop";font-weight:800;font-size:110px;color:#fff;letter-spacing:-3px;line-height:1;text-shadow:0 8px 24px rgba(0,0,0,.5)}
+.e2{display:inline-block;margin-top:24px;background:#fff;color:#8E1F6E;font-family:"Aslam";font-size:66px;line-height:1.3;padding:14px 36px 4px;border-radius:18px;direction:rtl;white-space:nowrap}
+.en4{font-family:"Pop";font-weight:800;font-size:24px;letter-spacing:6px;color:#fff;margin-top:16px}
+.cap{position:absolute;left:60px;right:140px;top:1250px;z-index:12;text-align:center}
+.cu{display:inline-block;font-family:"Noori";font-size:52px;line-height:1.55;color:#fff;background:rgba(40,6,32,.78);border-radius:18px;padding:10px 26px 2px;direction:rtl}
+.ce{display:table;margin:10px auto 0;font-family:"Pop";font-weight:500;font-style:italic;font-size:28px;line-height:1.35;color:#fff;background:rgba(40,6,32,.62);border-radius:12px;padding:6px 18px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="34.2" data-width="1080" data-height="1920">
+<div class="ph clip" id="pa" data-start="0" data-duration="3.49" data-track-index="0"><img id="ma" src="assets/img/01.jpg" style="transform-origin:50% 35%"/></div><div class="ph clip" id="pb" data-start="2.79" data-duration="3.36" data-track-index="1"><img id="mb" src="assets/img/02.jpg" style="transform-origin:50% 50%"/></div><div class="ph clip" id="pc" data-start="5.45" data-duration="3.92" data-track-index="0"><img id="mc" src="assets/img/02.jpg" style="transform-origin:62% 30%"/></div><div class="ph clip" id="pd" data-start="8.67" data-duration="2.9" data-track-index="1"><img id="md" src="assets/img/03.jpg" style="transform-origin:35% 35%"/></div><div class="ph clip" id="pe" data-start="10.87" data-duration="6.74" data-track-index="0"><img id="me" src="assets/img/04.jpg" style="transform-origin:60% 45%"/></div><div class="ph clip" id="pf" data-start="16.91" data-duration="3.86" data-track-index="1"><img id="mf" src="assets/img/08.jpg" style="transform-origin:50% 60%"/></div><div class="ph clip" id="pg" data-start="20.07" data-duration="3.6" data-track-index="0"><img id="mg" src="assets/img/06.jpg" style="transform-origin:50% 50%"/></div><div class="ph clip" id="ph" data-start="22.97" data-duration="2.26" data-track-index="1"><img id="mh" src="assets/img/05.jpg" style="transform-origin:40% 70%"/></div><div class="ph clip" id="pi" data-start="24.53" data-duration="2.98" data-track-index="0"><img id="mi" src="assets/img/07.jpg" style="transform-origin:50% 40%"/></div><div class="ph clip" id="pj" data-start="26.81" data-duration="4.1" data-track-index="1"><img id="mj" src="assets/img/05.jpg" style="transform-origin:45% 40%"/></div><div class="ph clip" id="pk" data-start="30.21" data-duration="3.99" data-track-index="0"><img id="mk" src="assets/img/08.jpg" style="transform-origin:50% 45%"/></div><div class="vig"></div><div class="leak"></div><div id="g1" class="grp clip" data-start="0" data-duration="3.14" data-track-index="3"><div class="hook"><div class="wp" id="h1">گائے نے بچہ دیا، اور دودھ؟</div><div class="rp" id="h2">آدھا بھی نہیں!</div></div></div><div id="g2" class="grp clip" data-start="3.14" data-duration="2.66" data-track-index="3"><div class="tag" id="t1"><i class="str"></i><div class="card"><b>ٹانگوں میں جان نہیں</b><small>WEAK &amp; TIRED</small></div></div></div><div id="g3" class="grp clip" data-start="5.8" data-duration="3.22" data-track-index="3"><div class="qt" id="q1"><span class="qm">”</span><b>بیٹا، اسے کیلشیم کی کمی ہے</b><small>CHACHA KNEW IT AT ONCE</small></div></div><div id="g4" class="grp clip" data-start="9.02" data-duration="2.2" data-track-index="3"><div class="call" id="c1"><div class="ring"></div><div class="ph-ic">📞</div><div><b>ایک فون</b><small>ORDER PLACED</small></div></div></div><div id="g5" class="grp clip" data-start="11.22" data-duration="6.04" data-track-index="3"><div class="panel" id="pn"><div class="pk">EVERY 100 ML</div><div class="num"><b id="nm">0</b><span>mg</span></div><div class="pu">ٹرائی کیلشیم</div>
+<div class="vrow"><div class="vt" id="vt0"><b>A</b></div><div class="vt" id="vt1"><b>D3</b></div><div class="vt" id="vt2"><b>E</b></div><div class="vt" id="vt3"><b>B1</b></div><div class="vt" id="vt4"><b>B3</b></div></div></div><div class="wmt" id="wm">CALSOL<i>-D</i></div></div><div id="g6" class="grp clip" data-start="17.26" data-duration="3.16" data-track-index="3"><div class="ticks"><div class="tk" id="k1"><i>✓</i><div><b>ملک فیور سے بچاؤ میں مددگار</b><small>MILK FEVER SUPPORT</small></div></div>
+<div class="tk" id="k2"><i>✓</i><div><b>دودھ بڑھانے میں بھی</b><small>MILK YIELD</small></div></div></div></div><div id="g7" class="grp clip" data-start="20.42" data-duration="2.9" data-track-index="3"><div class="eq"><div class="ch" id="e1">اچھی خوراک</div><div class="pl" id="e2">+</div><div class="ch" id="e3">صاف پانی</div><div class="pl" id="e4">+</div><div class="ch pc" id="e5">CALSOL-D</div></div></div><div id="g8" class="grp clip" data-start="23.32" data-duration="1.56" data-track-index="3"><div class="big" id="b1">بالٹی بھرنے لگی!</div></div><div id="g9" class="grp clip" data-start="24.88" data-duration="2.28" data-track-index="3"><div class="tag r" id="t2"><i class="str"></i><div class="card"><b>پورے گاؤں میں دہی!</b><small>THE WHOLE VILLAGE</small></div></div></div><div id="g10" class="grp clip" data-start="27.16" data-duration="3.4" data-track-index="3"><div class="dim"></div><div class="hon"><div class="hy" id="y0">یاد رہے</div><div class="h1" id="y1">سپلیمنٹ چیزوں کو</div><div class="h2" id="y2">بہتر کرتا ہے</div>
+<div class="h3" id="y3"><span>الہ دین کا چراغ</span><i id="strk"></i></div><div class="h4" id="y4">نہیں</div></div></div><div id="g11" class="grp clip" data-start="30.56" data-duration="3.64" data-track-index="3"><div class="fade"></div><div class="end"><div class="wm2" id="z1">CALSOL<i>-D</i></div><div class="e2" id="z2">بڑے فارمرز اور ری سیلرز کا بھروسا</div><div class="en4" id="z3">TRUSTED BY BIG FARMERS &amp; RESELLERS</div></div></div><div class="cap clip" id="q0" data-start="3.14" data-duration="2.66" data-track-index="4"><div class="cu">اوپر سے گائے کمزور، ٹانگوں میں جان نہیں</div><div class="ce">And the cow is weak, no strength in her legs</div></div><div class="cap clip" id="q1" data-start="5.8" data-duration="3.22" data-track-index="4"><div class="cu">چاچا نے دیکھا اور بولے: بیٹا، اسے کیلشیم کی کمی ہے</div><div class="ce">Chacha looked and said: son, she lacks calcium</div></div><div class="cap clip" id="q2" data-start="9.02" data-duration="2.2" data-track-index="4"><div class="cu">فون اٹھایا اور منگوائی CALSOL-D</div><div class="ce">One call, and Calsol-D was on its way</div></div><div class="cap clip" id="q3" data-start="11.22" data-duration="2.96" data-track-index="4"><div class="cu">ہر سو ایم ایل میں نو ہزار ملی گرام ٹرائی کیلشیم</div><div class="ce">9000 mg tricalcium in every 100 ml</div></div><div class="cap clip" id="q4" data-start="14.18" data-duration="3.08" data-track-index="4"><div class="cu">ساتھ وٹامن اے، ڈی تھری، ای، بی ون اور بی تھری</div><div class="ce">Plus vitamins A, D3, E, B1 &amp; B3</div></div><div class="cap clip" id="q5" data-start="17.26" data-duration="3.16" data-track-index="4"><div class="cu">ملک فیور سے بچاؤ میں مددگار، اور دودھ بڑھانے میں بھی</div><div class="ce">Helps against milk fever and supports milk yield</div></div><div class="cap clip" id="q6" data-start="20.42" data-duration="2.9" data-track-index="4"><div class="cu">اچھی خوراک، صاف پانی، اور ساتھ CALSOL-D</div><div class="ce">Good feed, clean water, and Calsol-D</div></div><div class="cap clip" id="q7" data-start="23.32" data-duration="1.56" data-track-index="4"><div class="cu">کچھ ہی دنوں میں بالٹی بھرنے لگی</div><div class="ce">Within days, the bucket started filling up</div></div><div class="cap clip" id="q8" data-start="24.88" data-duration="2.28" data-track-index="4"><div class="cu">اور اب پورے گاؤں میں دہی بٹ رہا ہے</div><div class="ce">Now the whole village gets dahi</div></div><div class="cap clip" id="q9" data-start="27.16" data-duration="3.4" data-track-index="4"><div class="cu">یاد رہے، سپلیمنٹ چیزوں کو بہتر کرتا ہے، الہ دین کا چراغ نہیں</div><div class="ce">A supplement makes things better. It is not a magic lamp.</div></div><audio id="vo" class="clip" src="assets/a/vo.wav" data-start="0" data-duration="33.4" data-track-index="5"></audio><audio id="s0" class="clip" src="assets/a/imp.wav" data-start="0" data-duration="1.5" data-track-index="6" data-volume="0.45"></audio><audio id="s1" class="clip" src="assets/a/whoosh.wav" data-start="3.1" data-duration="1.5" data-track-index="7" data-volume="0.25"></audio><audio id="s2" class="clip" src="assets/a/pop.wav" data-start="3.2" data-duration="1.5" data-track-index="8" data-volume="0.25"></audio><audio id="s3" class="clip" src="assets/a/whoosh.wav" data-start="5.78" data-duration="1.5" data-track-index="9" data-volume="0.25"></audio><audio id="s4" class="clip" src="assets/a/ding.wav" data-start="6.0" data-duration="1.5" data-track-index="6" data-volume="0.2"></audio><audio id="s5" class="clip" src="assets/a/whoosh.wav" data-start="9.0" data-duration="1.5" data-track-index="7" data-volume="0.25"></audio><audio id="s6" class="clip" src="assets/a/pop.wav" data-start="9.1" data-duration="1.5" data-track-index="8" data-volume="0.3"></audio><audio id="s7" class="clip" src="assets/a/whoosh.wav" data-start="11.2" data-duration="1.5" data-track-index="9" data-volume="0.25"></audio><audio id="s8" class="clip" src="assets/a/tick.wav" data-start="11.6" data-duration="1.5" data-track-index="6" data-volume="0.22"></audio><audio id="s9" class="clip" src="assets/a/tick.wav" data-start="11.73" data-duration="1.5" data-track-index="7" data-volume="0.22"></audio><audio id="s10" class="clip" src="assets/a/tick.wav" data-start="11.86" data-duration="1.5" data-track-index="8" data-volume="0.22"></audio><audio id="s11" class="clip" src="assets/a/tick.wav" data-start="11.99" data-duration="1.5" data-track-index="9" data-volume="0.22"></audio><audio id="s12" class="clip" src="assets/a/tick.wav" data-start="12.12" data-duration="1.5" data-track-index="6" data-volume="0.22"></audio><audio id="s13" class="clip" src="assets/a/tick.wav" data-start="12.25" data-duration="1.5" data-track-index="7" data-volume="0.22"></audio><audio id="s14" class="clip" src="assets/a/tick.wav" data-start="12.38" data-duration="1.5" data-track-index="8" data-volume="0.22"></audio><audio id="s15" class="clip" src="assets/a/tick.wav" data-start="12.51" data-duration="1.5" data-track-index="9" data-volume="0.22"></audio><audio id="s16" class="clip" src="assets/a/tick.wav" data-start="12.64" data-duration="1.5" data-track-index="6" data-volume="0.22"></audio><audio id="s17" class="clip" src="assets/a/tick.wav" data-start="12.77" data-duration="1.5" data-track-index="7" data-volume="0.22"></audio><audio id="s18" class="clip" src="assets/a/tick.wav" data-start="12.9" data-duration="1.5" data-track-index="8" data-volume="0.22"></audio><audio id="s19" class="clip" src="assets/a/tick.wav" data-start="13.03" data-duration="1.5" data-track-index="9" data-volume="0.22"></audio><audio id="s20" class="clip" src="assets/a/pop.wav" data-start="14.5" data-duration="1.5" data-track-index="6" data-volume="0.26"></audio><audio id="s21" class="clip" src="assets/a/pop.wav" data-start="15.0" data-duration="1.5" data-track-index="7" data-volume="0.26"></audio><audio id="s22" class="clip" src="assets/a/pop.wav" data-start="15.5" data-duration="1.5" data-track-index="8" data-volume="0.26"></audio><audio id="s23" class="clip" src="assets/a/pop.wav" data-start="16.0" data-duration="1.5" data-track-index="9" data-volume="0.26"></audio><audio id="s24" class="clip" src="assets/a/pop.wav" data-start="16.5" data-duration="1.5" data-track-index="6" data-volume="0.26"></audio><audio id="s25" class="clip" src="assets/a/whoosh.wav" data-start="17.24" data-duration="1.5" data-track-index="7" data-volume="0.25"></audio><audio id="s26" class="clip" src="assets/a/tick.wav" data-start="17.35" data-duration="1.5" data-track-index="8" data-volume="0.35"></audio><audio id="s27" class="clip" src="assets/a/tick.wav" data-start="18.95" data-duration="1.5" data-track-index="9" data-volume="0.35"></audio><audio id="s28" class="clip" src="assets/a/whoosh.wav" data-start="20.4" data-duration="1.5" data-track-index="6" data-volume="0.25"></audio><audio id="s29" class="clip" src="assets/a/pop.wav" data-start="20.5" data-duration="1.5" data-track-index="7" data-volume="0.25"></audio><audio id="s30" class="clip" src="assets/a/pop.wav" data-start="21.1" data-duration="1.5" data-track-index="8" data-volume="0.25"></audio><audio id="s31" class="clip" src="assets/a/ding.wav" data-start="21.9" data-duration="1.5" data-track-index="9" data-volume="0.3"></audio><audio id="s32" class="clip" src="assets/a/imp.wav" data-start="23.4" data-duration="1.5" data-track-index="6" data-volume="0.35"></audio><audio id="s33" class="clip" src="assets/a/whoosh.wav" data-start="24.86" data-duration="1.5" data-track-index="7" data-volume="0.25"></audio><audio id="s34" class="clip" src="assets/a/pop.wav" data-start="24.95" data-duration="1.5" data-track-index="8" data-volume="0.25"></audio><audio id="s35" class="clip" src="assets/a/whoosh.wav" data-start="27.14" data-duration="1.5" data-track-index="9" data-volume="0.25"></audio><audio id="s36" class="clip" src="assets/a/tick.wav" data-start="30.0" data-duration="1.5" data-track-index="6" data-volume="0.35"></audio><audio id="s37" class="clip" src="assets/a/whoosh.wav" data-start="30.54" data-duration="1.5" data-track-index="7" data-volume="0.3"></audio><audio id="s38" class="clip" src="assets/a/imp.wav" data-start="30.65" data-duration="1.5" data-track-index="8" data-volume="0.35"></audio><audio id="s39" class="clip" src="assets/a/ding.wav" data-start="31.45" data-duration="1.5" data-track-index="9" data-volume="0.3"></audio>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#h1",{scale:1.08},{scale:1,duration:.3},0);
+tl.fromTo("#h2",{scale:1.15},{scale:1,duration:.35,ease:"back.out(2)"},0);
+tl.fromTo("#t1",{rotation:-14},{rotation:0,duration:1.6,ease:"elastic.out(1,0.35)"},3.2);
+tl.fromTo("#q1",{opacity:0,filter:"blur(12px)",y:20},{opacity:1,filter:"blur(0px)",y:0,duration:.5,ease:"power2.out"},5.9);
+tl.fromTo("#c1",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},9.1);
+tl.fromTo("#pn",{opacity:0,y:120},{opacity:1,y:0,duration:.5,ease:"power3.out"},11.3);
+tl.fromTo("#wm",{opacity:0,y:60,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.5,ease:"power3.out"},11.4);
+tl.fromTo("#k1",{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.45,ease:"power3.out"},17.35);
+tl.fromTo("#k2",{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.45,ease:"power3.out"},18.95);
+tl.fromTo("#e1",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},20.5);
+tl.fromTo("#e2",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},21.0);
+tl.fromTo("#e3",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},21.1);
+tl.fromTo("#e4",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},21.8);
+tl.fromTo("#e5",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},21.9);
+tl.fromTo("#b1",{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.4,ease:"power4.out"},23.4);
+tl.fromTo("#t2",{rotation:-14},{rotation:0,duration:1.6,ease:"elastic.out(1,0.35)"},24.95);
+tl.fromTo("#y0",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},27.2);
+tl.fromTo("#y1",{opacity:0,y:60,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.5,ease:"power3.out"},27.35);
+tl.fromTo("#y2",{opacity:0,y:60,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.5,ease:"power3.out"},28.3);
+tl.fromTo("#y3",{opacity:0,filter:"blur(12px)",y:20},{opacity:1,filter:"blur(0px)",y:0,duration:.5,ease:"power2.out"},29.36);
+tl.fromTo("#y4",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},30.3);
+tl.fromTo("#z1",{opacity:0,y:60,clipPath:"inset(0 0 100% 0)"},{opacity:1,y:0,clipPath:"inset(0 0 0% 0)",duration:.5,ease:"power3.out"},30.65);
+tl.fromTo("#z2",{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0 0 0 0%)",duration:.45,ease:"power3.out"},31.45);
+tl.fromTo("#z3",{opacity:0,y:30},{opacity:1,y:0,duration:.4,ease:"power3.out"},31.9);
+tl.fromTo("#vt0",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},14.50);
+tl.fromTo("#vt1",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},15.00);
+tl.fromTo("#vt2",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},15.50);
+tl.fromTo("#vt3",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},16.00);
+tl.fromTo("#vt4",{opacity:0,scale:.4},{opacity:1,scale:1,duration:.35,ease:"back.out(2.2)"},16.50);
+tl.fromTo("#q0 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},3.14);tl.fromTo("#q0 .ce",{opacity:0},{opacity:1,duration:.3},3.26);
+tl.fromTo("#q1 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},5.8);tl.fromTo("#q1 .ce",{opacity:0},{opacity:1,duration:.3},5.92);
+tl.fromTo("#q2 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},9.02);tl.fromTo("#q2 .ce",{opacity:0},{opacity:1,duration:.3},9.14);
+tl.fromTo("#q3 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},11.22);tl.fromTo("#q3 .ce",{opacity:0},{opacity:1,duration:.3},11.34);
+tl.fromTo("#q4 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},14.18);tl.fromTo("#q4 .ce",{opacity:0},{opacity:1,duration:.3},14.30);
+tl.fromTo("#q5 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},17.26);tl.fromTo("#q5 .ce",{opacity:0},{opacity:1,duration:.3},17.38);
+tl.fromTo("#q6 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},20.42);tl.fromTo("#q6 .ce",{opacity:0},{opacity:1,duration:.3},20.54);
+tl.fromTo("#q7 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},23.32);tl.fromTo("#q7 .ce",{opacity:0},{opacity:1,duration:.3},23.44);
+tl.fromTo("#q8 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},24.88);tl.fromTo("#q8 .ce",{opacity:0},{opacity:1,duration:.3},25.00);
+tl.fromTo("#q9 .cu",{opacity:0,y:14},{opacity:1,y:0,duration:.25},27.16);tl.fromTo("#q9 .ce",{opacity:0},{opacity:1,duration:.3},27.28);
+const ct={v:0};tl.to(ct,{v:9000,duration:1.6,ease:"power2.out",onUpdate:()=>{document.getElementById("nm").textContent=Math.round(ct.v).toLocaleString("en-US")}},11.6);
+tl.fromTo("#strk",{scaleX:0},{scaleX:1,duration:.35,ease:"power2.out"},30.0);
+tl.fromTo("#c1 .ring",{scale:.6,opacity:.8},{scale:1.8,opacity:0,duration:.9,repeat:1,ease:"power1.out"},9.2);
+tl.fromTo(".leak",{x:-500},{x:500,duration:34.2,ease:"none"},0);
+tl.fromTo("#ma",{scale:1.32,x:0,y:40},{scale:1.12,x:0,y:0,duration:3.49,ease:"sine.inOut"},0.00);
+tl.fromTo("#mb",{scale:1.1,x:60,y:0},{scale:1.22,x:-40,y:-20,duration:3.36,ease:"sine.inOut"},2.79);
+tl.fromTo("#pb",{opacity:0},{opacity:1,duration:0.35,ease:"none"},2.79);
+tl.fromTo("#mc",{scale:1.75,x:-60,y:180},{scale:1.9,x:-90,y:200,duration:3.92,ease:"sine.inOut"},5.45);
+tl.fromTo("#pc",{opacity:0},{opacity:1,duration:0.35,ease:"none"},5.45);
+tl.fromTo("#md",{scale:1.35,x:120,y:160},{scale:1.15,x:60,y:80,duration:2.90,ease:"sine.inOut"},8.67);
+tl.fromTo("#pd",{opacity:0},{opacity:1,duration:0.35,ease:"none"},8.67);
+tl.fromTo("#me",{scale:1.08,x:0,y:0},{scale:1.3,x:-70,y:60,duration:6.74,ease:"sine.inOut"},10.87);
+tl.fromTo("#pe",{opacity:0},{opacity:1,duration:0.35,ease:"none"},10.87);
+tl.fromTo("#mf",{scale:1.25,x:0,y:60},{scale:1.08,x:0,y:0,duration:3.86,ease:"sine.inOut"},16.91);
+tl.fromTo("#pf",{opacity:0},{opacity:1,duration:0.35,ease:"none"},16.91);
+tl.fromTo("#mg",{scale:1.1,x:-50,y:0},{scale:1.22,x:40,y:-20,duration:3.60,ease:"sine.inOut"},20.07);
+tl.fromTo("#pg",{opacity:0},{opacity:1,duration:0.35,ease:"none"},20.07);
+tl.fromTo("#mh",{scale:1.3,x:0,y:-60},{scale:1.12,x:0,y:0,duration:2.26,ease:"sine.inOut"},22.97);
+tl.fromTo("#ph",{opacity:0},{opacity:1,duration:0.35,ease:"none"},22.97);
+tl.fromTo("#mi",{scale:1.08,x:60,y:0},{scale:1.2,x:-50,y:0,duration:2.98,ease:"sine.inOut"},24.53);
+tl.fromTo("#pi",{opacity:0},{opacity:1,duration:0.35,ease:"none"},24.53);
+tl.fromTo("#mj",{scale:1.4,x:0,y:0},{scale:1.5,x:0,y:0,duration:4.10,ease:"sine.inOut"},26.81);
+tl.fromTo("#pj",{opacity:0},{opacity:1,duration:0.35,ease:"none"},26.81);
+tl.fromTo("#mk",{scale:1.15,x:0,y:0},{scale:1.0,x:0,y:0,duration:3.99,ease:"sine.inOut"},30.21);
+tl.fromTo("#pk",{opacity:0},{opacity:1,duration:0.35,ease:"none"},30.21);
+tl.to("#g1 > *",{opacity:0,duration:.15},2.99);
+tl.to("#g2 > *",{opacity:0,duration:.15},5.65);
+tl.to("#g3 > *",{opacity:0,duration:.15},8.87);
+tl.to("#g4 > *",{opacity:0,duration:.15},11.07);
+tl.to("#g5 > *",{opacity:0,duration:.15},17.11);
+tl.to("#g6 > *",{opacity:0,duration:.15},20.27);
+tl.to("#g7 > *",{opacity:0,duration:.15},23.17);
+tl.to("#g8 > *",{opacity:0,duration:.15},24.73);
+tl.to("#g9 > *",{opacity:0,duration:.15},27.01);
+tl.to("#g10 > *",{opacity:0,duration:.15},30.41);
+window.__timelines["main"]=tl;
+</script></body></html>
